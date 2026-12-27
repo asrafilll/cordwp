@@ -8,14 +8,14 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T04:18:53+00:00\n"
-"Project-Id-Version: TetherPress 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/asrafilll/tetherpress/issues\n"
-"X-Domain: tetherpress\n"
+"POT-Creation-Date: 2026-12-26T20:59:00+00:00\n"
+"Project-Id-Version: CordWP 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/asrafilll/cordwp/issues\n"
+"X-Domain: cordwp\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: tetherpress.php:3
+#: cordwp.php:3
 #: src/Abilities/Registry.php:39
 #: src/Admin/Menu.php:61
 #: src/Admin/Menu.php:62
@@ -23,22 +23,26 @@ msgstr ""
 #: src/Health/Checks.php:470
 #: build/index.js:1
 #: src-ui/components/Header.js:72
-msgid "TetherPress"
+msgid "CordWP"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: tetherpress.php:4
-msgid "https://github.com/asrafilll/tetherpress"
+#: cordwp.php:4
+msgid "https://github.com/asrafilll/cordwp"
 msgstr ""
 
 #. Description of the plugin
-#: tetherpress.php:5
-msgid "Open-source MCP server for WordPress. Any AI app can work on your site, with a full change history and one-call undo."
+#: cordwp.php:5
+msgid "Open-source MCP server for WordPress. AI apps work on your content as the user who connected them, with a change history and one-click undo for most changes."
 msgstr ""
 
 #. Author of the plugin
-#: tetherpress.php:9
+#: cordwp.php:9
 msgid "Asrafil Rizal"
+msgstr ""
+
+#: cordwp.php:41
+msgid "CordWP is missing its vendor folder. Run \"composer install\" or install a release zip."
 msgstr ""
 
 #: src/Abilities/Blocks.php:47
@@ -46,7 +50,7 @@ msgid "Get blocks"
 msgstr ""
 
 #: src/Abilities/Blocks.php:48
-msgid "Read a post, page, pattern or navigation as a tree of blocks. Each block has a path (like \"2\" or \"2.0\") and a block_id for tetherpress/update-block."
+msgid "Read a post, page, pattern or navigation as a tree of blocks. Each block has a path (like \"2\" or \"2.0\") and a block_id for cordwp/update-block."
 msgstr ""
 
 #: src/Abilities/Blocks.php:80
@@ -54,7 +58,7 @@ msgid "Update block"
 msgstr ""
 
 #: src/Abilities/Blocks.php:81
-msgid "Change one block of a post without touching the rest. Find it by path or block_id from tetherpress/get-blocks. Pass attrs (merged; null removes a key), inner_html (text and HTML of a block without inner blocks), or markup (replaces the whole block; \"\" deletes it). Returns a change_id for tetherpress/undo."
+msgid "Change one block of a post without touching the rest. Find it by path or block_id from cordwp/get-blocks. Pass attrs (merged; null removes a key), inner_html (text and HTML of a block without inner blocks), or markup (replaces the whole block; \"\" deletes it). Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Blocks.php:124
@@ -66,7 +70,7 @@ msgid "List the block types this site can use (core and plugin blocks). Pass nam
 msgstr ""
 
 #: src/Abilities/Blocks.php:203
-msgid "Pass path or block_id from tetherpress/get-blocks."
+msgid "Pass path or block_id from cordwp/get-blocks."
 msgstr ""
 
 #: src/Abilities/Blocks.php:207
@@ -102,15 +106,15 @@ msgid "The block markup could not be read (it ends in the middle of a block comm
 msgstr ""
 
 #: src/Abilities/Blocks.php:527
-msgid "The block at that path changed since you read it. Call tetherpress/get-blocks again."
+msgid "The block at that path changed since you read it. Call cordwp/get-blocks again."
 msgstr ""
 
 #: src/Abilities/Blocks.php:534
-msgid "No block at that path. Call tetherpress/get-blocks to see the paths."
+msgid "No block at that path. Call cordwp/get-blocks to see the paths."
 msgstr ""
 
 #: src/Abilities/Blocks.php:536
-msgid "No block has that block_id any more (the post changed). Call tetherpress/get-blocks again."
+msgid "No block has that block_id any more (the post changed). Call cordwp/get-blocks again."
 msgstr ""
 
 #: src/Abilities/Changes.php:19
@@ -118,13 +122,13 @@ msgid "List changes"
 msgstr ""
 
 #: src/Abilities/Changes.php:20
-msgid "Recent changes made through TetherPress, newest first, each with a change_id you can pass to tetherpress/undo."
+msgid "Recent changes made through CordWP, newest first, each with a change_id you can pass to cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Changes.php:41
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/components/undo.js:146
+#: src-ui/components/undo.js:142
 #: src-ui/pages/ChangeDetail.js:599
 msgid "Undo change"
 msgstr ""
@@ -146,7 +150,7 @@ msgid "Moderate comments"
 msgstr ""
 
 #: src/Abilities/Comments.php:65
-msgid "Approve, unapprove, mark as spam or move to trash one or more comments. Returns a change_id for tetherpress/undo."
+msgid "Approve, unapprove, mark as spam or move to trash one or more comments. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Comments.php:114
@@ -154,7 +158,7 @@ msgid "Reply to comment"
 msgstr ""
 
 #: src/Abilities/Comments.php:115
-msgid "Post a reply to a comment as the connected user. Returns the reply and a change_id for tetherpress/undo (undo moves the reply to the trash)."
+msgid "Post a reply to a comment as the connected user. Returns the reply and a change_id for cordwp/undo (undo moves the reply to the trash)."
 msgstr ""
 
 #: src/Abilities/Comments.php:141
@@ -162,41 +166,41 @@ msgid "Edit comment"
 msgstr ""
 
 #: src/Abilities/Comments.php:142
-msgid "Change the text, author name or author website of a comment. Only fields you pass change. Returns a change_id for tetherpress/undo."
+msgid "Change the text, author name or author website of a comment. Only fields you pass change. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: %d: comment id.
-#: src/Abilities/Comments.php:244
+#: src/Abilities/Comments.php:246
 #, php-format
-msgid "No comment with id %d. Call tetherpress/list-comments to find the right one."
+msgid "No comment with id %d. Call cordwp/list-comments to find the right one."
 msgstr ""
 
-#: src/Abilities/Comments.php:302
-#: src/Abilities/Comments.php:363
-msgid "No comment with that id. Call tetherpress/list-comments to find the right one."
+#: src/Abilities/Comments.php:304
+#: src/Abilities/Comments.php:365
+msgid "No comment with that id. Call cordwp/list-comments to find the right one."
 msgstr ""
 
-#: src/Abilities/Comments.php:306
+#: src/Abilities/Comments.php:308
 msgid "Write something to reply."
 msgstr ""
 
-#: src/Abilities/Comments.php:309
-msgid "You cannot reply to a comment in spam or trash. Approve it first with tetherpress/moderate-comments, or reply to another comment."
+#: src/Abilities/Comments.php:311
+msgid "You cannot reply to a comment in spam or trash. Approve it first with cordwp/moderate-comments, or reply to another comment."
 msgstr ""
 
-#: src/Abilities/Comments.php:343
+#: src/Abilities/Comments.php:345
 msgid "WordPress did not save the reply. Nothing was changed. Try once more; if it fails again, tell the user."
 msgstr ""
 
-#: src/Abilities/Comments.php:380
+#: src/Abilities/Comments.php:382
 msgid "That website address is not valid."
 msgstr ""
 
-#: src/Abilities/Comments.php:392
-msgid "A comment needs some text. To remove it, use tetherpress/moderate-comments with action trash."
+#: src/Abilities/Comments.php:394
+msgid "A comment needs some text. To remove it, use cordwp/moderate-comments with action trash."
 msgstr ""
 
-#: src/Abilities/Comments.php:441
+#: src/Abilities/Comments.php:443
 msgid "Could not mark the comment as spam."
 msgstr ""
 
@@ -221,7 +225,7 @@ msgid "Upload media from URL"
 msgstr ""
 
 #: src/Abilities/Media.php:81
-msgid "Download a file from a public URL into the media library, with title, alt text and caption. Returns the new media id and a change_id for tetherpress/undo (undo moves it to the trash)."
+msgid "Download a file from a public URL into the media library, with title, alt text and caption. Returns the new media id and a change_id for cordwp/undo (undo moves it to the trash)."
 msgstr ""
 
 #: src/Abilities/Media.php:120
@@ -229,7 +233,7 @@ msgid "Update media"
 msgstr ""
 
 #: src/Abilities/Media.php:121
-msgid "Change the title, alt text, caption or description of a media file. Only fields you pass change. Returns a change_id for tetherpress/undo."
+msgid "Change the title, alt text, caption or description of a media file. Only fields you pass change. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Media.php:144
@@ -237,39 +241,43 @@ msgid "Delete media"
 msgstr ""
 
 #: src/Abilities/Media.php:145
-msgid "Move a media file to the trash. The file stays on the server until the trash is emptied, and tetherpress/undo brings it back."
+msgid "Move a media file to the trash. The file stays on the server until the trash is emptied, and cordwp/undo brings it back."
 msgstr ""
 
-#: src/Abilities/Media.php:282
+#: src/Abilities/Media.php:255
+msgid "This file belongs to a post you cannot read. Tell the user that someone with more rights in WordPress, like an editor, has to do this."
+msgstr ""
+
+#: src/Abilities/Media.php:287
 msgid "Use a public http or https address. Addresses on private networks are refused."
 msgstr ""
 
-#: src/Abilities/Media.php:286
+#: src/Abilities/Media.php:291
 msgid "The post to attach to does not exist."
 msgstr ""
 
-#: src/Abilities/Media.php:291
+#: src/Abilities/Media.php:296
 msgid "This site does not accept that file type."
 msgstr ""
 
 #. translators: %s: error message.
-#: src/Abilities/Media.php:321
+#: src/Abilities/Media.php:326
 #, php-format
 msgid "Could not download the file: %s"
 msgstr ""
 
 #. translators: %s: size limit like 8 MB.
-#: src/Abilities/Media.php:327
+#: src/Abilities/Media.php:332
 #, php-format
 msgid "The file is bigger than this site allows (%s)."
 msgstr ""
 
-#: src/Abilities/Media.php:467
+#: src/Abilities/Media.php:472
 msgid "This file is already in the trash."
 msgstr ""
 
-#: src/Abilities/Media.php:511
-msgid "Media file not found. tetherpress/list-media lists the ids."
+#: src/Abilities/Media.php:516
+msgid "Media file not found. cordwp/list-media lists the ids."
 msgstr ""
 
 #: src/Abilities/Menus.php:41
@@ -277,7 +285,7 @@ msgid "List menus"
 msgstr ""
 
 #: src/Abilities/Menus.php:42
-msgid "List navigation menus and the theme locations they are shown in. Block themes use navigation posts instead (listed here too; edit them with tetherpress/get-blocks)."
+msgid "List navigation menus and the theme locations they are shown in. Block themes use navigation posts instead (listed here too; edit them with cordwp/get-blocks)."
 msgstr ""
 
 #: src/Abilities/Menus.php:90
@@ -293,7 +301,7 @@ msgid "Add menu item"
 msgstr ""
 
 #: src/Abilities/Menus.php:126
-msgid "Add a link to a menu: a page or post (post_id), a category or tag (term_id), or any address (url, needs a title). Returns a change_id for tetherpress/undo."
+msgid "Add a link to a menu: a page or post (post_id), a category or tag (term_id), or any address (url, needs a title). Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Menus.php:152
@@ -301,7 +309,7 @@ msgid "Update menu item"
 msgstr ""
 
 #: src/Abilities/Menus.php:153
-msgid "Change the label, address, parent, new-tab setting, description or classes of a menu item. Only fields you pass change. Returns a change_id for tetherpress/undo."
+msgid "Change the label, address, parent, new-tab setting, description or classes of a menu item. Only fields you pass change. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Menus.php:172
@@ -309,7 +317,7 @@ msgid "Delete menu item"
 msgstr ""
 
 #: src/Abilities/Menus.php:173
-msgid "Remove an item from its menu (moved to the trash; sub-items move up a level). tetherpress/undo puts it back."
+msgid "Remove an item from its menu (moved to the trash; sub-items move up a level). cordwp/undo puts it back."
 msgstr ""
 
 #: src/Abilities/Menus.php:197
@@ -317,7 +325,7 @@ msgid "Reorder menu items"
 msgstr ""
 
 #: src/Abilities/Menus.php:198
-msgid "Set the order (and optionally the nesting) of all items in a menu. List every item once, parents before their sub-items. Returns a change_id for tetherpress/undo."
+msgid "Set the order (and optionally the nesting) of all items in a menu. List every item once, parents before their sub-items. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Menus.php:335
@@ -381,138 +389,106 @@ msgid "That address is not a valid link."
 msgstr ""
 
 #: src/Abilities/Menus.php:759
-msgid "Menu not found. tetherpress/list-menus lists the menus."
+msgid "Menu not found. cordwp/list-menus lists the menus."
 msgstr ""
 
 #: src/Abilities/Menus.php:778
 #: src/Abilities/Menus.php:781
-msgid "Menu item not found. tetherpress/list-menu-items lists the ids."
+msgid "Menu item not found. cordwp/list-menu-items lists the ids."
 msgstr ""
 
-#: src/Abilities/Options.php:79
+#: src/Abilities/Options.php:91
 msgid "Get site settings"
 msgstr ""
 
-#: src/Abilities/Options.php:80
-msgid "Read site settings such as title, tagline, time zone, date format, homepage and permalinks. Lists every setting tetherpress/update-options can change."
+#: src/Abilities/Options.php:92
+msgid "Read site settings such as title, tagline, time zone, date format, homepage and permalinks. Lists every setting cordwp/update-options can change."
 msgstr ""
 
-#: src/Abilities/Options.php:117
+#: src/Abilities/Options.php:129
 msgid "Update site settings"
 msgstr ""
 
-#: src/Abilities/Options.php:118
-msgid "Change one or more site settings in one step, like {\"blogname\": \"My shop\", \"posts_per_page\": 12}. Only settings listed by tetherpress/get-options. Returns a change_id for tetherpress/undo."
+#: src/Abilities/Options.php:130
+msgid "Change one or more site settings in one step, like {\"blogname\": \"My shop\", \"posts_per_page\": 12}. Only settings listed by cordwp/get-options. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: 1: option name, 2: reason.
-#: src/Abilities/Options.php:520
+#: src/Abilities/Options.php:528
 #, php-format
 msgid "Setting %1$s: %2$s"
 msgstr ""
 
-#: src/Abilities/Options.php:525
+#: src/Abilities/Options.php:533
 msgid "use a whole number."
 msgstr ""
 
-#: src/Abilities/Options.php:537
+#: src/Abilities/Options.php:545
 msgid "use true or false."
 msgstr ""
 
 #. translators: 1: minimum, 2: maximum.
-#: src/Abilities/Options.php:543
+#: src/Abilities/Options.php:551
 #, php-format
 msgid "use a number from %1$d to %2$d."
 msgstr ""
 
 #. translators: %s: allowed values.
-#: src/Abilities/Options.php:549
+#: src/Abilities/Options.php:557
 #, php-format
 msgid "use one of: %s."
 msgstr ""
 
-#: src/Abilities/Options.php:557
+#: src/Abilities/Options.php:565
 msgid "use the id of a published page."
 msgstr ""
 
-#: src/Abilities/Options.php:563
+#: src/Abilities/Options.php:571
 msgid "use the id of an existing category."
 msgstr ""
 
-#: src/Abilities/Options.php:568
+#: src/Abilities/Options.php:576
 msgid "use the id of an image in the media library, or 0."
 msgstr ""
 
-#: src/Abilities/Options.php:574
+#: src/Abilities/Options.php:582
 msgid "use a time zone name like Europe/Amsterdam, America/New_York or UTC."
 msgstr ""
 
 #. translators: %s: installed locales.
-#: src/Abilities/Options.php:581
+#: src/Abilities/Options.php:589
 #, php-format
 msgid "that language is not installed. Installed: %s."
 msgstr ""
 
-#: src/Abilities/Options.php:588
+#: src/Abilities/Options.php:596
 msgid "include at least one tag like %postname%, or pass an empty string for plain links."
 msgstr ""
 
-#: src/Abilities/Options.php:593
+#: src/Abilities/Options.php:601
 msgid "use text."
 msgstr ""
 
-#: src/Abilities/Options.php:601
+#: src/Abilities/Options.php:609
 msgid "choose a homepage first: pass page_on_front with a published page id."
 msgstr ""
 
-#: src/Abilities/Options.php:649
+#: src/Abilities/Options.php:657
 #, php-format
 msgid "These settings are protected and cannot be read or changed by AI apps: %s."
 msgstr ""
 
-#: src/Abilities/Options.php:651
+#: src/Abilities/Options.php:659
 #, php-format
-msgid "Not an allowed setting: %s. tetherpress/get-options lists the settings you can use."
+msgid "Not an allowed setting: %s. cordwp/get-options lists the settings you can use."
 msgstr ""
 
-#: src/Abilities/Plugins.php:42
+#: src/Abilities/Plugins.php:26
 msgid "List plugins"
 msgstr ""
 
-#: src/Abilities/Plugins.php:43
+#: src/Abilities/Plugins.php:27
 msgid "List installed plugins: name, version, whether each is on, and whether an update is available."
-msgstr ""
-
-#: src/Abilities/Plugins.php:85
-msgid "Activate plugin"
-msgstr ""
-
-#: src/Abilities/Plugins.php:86
-msgid "Turn on an installed plugin. Returns a change_id; tetherpress/undo turns it off again."
-msgstr ""
-
-#: src/Abilities/Plugins.php:102
-msgid "Deactivate plugin"
-msgstr ""
-
-#: src/Abilities/Plugins.php:103
-msgid "Turn off a plugin (it stays installed). Returns a change_id; tetherpress/undo turns it back on. TetherPress cannot turn itself off."
-msgstr ""
-
-#: src/Abilities/Plugins.php:167
-msgid "You cannot turn this plugin on or off. Tell the user that someone with more rights in WordPress, like an administrator, has to do this."
-msgstr ""
-
-#: src/Abilities/Plugins.php:170
-msgid "TetherPress cannot turn itself off. An administrator can pause AI access or deactivate it in wp-admin."
-msgstr ""
-
-#: src/Abilities/Plugins.php:173
-msgid "This plugin is turned on for the whole network. Only a network administrator can change that."
-msgstr ""
-
-#: src/Abilities/Plugins.php:237
-msgid "Plugin not installed. tetherpress/list-plugins lists the installed plugins."
 msgstr ""
 
 #: src/Abilities/Posts.php:48
@@ -520,7 +496,7 @@ msgid "List posts"
 msgstr ""
 
 #: src/Abilities/Posts.php:49
-msgid "List posts, pages or other content, newest first. Returns ids for tetherpress/get-post."
+msgid "List posts, pages or other content, newest first. Returns ids for cordwp/get-post."
 msgstr ""
 
 #: src/Abilities/Posts.php:85
@@ -536,7 +512,7 @@ msgid "Create post"
 msgstr ""
 
 #: src/Abilities/Posts.php:107
-msgid "Create a post, page or other content. Saved as a draft unless status says otherwise. Returns a change_id for tetherpress/undo."
+msgid "Create a post, page or other content. Saved as a draft unless status says otherwise. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Posts.php:154
@@ -544,7 +520,7 @@ msgid "Update post"
 msgstr ""
 
 #: src/Abilities/Posts.php:155
-msgid "Change fields of a post. Only fields you pass change. Returns a before/after diff and a change_id for tetherpress/undo."
+msgid "Change fields of a post. Only fields you pass change. Returns a before/after diff and a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Posts.php:195
@@ -552,93 +528,93 @@ msgid "Delete post"
 msgstr ""
 
 #: src/Abilities/Posts.php:196
-msgid "Move a post, page or other content to the trash (never deleted for good). Returns a change_id; tetherpress/undo restores it with its comments."
+msgid "Move a post, page or other content to the trash (never deleted for good). Returns a change_id; cordwp/undo restores it with its comments."
 msgstr ""
 
 #: src/Abilities/Posts.php:250
 #: src/Packs/Support.php:95
-msgid "Unknown or internal content type. tetherpress/site-info lists the types you can use."
+msgid "Unknown or internal content type. cordwp/site-info lists the types you can use."
 msgstr ""
 
 #: src/Abilities/Posts.php:263
 msgid "You cannot edit this content type. Tell the user that someone with more rights in WordPress, like an administrator, has to do this."
 msgstr ""
 
-#: src/Abilities/Posts.php:355
-#: src/Packs/Polylang.php:546
+#: src/Abilities/Posts.php:360
+#: src/Packs/PolylangPack.php:549
 msgid "WordPress did not create the post. Nothing was changed. Try once more; if it fails again, tell the user."
 msgstr ""
 
-#: src/Abilities/Posts.php:422
+#: src/Abilities/Posts.php:427
 msgid "WordPress did not save the post. Nothing was changed. Try once more; if it fails again, tell the user."
 msgstr ""
 
-#: src/Abilities/Posts.php:447
+#: src/Abilities/Posts.php:452
 msgid "This post is already in the trash."
 msgstr ""
 
-#: src/Abilities/Posts.php:507
+#: src/Abilities/Posts.php:512
 msgid "This content type has no featured image (the theme or post type does not support it)."
 msgstr ""
 
-#: src/Abilities/Posts.php:510
-msgid "featured_image must be the id of an image in the media library (tetherpress/list-media), or 0."
+#: src/Abilities/Posts.php:515
+msgid "featured_image must be the id of an image in the media library (cordwp/list-media), or 0."
 msgstr ""
 
 #. translators: 1: field name, 2: list of fields.
-#: src/Abilities/Posts.php:528
+#: src/Abilities/Posts.php:533
 #, php-format
 msgid "%1$s is not a registered custom field for this content type. You can set: %2$s."
 msgstr ""
 
-#: src/Abilities/Posts.php:528
+#: src/Abilities/Posts.php:533
 msgid "none"
 msgstr ""
 
 #. translators: %s: field name.
-#: src/Abilities/Posts.php:532
-#: src/Abilities/Posts.php:584
+#: src/Abilities/Posts.php:537
+#: src/Abilities/Posts.php:589
 #, php-format
 msgid "You cannot change the field %s. Tell the user that someone with more rights in WordPress, like an administrator, has to do this."
 msgstr ""
 
-#: src/Abilities/Posts.php:651
-#: src/Packs/Polylang.php:494
+#: src/Abilities/Posts.php:656
+#: src/Packs/PolylangPack.php:497
 msgid "You cannot create this content type. Tell the user that someone with more rights in WordPress, like an administrator, has to do this."
 msgstr ""
 
-#: src/Abilities/Posts.php:674
+#: src/Abilities/Posts.php:679
 msgid "Give the post a title or some content."
 msgstr ""
 
-#: src/Abilities/Posts.php:680
-#: src/Abilities/Posts.php:745
+#: src/Abilities/Posts.php:685
+#: src/Abilities/Posts.php:750
 #: src/Abilities/Terms.php:369
 msgid "That slug has no usable characters."
 msgstr ""
 
-#: src/Abilities/Posts.php:706
-#: src/Abilities/Posts.php:806
+#: src/Abilities/Posts.php:711
+#: src/Abilities/Posts.php:811
 msgid "To schedule a post (status future), pass a date in the future."
 msgstr ""
 
-#: src/Abilities/Posts.php:796
+#: src/Abilities/Posts.php:801
 msgid "A post needs a title or some content."
 msgstr ""
 
-#: src/Abilities/Posts.php:879
+#: src/Abilities/Posts.php:884
 msgid "Use an ISO 8601 date like 2026-12-20T09:00 (site time)."
 msgstr ""
 
-#: src/Abilities/Posts.php:900
+#: src/Abilities/Posts.php:905
 msgid "A post cannot be its own parent."
 msgstr ""
 
-#: src/Abilities/Posts.php:903
+#: src/Abilities/Posts.php:908
 msgid "The parent post does not exist."
 msgstr ""
 
-#: src/Abilities/Posts.php:911
+#: src/Abilities/Posts.php:916
 msgid "You cannot publish this content type. Save it as a draft or pending instead."
 msgstr ""
 
@@ -647,7 +623,7 @@ msgid "Site content and change history, with undo."
 msgstr ""
 
 #: src/Abilities/Shape.php:161
-msgid "No post with that id. Call tetherpress/list-posts (it takes a type, like page) to find the right one."
+msgid "No post with that id. Call cordwp/list-posts (it takes a type, like page) to find the right one."
 msgstr ""
 
 #: src/Abilities/Site.php:17
@@ -663,7 +639,7 @@ msgid "List terms"
 msgstr ""
 
 #: src/Abilities/Terms.php:48
-msgid "List categories, tags or terms of another public taxonomy, by name. Returns ids for tetherpress/assign-terms."
+msgid "List categories, tags or terms of another public taxonomy, by name. Returns ids for cordwp/assign-terms."
 msgstr ""
 
 #: src/Abilities/Terms.php:82
@@ -671,7 +647,7 @@ msgid "Create term"
 msgstr ""
 
 #: src/Abilities/Terms.php:83
-msgid "Create a category, tag or other term. Returns the new id and a change_id for tetherpress/undo."
+msgid "Create a category, tag or other term. Returns the new id and a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Terms.php:113
@@ -679,7 +655,7 @@ msgid "Update term"
 msgstr ""
 
 #: src/Abilities/Terms.php:114
-msgid "Rename a term or change its slug, description or parent. Only fields you pass change. Returns a change_id for tetherpress/undo."
+msgid "Rename a term or change its slug, description or parent. Only fields you pass change. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #: src/Abilities/Terms.php:140
@@ -687,7 +663,7 @@ msgid "Delete term"
 msgstr ""
 
 #: src/Abilities/Terms.php:141
-msgid "Delete a term. Posts lose it (posts left without a category get the default one). tetherpress/undo re-creates it with the same id and links."
+msgid "Delete a term. Posts lose it (posts left without a category get the default one). cordwp/undo re-creates it with the same id and links."
 msgstr ""
 
 #: src/Abilities/Terms.php:165
@@ -695,7 +671,7 @@ msgid "Assign terms"
 msgstr ""
 
 #: src/Abilities/Terms.php:166
-msgid "Add, replace or remove the categories, tags or other terms of a post. Terms are ids or names; missing names are created. Returns a change_id for tetherpress/undo."
+msgid "Add, replace or remove the categories, tags or other terms of a post. Terms are ids or names; missing names are created. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: %s: list of taxonomy names.
@@ -716,7 +692,7 @@ msgstr ""
 
 #: src/Abilities/Terms.php:344
 #: src/Abilities/Terms.php:428
-msgid "No term with that id. Call tetherpress/list-terms (with the taxonomy, like category) to find the right one."
+msgid "No term with that id. Call cordwp/list-terms (with the taxonomy, like category) to find the right one."
 msgstr ""
 
 #: src/Abilities/Terms.php:374
@@ -765,34 +741,12 @@ msgstr ""
 msgid "A term cannot move under its own child."
 msgstr ""
 
-#: src/Abilities/Themes.php:29
+#: src/Abilities/Themes.php:26
 msgid "List themes"
 msgstr ""
 
-#: src/Abilities/Themes.php:30
+#: src/Abilities/Themes.php:27
 msgid "List installed themes: which one is active, block or classic, parent theme, and whether an update is available."
-msgstr ""
-
-#: src/Abilities/Themes.php:63
-msgid "Switch theme"
-msgstr ""
-
-#: src/Abilities/Themes.php:64
-msgid "Make an installed theme the active theme. This changes how the whole site looks. Returns a change_id; tetherpress/undo switches back."
-msgstr ""
-
-#: src/Abilities/Themes.php:121
-msgid "Theme not installed. tetherpress/list-themes lists the installed themes."
-msgstr ""
-
-#. translators: %s: error message.
-#: src/Abilities/Themes.php:125
-#, php-format
-msgid "This theme is broken: %s"
-msgstr ""
-
-#: src/Abilities/Themes.php:128
-msgid "This theme is not allowed on this site."
 msgstr ""
 
 #: src/Abilities/Users.php:47
@@ -812,7 +766,7 @@ msgid "Get one person by id, or yourself when no id is given. Read only."
 msgstr ""
 
 #: src/Abilities/Users.php:133
-msgid "No user with that id, or the user has no published posts you can see. Call tetherpress/list-users to find the right one."
+msgid "No user with that id, or the user has no published posts you can see. Call cordwp/list-users to find the right one."
 msgstr ""
 
 #: src/Admin/AbilityList.php:145
@@ -952,165 +906,153 @@ msgid "See installed plugins"
 msgstr ""
 
 #: src/Admin/AbilityList.php:179
-msgid "Turn plugins on"
-msgstr ""
-
-#: src/Admin/AbilityList.php:180
-msgid "Turn plugins off"
-msgstr ""
-
-#: src/Admin/AbilityList.php:181
 msgid "See installed themes"
 msgstr ""
 
-#: src/Admin/AbilityList.php:182
-msgid "Switch the theme"
-msgstr ""
-
-#: src/Admin/AbilityList.php:183
+#: src/Admin/AbilityList.php:180
 msgid "Read the change history"
 msgstr ""
 
-#: src/Admin/AbilityList.php:184
+#: src/Admin/AbilityList.php:181
 msgid "Undo changes"
 msgstr ""
 
-#: src/Admin/AbilityList.php:186
+#: src/Admin/AbilityList.php:183
 msgid "Read the site’s name, address and language"
 msgstr ""
 
-#: src/Admin/AbilityList.php:187
+#: src/Admin/AbilityList.php:184
 msgid "Read the server setup (PHP and database versions)"
 msgstr ""
 
-#: src/Admin/AbilityList.php:188
+#: src/Admin/AbilityList.php:185
 msgid "Read who the app is signed in as"
 msgstr ""
 
-#: src/Admin/AbilityList.php:200
+#: src/Admin/AbilityList.php:197
 #: build/index.js:1
 #: src-ui/pages/Activity.js:35
 msgid "Posts and pages"
 msgstr ""
 
-#: src/Admin/AbilityList.php:200
+#: src/Admin/AbilityList.php:197
 msgid "Write, edit and tidy your content"
 msgstr ""
 
-#: src/Admin/AbilityList.php:201
+#: src/Admin/AbilityList.php:198
 msgid "Blocks"
 msgstr ""
 
-#: src/Admin/AbilityList.php:201
+#: src/Admin/AbilityList.php:198
 msgid "Single blocks inside a post or page"
 msgstr ""
 
-#: src/Admin/AbilityList.php:202
+#: src/Admin/AbilityList.php:199
 msgid "Media"
 msgstr ""
 
-#: src/Admin/AbilityList.php:202
+#: src/Admin/AbilityList.php:199
 msgid "Images and files in the Media Library"
 msgstr ""
 
-#: src/Admin/AbilityList.php:203
+#: src/Admin/AbilityList.php:200
 msgid "Categories and tags"
 msgstr ""
 
-#: src/Admin/AbilityList.php:203
+#: src/Admin/AbilityList.php:200
 msgid "How your posts are grouped"
 msgstr ""
 
-#: src/Admin/AbilityList.php:204
+#: src/Admin/AbilityList.php:201
 msgid "Menus"
 msgstr ""
 
-#: src/Admin/AbilityList.php:204
+#: src/Admin/AbilityList.php:201
 msgid "The links in your site’s menus"
 msgstr ""
 
-#: src/Admin/AbilityList.php:205
+#: src/Admin/AbilityList.php:202
 #: src/Admin/Describe.php:37
 msgid "Comments"
 msgstr ""
 
-#: src/Admin/AbilityList.php:205
+#: src/Admin/AbilityList.php:202
 msgid "What visitors write under your posts"
 msgstr ""
 
-#: src/Admin/AbilityList.php:206
+#: src/Admin/AbilityList.php:203
 msgid "Site settings"
 msgstr ""
 
-#: src/Admin/AbilityList.php:206
+#: src/Admin/AbilityList.php:203
 msgid "Site title, tagline and other settings"
 msgstr ""
 
-#: src/Admin/AbilityList.php:207
+#: src/Admin/AbilityList.php:204
 msgid "Users"
 msgstr ""
 
-#: src/Admin/AbilityList.php:207
+#: src/Admin/AbilityList.php:204
 msgid "People with an account (read only)"
 msgstr ""
 
-#: src/Admin/AbilityList.php:208
+#: src/Admin/AbilityList.php:205
 msgid "Plugins and themes"
 msgstr ""
 
-#: src/Admin/AbilityList.php:208
-msgid "Turn plugins on or off and switch themes"
+#: src/Admin/AbilityList.php:205
+msgid "See which plugins and themes are installed"
 msgstr ""
 
-#: src/Admin/AbilityList.php:209
+#: src/Admin/AbilityList.php:206
 msgid "History and undo"
 msgstr ""
 
-#: src/Admin/AbilityList.php:209
+#: src/Admin/AbilityList.php:206
 msgid "What AI apps changed, and taking it back"
 msgstr ""
 
-#: src/Admin/AbilityList.php:211
-msgid "More TetherPress tools"
+#: src/Admin/AbilityList.php:208
+msgid "More CordWP tools"
 msgstr ""
 
-#: src/Admin/AbilityList.php:243
+#: src/Admin/AbilityList.php:240
 msgid "WordPress site info"
 msgstr ""
 
-#: src/Admin/AbilityList.php:243
+#: src/Admin/AbilityList.php:240
 msgid "Built into WordPress: the site’s name, address and setup"
 msgstr ""
 
-#: src/Admin/AbilityList.php:244
+#: src/Admin/AbilityList.php:241
 msgid "Your WordPress account"
 msgstr ""
 
-#: src/Admin/AbilityList.php:244
+#: src/Admin/AbilityList.php:241
 msgid "Built into WordPress: who the app is signed in as"
 msgstr ""
 
-#: src/Admin/Admin.php:36
+#: src/Admin/Admin.php:43
 #: build/index.js:1
 #: src-ui/components/Header.js:40
-#: src-ui/lib/state.js:25
+#: src-ui/lib/state.js:23
 msgid "AI access on"
 msgstr ""
 
-#: src/Admin/Admin.php:36
+#: src/Admin/Admin.php:43
 #: build/index.js:1
 #: src-ui/components/Header.js:41
-#: src-ui/lib/state.js:26
+#: src-ui/lib/state.js:24
 msgid "AI access paused"
 msgstr ""
 
-#: src/Admin/Admin.php:40
-#: src/OAuth/ConsentPage.php:105
+#: src/Admin/Admin.php:47
+#: src/OAuth/ConsentPage.php:106
 #: src/WeeklyEmail.php:357
-msgid "Open TetherPress"
+msgid "Open CordWP"
 msgstr ""
 
-#: src/Admin/Admin.php:65
+#: src/Admin/Admin.php:76
 msgid "Open"
 msgstr ""
 
@@ -1121,7 +1063,7 @@ msgstr ""
 #: build/index.js:1
 #: build/index.js:2
 #: src-ui/components/common.js:82
-#: src-ui/pages/Connect.js:145
+#: src-ui/pages/Connect.js:144
 msgid "AI app"
 msgstr ""
 
@@ -1134,37 +1076,37 @@ msgid "Could not create the key."
 msgstr ""
 
 #: src/Admin/Assets.php:79
-msgid "TetherPress is missing its admin files. Run \"npm install && npm run build\" or install a release zip."
+msgid "CordWP is missing its admin files. Run \"npm install && npm run build\" or install a release zip."
 msgstr ""
 
 #. translators: %s: what was undone, e.g. Edited page “About us”.
-#: src/Admin/ChangeLog.php:272
+#: src/Admin/ChangeLog.php:277
 #, php-format
 msgid "Undid: %s"
 msgstr ""
 
-#: src/Admin/ChangeLog.php:272
+#: src/Admin/ChangeLog.php:277
 msgid "Undid a change"
 msgstr ""
 
-#: src/Admin/ChangeLog.php:468
-#: src/Admin/ChangeLog.php:469
+#: src/Admin/ChangeLog.php:473
+#: src/Admin/ChangeLog.php:474
 msgid "(none)"
 msgstr ""
 
-#: src/Admin/ChangeLog.php:468
+#: src/Admin/ChangeLog.php:473
 msgid "(a password)"
 msgstr ""
 
-#: src/Admin/ChangeLog.php:469
+#: src/Admin/ChangeLog.php:474
 msgid "(a new password)"
 msgstr ""
 
-#: src/Admin/ChangeLog.php:572
+#: src/Admin/ChangeLog.php:577
 msgid "This change hasn’t been undone, so there is nothing to redo."
 msgstr ""
 
-#: src/Admin/ChangeLog.php:579
+#: src/Admin/ChangeLog.php:584
 msgid "This change doesn’t exist anymore. It may be older than your history setting."
 msgstr ""
 
@@ -1213,7 +1155,7 @@ msgid "Pingbacks"
 msgstr ""
 
 #: src/Admin/Describe.php:47
-#: src/Admin/Describe.php:285
+#: src/Admin/Describe.php:284
 #: build/index.js:1
 #: src-ui/pages/ChangeDetail.js:409
 msgid "item"
@@ -1230,7 +1172,7 @@ msgid "item #%d"
 msgstr ""
 
 #: src/Admin/Describe.php:62
-#: src/JournalTypes.php:227
+#: src/JournalTypes.php:278
 msgid "(no title)"
 msgstr ""
 
@@ -1411,192 +1353,188 @@ msgid "Show avatars"
 msgstr ""
 
 #: src/Admin/Describe.php:221
-msgid "Search engines may index the site"
-msgstr ""
-
-#: src/Admin/Describe.php:222
 msgid "Default category"
 msgstr ""
 
-#: src/Admin/Describe.php:223
+#: src/Admin/Describe.php:222
 msgid "Site icon"
 msgstr ""
 
-#: src/Admin/Describe.php:224
+#: src/Admin/Describe.php:223
 msgid "Thumbnail width"
 msgstr ""
 
-#: src/Admin/Describe.php:225
+#: src/Admin/Describe.php:224
 msgid "Thumbnail height"
 msgstr ""
 
-#: src/Admin/Describe.php:226
+#: src/Admin/Describe.php:225
 msgid "Medium image width"
 msgstr ""
 
-#: src/Admin/Describe.php:227
+#: src/Admin/Describe.php:226
 msgid "Medium image height"
 msgstr ""
 
-#: src/Admin/Describe.php:228
+#: src/Admin/Describe.php:227
 msgid "Large image width"
 msgstr ""
 
-#: src/Admin/Describe.php:229
+#: src/Admin/Describe.php:228
 msgid "Large image height"
 msgstr ""
 
 #. translators: 1: post type name, 2: quoted title.
-#: src/Admin/Describe.php:296
+#: src/Admin/Describe.php:295
 #, php-format
 msgid "Created draft %2$s"
 msgstr ""
 
-#: src/Admin/Describe.php:296
+#: src/Admin/Describe.php:295
 #, php-format
 msgid "Created %1$s %2$s"
 msgstr ""
 
 #. translators: %s: post type name.
-#: src/Admin/Describe.php:298
+#: src/Admin/Describe.php:297
 #, php-format
 msgid "New %s"
 msgstr ""
 
 #. translators: 1: post type name, 2: quoted title.
-#: src/Admin/Describe.php:309
+#: src/Admin/Describe.php:308
 #, php-format
 msgid "Moved %1$s %2$s to the trash"
 msgstr ""
 
-#: src/Admin/Describe.php:310
+#: src/Admin/Describe.php:309
 msgid "Can be restored from the trash"
 msgstr ""
 
-#: src/Admin/Describe.php:317
+#: src/Admin/Describe.php:316
 msgid "a custom field"
 msgid_plural "custom fields"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: post type name, 2: quoted title.
-#: src/Admin/Describe.php:322
+#: src/Admin/Describe.php:321
 #, php-format
 msgid "Edited %1$s %2$s"
 msgstr ""
 
 #. translators: %d: number of items.
-#: src/Admin/Describe.php:332
+#: src/Admin/Describe.php:331
 #, php-format
 msgid "Changed %d item"
 msgid_plural "Changed %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Describe.php:343
+#: src/Admin/Describe.php:342
 msgid "Changed the site tagline"
 msgstr ""
 
-#: src/Admin/Describe.php:344
+#: src/Admin/Describe.php:343
 msgid "Changed the site title"
 msgstr ""
 
-#: src/Admin/Describe.php:345
+#: src/Admin/Describe.php:344
 msgid "Changed the home page"
 msgstr ""
 
-#: src/Admin/Describe.php:346
+#: src/Admin/Describe.php:345
 msgid "Changed what the home page shows"
 msgstr ""
 
 #. translators: %s: setting name.
-#: src/Admin/Describe.php:349
+#: src/Admin/Describe.php:348
 #, php-format
 msgid "Changed the setting %s"
 msgstr ""
 
-#: src/Admin/Describe.php:352
+#: src/Admin/Describe.php:351
 msgid "New setting"
 msgstr ""
 
 #. translators: 1: field name, 2: quoted title.
-#: src/Admin/Describe.php:369
+#: src/Admin/Describe.php:368
 #, php-format
 msgid "Changed %1$s on %2$s"
 msgstr ""
 
-#: src/Admin/Describe.php:372
+#: src/Admin/Describe.php:371
 #, php-format
 msgid "%d custom field"
 msgid_plural "%d custom fields"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Describe.php:373
+#: src/Admin/Describe.php:372
 msgid "Custom field"
 msgstr ""
 
 #. translators: %s: what was created, e.g. category “Promo”.
-#: src/Admin/Describe.php:386
+#: src/Admin/Describe.php:385
 #, php-format
 msgid "Created %s"
 msgstr ""
 
 #. translators: %s: what was deleted, e.g. category “Promo”.
-#: src/Admin/Describe.php:389
+#: src/Admin/Describe.php:388
 #, php-format
 msgid "Deleted %s"
 msgstr ""
 
 #. translators: %s: what was changed, e.g. category “Promo”.
-#: src/Admin/Describe.php:392
+#: src/Admin/Describe.php:391
 #, php-format
 msgid "Changed %s"
 msgstr ""
 
 #. translators: %d: number of things changed.
-#: src/Admin/Describe.php:405
+#: src/Admin/Describe.php:404
 #, php-format
 msgid "%d thing changed"
 msgid_plural "%d things changed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Describe.php:527
+#: src/Admin/Describe.php:526
 msgid "This was turned off on your site. Nothing changed."
 msgstr ""
 
-#: src/Admin/Describe.php:529
+#: src/Admin/Describe.php:528
 msgid "Something went wrong. Nothing changed."
 msgstr ""
 
-#: src/Admin/Describe.php:531
+#: src/Admin/Describe.php:530
 msgid "Nothing changed."
 msgstr ""
 
 #. translators: 1: action, e.g. "update post", 2: quoted target (may be empty).
-#: src/Admin/Describe.php:535
+#: src/Admin/Describe.php:534
 #, php-format
 msgid "Tried to %1$s %2$s"
 msgstr ""
 
 #. translators: %s: tool name.
-#: src/Admin/Describe.php:548
+#: src/Admin/Describe.php:547
 #, php-format
 msgid "Looked at: %s"
 msgstr ""
 
-#: src/Admin/Describe.php:549
+#: src/Admin/Describe.php:548
 msgid "Only read, nothing changed"
 msgstr ""
 
 #. translators: 1: quoted tool name, 2: plugin name.
-#: src/Admin/Describe.php:560
+#: src/Admin/Describe.php:559
 #, php-format
 msgid "Ran %1$s from %2$s"
 msgstr ""
 
-#: src/Admin/Describe.php:561
+#: src/Admin/Describe.php:560
 msgid "Plugin tool, can’t be undone"
 msgstr ""
 
@@ -1621,7 +1559,7 @@ msgstr ""
 #: build/index.js:1
 #: build/index.js:2
 #: src-ui/components/Header.js:55
-#: src-ui/pages/Abilities.js:402
+#: src-ui/pages/Abilities.js:396
 msgid "Abilities"
 msgstr ""
 
@@ -1629,7 +1567,7 @@ msgstr ""
 #: build/index.js:1
 #: build/index.js:2
 #: src-ui/components/Header.js:59
-#: src-ui/pages/ConnectedApps.js:167
+#: src-ui/pages/ConnectedApps.js:164
 msgid "Connected apps"
 msgstr ""
 
@@ -1643,7 +1581,7 @@ msgid "Settings"
 msgstr ""
 
 #: src/Admin/Menu.php:106
-msgid "TetherPress needs JavaScript to show this page."
+msgid "CordWP needs JavaScript to show this page."
 msgstr ""
 
 #: src/Admin/RestController.php:184
@@ -1656,7 +1594,7 @@ msgstr ""
 
 #: src/Admin/RestController.php:436
 #: build/index.js:5
-#: src-ui/pages/Connect.js:696
+#: src-ui/pages/Connect.js:689
 msgid "Give the key a name, like “Zed on my laptop”."
 msgstr ""
 
@@ -1669,7 +1607,7 @@ msgid "Pick one of the history lengths in the list."
 msgstr ""
 
 #: src/Admin/SiteSettings.php:139
-msgid "This isn’t a TetherPress settings file."
+msgid "This isn’t a CordWP settings file."
 msgstr ""
 
 #: src/Admin/Time.php:52
@@ -1738,7 +1676,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Admin/Todos.php:32
-#: src/OAuth/ConsentPage.php:113
+#: src/OAuth/ConsentPage.php:114
 msgid "AI access is paused"
 msgstr ""
 
@@ -1748,7 +1686,7 @@ msgstr ""
 
 #: src/Admin/Todos.php:36
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:481
+#: src-ui/pages/Abilities.js:475
 msgid "Turn back on"
 msgstr ""
 
@@ -1771,7 +1709,7 @@ msgstr ""
 
 #: src/Admin/Todos.php:93
 #: build/index.js:8
-#: src-ui/pages/Health.js:260
+#: src-ui/pages/Health.js:257
 msgid "Fix it for me"
 msgstr ""
 
@@ -1892,108 +1830,66 @@ msgid "If the app can add a remote MCP server by link, paste this link and press
 msgstr ""
 
 #: src/Connect/Links.php:143
-msgid "If it can’t sign in, create an app key in TetherPress and use the app-key setup instead."
+msgid "If it can’t sign in, create an app key in CordWP and use the app-key setup instead."
 msgstr ""
 
 #. translators: %d: post id.
-#: src/CoreTypes.php:72
+#: src/CoreTypes.php:68
 #, php-format
 msgid "Post %d or its taxonomy no longer exists."
 msgstr ""
 
 #. translators: 1: taxonomy name, like Categories. 2: post label.
-#: src/CoreTypes.php:87
+#: src/CoreTypes.php:83
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: src/CoreTypes.php:93
+#: src/CoreTypes.php:89
 msgid "You cannot change the terms of this post. Ask an administrator to do it."
 msgstr ""
 
 #. translators: %d: comment id.
-#: src/CoreTypes.php:151
+#: src/CoreTypes.php:147
 #, php-format
 msgid "Comment #%d"
 msgstr ""
 
-#: src/CoreTypes.php:153
+#: src/CoreTypes.php:149
 msgid "Anonymous"
 msgstr ""
 
 #. translators: 1: comment author. 2: post label.
-#: src/CoreTypes.php:155
+#: src/CoreTypes.php:151
 #, php-format
 msgid "Comment by %1$s on %2$s"
 msgstr ""
 
 #. translators: %d: comment id.
-#: src/CoreTypes.php:163
-#: src/CoreTypes.php:206
+#: src/CoreTypes.php:160
+#: src/CoreTypes.php:211
 #, php-format
 msgid "Comment %d no longer exists, so this change cannot be undone."
 msgstr ""
 
-#: src/CoreTypes.php:165
+#: src/CoreTypes.php:163
 msgid "You cannot change this comment. Ask an administrator to do it."
 msgstr ""
 
-#: src/CoreTypes.php:201
+#: src/CoreTypes.php:168
+msgid "Undo would move this comment back to a post you cannot edit. Ask an administrator to do it."
+msgstr ""
+
+#: src/CoreTypes.php:206
 msgid "The saved comment is unreadable."
 msgstr ""
 
-#: src/CoreTypes.php:229
+#: src/CoreTypes.php:234
 msgid "Could not write the comment back."
 msgstr ""
 
-#: src/CoreTypes.php:252
+#: src/CoreTypes.php:257
 msgid "Could not move the comment to the trash."
-msgstr ""
-
-#. translators: %s: plugin name.
-#: src/CoreTypes.php:275
-#, php-format
-msgid "Plugin “%s”"
-msgstr ""
-
-#: src/CoreTypes.php:278
-msgid "You cannot turn plugins on or off. Ask an administrator to do it."
-msgstr ""
-
-#: src/CoreTypes.php:304
-msgid "TetherPress cannot turn itself off."
-msgstr ""
-
-#. translators: %s: plugin file.
-#: src/CoreTypes.php:308
-#, php-format
-msgid "Plugin %s is not installed."
-msgstr ""
-
-#: src/CoreTypes.php:320
-msgid "WordPress did not change the plugin state. Nothing was changed. Try once more; if it fails again, tell the user."
-msgstr ""
-
-#: src/CoreTypes.php:353
-msgid "The active theme cannot be removed."
-msgstr ""
-
-#: src/CoreTypes.php:354
-msgid "Active theme"
-msgstr ""
-
-#: src/CoreTypes.php:355
-msgid "You cannot switch themes. Ask an administrator to do it."
-msgstr ""
-
-#. translators: %s: theme folder.
-#: src/CoreTypes.php:373
-#, php-format
-msgid "Theme %s is not installed or is broken."
-msgstr ""
-
-#: src/CoreTypes.php:379
-msgid "WordPress did not switch the theme. Nothing was changed. Try once more; if it fails again, tell the user."
 msgstr ""
 
 #: src/Gate.php:69
@@ -2005,27 +1901,27 @@ msgid "You do not have permission to do this."
 msgstr ""
 
 #: src/Gate.php:89
-msgid "AI access is paused on this site, so nothing can be read or changed right now. Tell the user: an administrator can turn it back on in WordPress under TetherPress › Settings › AI access. Do not retry until then."
+msgid "AI access is paused on this site, so nothing can be read or changed right now. Tell the user: an administrator can turn it back on in WordPress under CordWP › Settings › AI access. Do not retry until then."
 msgstr ""
 
 #. translators: %s: ability name.
 #: src/Gate.php:95
 #, php-format
-msgid "An administrator turned off %s on this site. Tell the user: it can be turned back on in WordPress under TetherPress › Abilities. Other tools still work."
+msgid "An administrator turned off %s on this site. Tell the user: it can be turned back on in WordPress under CordWP › Abilities. Other tools still work."
 msgstr ""
 
 #: src/Gate.php:159
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:473
+#: src-ui/pages/Abilities.js:467
 msgid "AI access is paused."
 msgstr ""
 
 #: src/Gate.php:164
-msgid "This is turned off in TetherPress."
+msgid "This is turned off in CordWP."
 msgstr ""
 
 #: src/Gate.php:171
-msgid "The app is not signed in to this site. Connect it again from TetherPress › Connect an AI."
+msgid "The app is not signed in to this site. Connect it again from CordWP › Connect an AI."
 msgstr ""
 
 #. translators: 1: ability name, 2: person's display name.
@@ -2047,7 +1943,7 @@ msgid "There is nothing to undo for this."
 msgstr ""
 
 #: src/Health/Checks.php:121
-msgid "WordPress can’t edit .htaccess. Remove the TetherPress lines from it by hand."
+msgid "WordPress can’t edit .htaccess. Remove the CordWP lines from it by hand."
 msgstr ""
 
 #: src/Health/Checks.php:152
@@ -2230,7 +2126,7 @@ msgstr ""
 #. translators: 1: minimum PHP version, 2: minimum WordPress version.
 #: src/Health/Checks.php:301
 #, php-format
-msgid "TetherPress needs PHP %1$s and WordPress %2$s or newer."
+msgid "CordWP needs PHP %1$s and WordPress %2$s or newer."
 msgstr ""
 
 #: src/Health/Checks.php:315
@@ -2238,7 +2134,7 @@ msgid "History is being saved"
 msgstr ""
 
 #: src/Health/Checks.php:315
-msgid "TetherPress database tables are in place."
+msgid "CordWP database tables are in place."
 msgstr ""
 
 #: src/Health/Checks.php:317
@@ -2246,7 +2142,7 @@ msgid "History can’t be saved"
 msgstr ""
 
 #: src/Health/Checks.php:317
-msgid "Some TetherPress database tables are missing."
+msgid "Some CordWP database tables are missing."
 msgstr ""
 
 #: src/Health/Checks.php:351
@@ -2266,7 +2162,7 @@ msgid "Not checked"
 msgstr ""
 
 #: src/Health/Checks.php:474
-msgid "Fix it in TetherPress"
+msgid "Fix it in CordWP"
 msgstr ""
 
 #: src/Journal.php:139
@@ -2297,66 +2193,66 @@ msgstr ""
 msgid "The change history is incomplete, so nothing was changed."
 msgstr ""
 
-#: src/Journal.php:737
-msgid "No change with that id. Call tetherpress/list-changes to see recent changes and their ids."
+#: src/Journal.php:780
+msgid "No change with that id. Call cordwp/list-changes to see recent changes and their ids."
 msgstr ""
 
-#: src/Journal.php:740
-msgid "That change was already undone. tetherpress/list-changes shows it with its redo id, if you want it back."
+#: src/Journal.php:783
+msgid "That change was already undone. cordwp/list-changes shows it with its redo id, if you want it back."
 msgstr ""
 
-#: src/Journal.php:743
+#: src/Journal.php:786
 msgid "Only an administrator can undo another user's changes."
 msgstr ""
 
-#: src/Journal.php:761
+#: src/Journal.php:806
 msgid "You cannot undo this change. Ask an administrator to do it."
 msgstr ""
 
-#: src/Journal.php:764
+#: src/Journal.php:809
 msgid "Only an administrator can undo this kind of change. Ask one to undo it."
 msgstr ""
 
 #. translators: %s: list of changed objects.
-#: src/Journal.php:779
+#: src/Journal.php:824
 #, php-format
 msgid "Changed since: %s. Undo would overwrite those later edits. Pass force=true to undo anyway, or only=[...] to undo just the parts that did not change."
 msgstr ""
 
-#: src/Journal.php:808
-msgid "That change was already undone, or is being undone right now. Call tetherpress/list-changes to check."
+#: src/Journal.php:853
+msgid "That change was already undone, or is being undone right now. Call cordwp/list-changes to check."
 msgstr ""
 
 #. translators: %s: object label.
-#: src/Journal.php:837
+#: src/Journal.php:882
 #, php-format
 msgid "%s no longer exists."
 msgstr ""
 
 #. translators: %s: object label.
-#: src/Journal.php:846
+#: src/Journal.php:891
 #, php-format
 msgid "Could not restore %s."
 msgstr ""
 
 #. translators: %s: object label.
-#: src/Journal.php:865
+#: src/Journal.php:910
 #, php-format
 msgid "%s did not go back to its earlier state (WordPress or another plugin changed it on save), so nothing was undone."
 msgstr ""
 
 #. translators: %s: list of names.
-#: src/Journal.php:956
+#: src/Journal.php:1001
 #, php-format
 msgid "Not part of this change: %s. Use post field names (like title) or row ids from the change details."
 msgstr ""
 
-#: src/Journal.php:959
+#: src/Journal.php:1004
 msgid "Nothing in this change matches what you asked to undo."
 msgstr ""
 
 #. translators: %d: number of other objects.
-#: src/Journal.php:1021
+#: src/Journal.php:1066
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
@@ -2364,101 +2260,113 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: post id.
-#: src/JournalTypes.php:98
-#: src/JournalTypes.php:144
-#: src/JournalTypes.php:256
-#: src/Packs/Polylang.php:618
+#: src/JournalTypes.php:122
+#: src/JournalTypes.php:195
+#: src/JournalTypes.php:307
+#: src/Packs/PolylangPack.php:621
 #, php-format
 msgid "Post %d no longer exists, so this change cannot be undone."
 msgstr ""
 
 #. translators: %d: post id.
-#: src/JournalTypes.php:102
+#: src/JournalTypes.php:127
 #, php-format
 msgid "You cannot change post %d. Ask an administrator to do it."
 msgstr ""
 
-#: src/JournalTypes.php:139
+#. translators: 1: post title, 2: status like publish or private.
+#: src/JournalTypes.php:142
+#, php-format
+msgid "Undo would set “%1$s” back to %2$s, and you cannot publish this content type. Ask an editor to undo it, or pass only=[...] with the fields to undo except status."
+msgstr ""
+
+#. translators: %s: post title.
+#: src/JournalTypes.php:157
+#, php-format
+msgid "Undo would give “%s” back to another author, and you cannot edit other people's posts. Ask an editor to undo it."
+msgstr ""
+
+#: src/JournalTypes.php:190
 msgid "The saved post state is unreadable."
 msgstr ""
 
-#: src/JournalTypes.php:183
+#: src/JournalTypes.php:234
 msgid "Could not write the post back."
 msgstr ""
 
-#: src/JournalTypes.php:203
+#: src/JournalTypes.php:254
 msgid "Could not move the post to the trash."
 msgstr ""
 
 #. translators: %d: post id.
-#: src/JournalTypes.php:223
+#: src/JournalTypes.php:274
 #, php-format
 msgid "Post #%d"
 msgstr ""
 
 #. translators: 1: content type, like Page. 2: title.
 #. translators: 1: taxonomy, like Category. 2: term name.
-#: src/JournalTypes.php:229
-#: src/JournalTypes.php:484
+#: src/JournalTypes.php:280
+#: src/JournalTypes.php:542
 #, php-format
 msgid "%1$s “%2$s”"
 msgstr ""
 
 #. translators: 1: custom field name. 2: object it belongs to.
-#: src/JournalTypes.php:244
+#: src/JournalTypes.php:295
 #, php-format
 msgid "Field “%1$s” on %2$s"
 msgstr ""
 
-#: src/JournalTypes.php:259
+#: src/JournalTypes.php:317
 msgid "You cannot change this field. Ask an administrator to do it."
 msgstr ""
 
-#: src/JournalTypes.php:360
+#: src/JournalTypes.php:418
 msgid "Could not write a custom field back."
 msgstr ""
 
-#: src/JournalTypes.php:377
+#: src/JournalTypes.php:435
 msgid "Could not remove the setting."
 msgstr ""
 
 #. translators: %s: option name.
-#: src/JournalTypes.php:380
+#: src/JournalTypes.php:438
 #, php-format
 msgid "Setting “%s”"
 msgstr ""
 
-#: src/JournalTypes.php:381
+#: src/JournalTypes.php:439
 msgid "Only an administrator can undo setting changes. Ask one to undo it."
 msgstr ""
 
-#: src/JournalTypes.php:413
+#: src/JournalTypes.php:471
 msgid "The saved setting is unreadable."
 msgstr ""
 
-#: src/JournalTypes.php:445
+#: src/JournalTypes.php:503
 msgid "Could not write the setting back."
 msgstr ""
 
-#: src/JournalTypes.php:474
+#: src/JournalTypes.php:532
 msgid "Could not delete the term (it may be the default category)."
 msgstr ""
 
 #. translators: %d: term id.
-#: src/JournalTypes.php:480
+#: src/JournalTypes.php:538
 #, php-format
 msgid "Term #%d"
 msgstr ""
 
-#: src/JournalTypes.php:503
+#: src/JournalTypes.php:561
 msgid "You cannot change this term. Ask an administrator to do it."
 msgstr ""
 
-#: src/JournalTypes.php:545
+#: src/JournalTypes.php:603
 msgid "The saved term is unreadable."
 msgstr ""
 
-#: src/JournalTypes.php:618
+#: src/JournalTypes.php:676
 msgid "Could not re-create the term."
 msgstr ""
 
@@ -2547,112 +2455,112 @@ msgstr ""
 msgid "Deleted user"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:56
+#: src/OAuth/ConsentPage.php:57
 msgid "Read and change posts, pages and media"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:57
-msgid "Change settings and run plugin tools"
-msgstr ""
-
 #: src/OAuth/ConsentPage.php:58
-msgid "Every change is saved, and you can undo it"
+msgid "Change everyday settings and run plugin tools"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:69
+#: src/OAuth/ConsentPage.php:59
+msgid "Changes are saved first, and most can be undone"
+msgstr ""
+
+#: src/OAuth/ConsentPage.php:70
 #, php-format
 msgid "%1$s wants to work on %2$s"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:71
+#: src/OAuth/ConsentPage.php:72
 #, php-format
 msgid "Signed in as %1$s · %2$s"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:74
+#: src/OAuth/ConsentPage.php:75
 #: build/index.js:1
 #: src-ui/components/ui/alert-dialog.js:50
 msgid "Cancel"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:75
+#: src/OAuth/ConsentPage.php:76
 msgid "Allow"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:78
+#: src/OAuth/ConsentPage.php:79
 #, php-format
-msgid "%s acts as you, with your rights. Disconnect it any time in TetherPress."
+msgid "%s acts as you, with your rights. Disconnect it any time in CordWP."
 msgstr ""
 
 #. translators: %s: app name.
-#: src/OAuth/ConsentPage.php:82
+#: src/OAuth/ConsentPage.php:83
 #: build/index.js:3
-#: src-ui/pages/Connect.js:334
+#: src-ui/pages/Connect.js:333
 #, js-format,php-format
 msgid "Connect %s"
 msgstr ""
 
 #. translators: %s: app name.
-#: src/OAuth/ConsentPage.php:93
-#: src/OAuth/ConsentPage.php:101
+#: src/OAuth/ConsentPage.php:94
+#: src/OAuth/ConsentPage.php:102
 #: build/index.js:3
-#: src-ui/pages/Connect.js:281
+#: src-ui/pages/Connect.js:280
 #, js-format,php-format
 msgid "%s is connected"
 msgstr ""
 
 #. translators: %s: app name.
-#: src/OAuth/ConsentPage.php:95
+#: src/OAuth/ConsentPage.php:96
 #, php-format
 msgid "You can close this tab and go back to %s."
 msgstr ""
 
 #. translators: %s: app name.
-#: src/OAuth/ConsentPage.php:97
+#: src/OAuth/ConsentPage.php:98
 #, php-format
 msgid "Didn’t open? Open %s"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:109
+#: src/OAuth/ConsentPage.php:110
 msgid "AI access is paused on this site"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:110
-msgid "An administrator paused AI access. Turn it back on in TetherPress › Home, then try connecting again."
+#: src/OAuth/ConsentPage.php:111
+msgid "An administrator paused AI access. Turn it back on in CordWP › Home, then try connecting again."
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:117
+#: src/OAuth/ConsentPage.php:118
 msgid "Sign in as someone else"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:121
+#: src/OAuth/ConsentPage.php:122
 msgid "Your account can’t connect AI apps"
 msgstr ""
 
 #. translators: 1: user name, 2: their role, 3: role needed.
-#: src/OAuth/ConsentPage.php:123
+#: src/OAuth/ConsentPage.php:124
 #, php-format
 msgid "You’re signed in as %1$s (%2$s). Ask a site administrator to give you the %3$s role, or to connect the app for you."
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:126
+#: src/OAuth/ConsentPage.php:127
 msgid "Can’t connect"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:134
+#: src/OAuth/ConsentPage.php:135
 msgid "This sign-in link can’t be used"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:135
+#: src/OAuth/ConsentPage.php:136
 msgid "Go back to the app and try connecting again."
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:138
+#: src/OAuth/ConsentPage.php:139
 msgid "Sign-in problem"
 msgstr ""
 
-#: src/OAuth/ConsentPage.php:157
-msgid "Secured by TetherPress · open source"
+#: src/OAuth/ConsentPage.php:158
+msgid "Secured by CordWP · open source"
 msgstr ""
 
 #: src/OAuth/Endpoints.php:105
@@ -2667,162 +2575,163 @@ msgstr ""
 msgid "token is required."
 msgstr ""
 
-#: src/OAuth/Tokens.php:66
+#: src/OAuth/Tokens.php:102
+#: src/OAuth/Tokens.php:159
+msgid "This sign-in code was already used, so the connection made with it was ended for safety. Start the connection again."
+msgstr ""
+
+#: src/OAuth/Tokens.php:112
 msgid "The sign-in code is invalid or expired. Start the connection again."
 msgstr ""
 
-#: src/OAuth/Tokens.php:74
-msgid "This sign-in code was already used."
-msgstr ""
-
-#: src/OAuth/Tokens.php:77
+#: src/OAuth/Tokens.php:129
 msgid "The code was issued to another app."
 msgstr ""
 
-#: src/OAuth/Tokens.php:80
+#: src/OAuth/Tokens.php:132
 msgid "redirect_uri does not match the sign-in request."
 msgstr ""
 
-#: src/OAuth/Tokens.php:83
+#: src/OAuth/Tokens.php:135
 msgid "PKCE check failed: code_verifier does not match."
 msgstr ""
 
-#: src/OAuth/Tokens.php:86
-#: src/OAuth/Tokens.php:169
+#: src/OAuth/Tokens.php:138
+#: src/OAuth/Tokens.php:232
 msgid "Tokens are only issued for this site's MCP endpoint."
 msgstr ""
 
-#: src/OAuth/Tokens.php:90
-#: src/OAuth/Tokens.php:173
+#: src/OAuth/Tokens.php:142
+#: src/OAuth/Tokens.php:236
 msgid "The user who approved this app no longer exists."
 msgstr ""
 
-#: src/OAuth/Tokens.php:151
+#: src/OAuth/Tokens.php:214
 msgid "refresh_token is missing."
 msgstr ""
 
-#: src/OAuth/Tokens.php:155
+#: src/OAuth/Tokens.php:218
 msgid "The refresh token is not valid. Connect the app again."
 msgstr ""
 
-#: src/OAuth/Tokens.php:160
+#: src/OAuth/Tokens.php:223
 msgid "This refresh token was already used, so the connection was ended for safety. Connect the app again."
 msgstr ""
 
-#: src/OAuth/Tokens.php:163
+#: src/OAuth/Tokens.php:226
 msgid "The connection ended. Connect the app again."
 msgstr ""
 
-#: src/OAuth/Tokens.php:166
+#: src/OAuth/Tokens.php:229
 msgid "The refresh token was issued to another app."
 msgstr ""
 
-#: src/OAuth/Tokens.php:186
+#: src/OAuth/Tokens.php:249
 msgid "The refresh token was just used. Try again."
 msgstr ""
 
-#: src/Packs/Acf.php:42
+#: src/Packs/AcfPack.php:42
 msgid "See which custom fields a post has, read their values and change them with type checks."
 msgstr ""
 
-#: src/Packs/Acf.php:62
+#: src/Packs/AcfPack.php:62
 msgid "List custom fields"
 msgstr ""
 
-#: src/Packs/Acf.php:63
+#: src/Packs/AcfPack.php:63
 msgid "ACF field groups and fields (key, name, label, type, choices) for a post, or for a content type."
 msgstr ""
 
-#: src/Packs/Acf.php:84
+#: src/Packs/AcfPack.php:84
 msgid "Get custom field values"
 msgstr ""
 
-#: src/Packs/Acf.php:85
+#: src/Packs/AcfPack.php:85
 msgid "Stored ACF values of a post (images as ids, dates as Ymd). Repeater, group and flexible content come back with sub field names."
 msgstr ""
 
-#: src/Packs/Acf.php:105
+#: src/Packs/AcfPack.php:105
 msgid "Update custom field values"
 msgstr ""
 
-#: src/Packs/Acf.php:106
-msgid "Change ACF values of a post: {\"values\": {\"field_name\": value}}. Checks types (text, number, select, true/false, image id, url, email, date YYYY-MM-DD and more). Returns a diff and a change_id for tetherpress/undo."
+#: src/Packs/AcfPack.php:106
+msgid "Change ACF values of a post: {\"values\": {\"field_name\": value}}. Checks types (text, number, select, true/false, image id, url, email, date YYYY-MM-DD and more). Returns a diff and a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/Acf.php:313
+#: src/Packs/AcfPack.php:313
 msgid "Unknown content type, or you cannot edit it."
 msgstr ""
 
-#: src/Packs/Acf.php:317
+#: src/Packs/AcfPack.php:317
 msgid "Pass a post id or a post_type."
 msgstr ""
 
 #. translators: %s: field name.
-#: src/Packs/Acf.php:350
-#: src/Packs/Acf.php:528
+#: src/Packs/AcfPack.php:350
+#: src/Packs/AcfPack.php:528
 #, php-format
-msgid "This post has no custom field \"%s\". tetherpress/acf-list-fields lists them."
+msgid "This post has no custom field \"%s\". cordwp/acf-list-fields lists them."
 msgstr ""
 
 #. translators: 1: field name. 2: field type.
-#: src/Packs/Acf.php:405
+#: src/Packs/AcfPack.php:405
 #, php-format
 msgid "%1$s is a %2$s field; writing that type is not supported yet. Edit it in wp-admin."
 msgstr ""
 
-#: src/Packs/Acf.php:408
+#: src/Packs/AcfPack.php:408
 msgid "this field is required."
 msgstr ""
 
-#: src/Packs/Acf.php:416
+#: src/Packs/AcfPack.php:416
 msgid "expected text."
 msgstr ""
 
 #. translators: %d: number of characters.
-#: src/Packs/Acf.php:421
+#: src/Packs/AcfPack.php:421
 #, php-format
 msgid "at most %d characters."
 msgstr ""
 
-#: src/Packs/Acf.php:431
+#: src/Packs/AcfPack.php:431
 msgid "expected a number."
 msgstr ""
 
 #. translators: %s: minimum.
-#: src/Packs/Acf.php:435
+#: src/Packs/AcfPack.php:435
 #, php-format
 msgid "must be at least %s."
 msgstr ""
 
 #. translators: %s: maximum.
-#: src/Packs/Acf.php:439
+#: src/Packs/AcfPack.php:439
 #, php-format
 msgid "must be at most %s."
 msgstr ""
 
-#: src/Packs/Acf.php:448
+#: src/Packs/AcfPack.php:448
 msgid "expected an email address."
 msgstr ""
 
-#: src/Packs/Acf.php:455
+#: src/Packs/AcfPack.php:455
 msgid "expected true or false."
 msgstr ""
 
-#: src/Packs/Acf.php:472
+#: src/Packs/AcfPack.php:472
 msgid "expected a date like 2026-12-31."
 msgstr ""
 
-#: src/Packs/Acf.php:485
+#: src/Packs/AcfPack.php:485
 msgid "pick one choice."
 msgstr ""
 
 #. translators: %s: list of choices.
-#: src/Packs/Acf.php:497
+#: src/Packs/AcfPack.php:497
 #, php-format
 msgid "not one of the choices: %s."
 msgstr ""
 
-#: src/Packs/Acf.php:519
+#: src/Packs/AcfPack.php:519
 msgid "Pass at least one field in values."
 msgstr ""
 
@@ -2832,55 +2741,55 @@ msgstr ""
 msgid "No block at path %s."
 msgstr ""
 
-#: src/Packs/Kadence.php:35
+#: src/Packs/KadencePack.php:35
 msgid "Find Kadence blocks in a page, read their settings and change them without touching the rest of the page."
 msgstr ""
 
-#: src/Packs/Kadence.php:54
+#: src/Packs/KadencePack.php:54
 msgid "List Kadence blocks"
 msgstr ""
 
-#: src/Packs/Kadence.php:55
+#: src/Packs/KadencePack.php:55
 msgid "Kadence blocks in a post, in page order, with their path, name, attributes and a short text preview."
 msgstr ""
 
-#: src/Packs/Kadence.php:62
+#: src/Packs/KadencePack.php:62
 msgid "Get Kadence block"
 msgstr ""
 
-#: src/Packs/Kadence.php:63
+#: src/Packs/KadencePack.php:63
 msgid "One Kadence block by path: all attributes, its inner HTML and its inner blocks."
 msgstr ""
 
-#: src/Packs/Kadence.php:76
+#: src/Packs/KadencePack.php:76
 msgid "Update Kadence block"
 msgstr ""
 
-#: src/Packs/Kadence.php:77
-msgid "Change attributes of one Kadence block. Pass only the attributes to change; null removes one. The rest of the page stays exactly as it was. Returns a diff and a change_id for tetherpress/undo."
+#: src/Packs/KadencePack.php:77
+msgid "Change attributes of one Kadence block. Pass only the attributes to change; null removes one. The rest of the page stays exactly as it was. Returns a diff and a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/Kadence.php:148
+#: src/Packs/KadencePack.php:148
 msgid "A block path looks like 0 or 2.1."
 msgstr ""
 
 #. translators: %s: block path.
-#: src/Packs/Kadence.php:153
+#: src/Packs/KadencePack.php:153
 #, php-format
-msgid "No block at path %s. tetherpress/kadence-list-blocks shows the paths."
+msgid "No block at path %s. cordwp/kadence-list-blocks shows the paths."
 msgstr ""
 
 #. translators: %s: block name.
-#: src/Packs/Kadence.php:157
+#: src/Packs/KadencePack.php:157
 #, php-format
 msgid "The block at that path is %s, not a Kadence block."
 msgstr ""
 
-#: src/Packs/Kadence.php:203
+#: src/Packs/KadencePack.php:203
 msgid "Pass at least one attribute to change."
 msgstr ""
 
-#: src/Packs/Kadence.php:239
+#: src/Packs/KadencePack.php:239
 msgid "The new attributes could not be written into the block markup."
 msgstr ""
 
@@ -2897,173 +2806,173 @@ msgstr ""
 #. translators: %s: plugin name, like Yoast SEO.
 #: src/Packs/Packs.php:173
 #, php-format
-msgid "%s (TetherPress pack)"
+msgid "%s (CordWP pack)"
 msgstr ""
 
-#: src/Packs/Polylang.php:40
+#: src/Packs/PolylangPack.php:40
 msgid "See the site's languages, set the language of a post, link translations and start a translation as a draft."
 msgstr ""
 
-#: src/Packs/Polylang.php:64
+#: src/Packs/PolylangPack.php:64
 msgid "List languages"
 msgstr ""
 
-#: src/Packs/Polylang.php:65
+#: src/Packs/PolylangPack.php:65
 msgid "Languages set up in Polylang, the default language, and which content types are translated."
 msgstr ""
 
-#: src/Packs/Polylang.php:75
+#: src/Packs/PolylangPack.php:75
 msgid "Get translations"
 msgstr ""
 
-#: src/Packs/Polylang.php:76
+#: src/Packs/PolylangPack.php:76
 msgid "The language of a post, its translations (one post per language) and the languages it is still missing."
 msgstr ""
 
-#: src/Packs/Polylang.php:86
+#: src/Packs/PolylangPack.php:86
 msgid "Set post language"
 msgstr ""
 
-#: src/Packs/Polylang.php:87
-msgid "Set the language of a post. Returns a change_id for tetherpress/undo."
+#: src/Packs/PolylangPack.php:87
+msgid "Set the language of a post. Returns a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/Polylang.php:101
+#: src/Packs/PolylangPack.php:101
 msgid "Link translations"
 msgstr ""
 
-#: src/Packs/Polylang.php:102
-msgid "Make posts translations of each other. Pass the whole group as {\"en\": 12, \"fr\": 34}; each post must already have that language. Posts that were in these groups but are not listed get unlinked. Returns a change_id for tetherpress/undo."
+#: src/Packs/PolylangPack.php:102
+msgid "Make posts translations of each other. Pass the whole group as {\"en\": 12, \"fr\": 34}; each post must already have that language. Posts that were in these groups but are not listed get unlinked. Returns a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/Polylang.php:133
+#: src/Packs/PolylangPack.php:133
 msgid "Create translation draft"
 msgstr ""
 
-#: src/Packs/Polylang.php:134
-msgid "Copy a post into a new draft in another language and link it as its translation. The copy keeps the original text: translate it next with tetherpress/update-post. Returns the new id and a change_id for tetherpress/undo."
+#: src/Packs/PolylangPack.php:134
+msgid "Copy a post into a new draft in another language and link it as its translation. The copy keeps the original text: translate it next with cordwp/update-post. Returns the new id and a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: 1: language code. 2: list of codes.
-#: src/Packs/Polylang.php:270
+#: src/Packs/PolylangPack.php:273
 #, php-format
 msgid "Unknown language \"%1$s\". Languages on this site: %2$s."
 msgstr ""
 
 #. translators: %s: content type.
-#: src/Packs/Polylang.php:279
+#: src/Packs/PolylangPack.php:282
 #, php-format
 msgid "Polylang does not translate the content type \"%s\" on this site."
 msgstr ""
 
 #. translators: 1: post id. 2: language code.
-#: src/Packs/Polylang.php:331
+#: src/Packs/PolylangPack.php:334
 #, php-format
-msgid "Post %1$d is already the \"%2$s\" translation in this group. Link the translations differently first (tetherpress/polylang-link-translations)."
+msgid "Post %1$d is already the \"%2$s\" translation in this group. Link the translations differently first (cordwp/polylang-link-translations)."
 msgstr ""
 
-#: src/Packs/Polylang.php:356
+#: src/Packs/PolylangPack.php:359
 msgid "Polylang did not save the language."
 msgstr ""
 
-#: src/Packs/Polylang.php:379
+#: src/Packs/PolylangPack.php:382
 msgid "Pass at least two posts, one per language."
 msgstr ""
 
-#: src/Packs/Polylang.php:382
+#: src/Packs/PolylangPack.php:385
 msgid "Each post can appear only once."
 msgstr ""
 
 #. translators: 1: post id. 2: its language. 3: requested language.
-#: src/Packs/Polylang.php:401
+#: src/Packs/PolylangPack.php:404
 #, php-format
-msgid "Post %1$d has the language \"%2$s\", not \"%3$s\". Set its language first with tetherpress/polylang-set-language."
+msgid "Post %1$d has the language \"%2$s\", not \"%3$s\". Set its language first with cordwp/polylang-set-language."
 msgstr ""
 
-#: src/Packs/Polylang.php:404
+#: src/Packs/PolylangPack.php:407
 msgid "Translations must all be the same content type."
 msgstr ""
 
-#: src/Packs/Polylang.php:460
+#: src/Packs/PolylangPack.php:463
 msgid "Polylang did not link the translations as asked."
 msgstr ""
 
-#: src/Packs/Polylang.php:498
-msgid "The post has no language yet. Set it first with tetherpress/polylang-set-language."
+#: src/Packs/PolylangPack.php:501
+msgid "The post has no language yet. Set it first with cordwp/polylang-set-language."
 msgstr ""
 
 #. translators: 1: language code. 2: post id.
-#: src/Packs/Polylang.php:503
+#: src/Packs/PolylangPack.php:506
 #, php-format
 msgid "This post already has a \"%1$s\" translation: post %2$d."
 msgstr ""
 
 #. translators: %s: post label.
-#: src/Packs/Polylang.php:653
+#: src/Packs/PolylangPack.php:656
 #, php-format
 msgid "Language of %s"
 msgstr ""
 
 #. translators: %s: post label.
-#: src/Packs/Polylang.php:688
+#: src/Packs/PolylangPack.php:691
 #, php-format
 msgid "Translations of %s"
 msgstr ""
 
-#: src/Packs/RankMath.php:33
+#: src/Packs/RankMathPack.php:33
 msgid "Read and change Rank Math titles, descriptions, focus keywords, robots settings and social previews."
 msgstr ""
 
-#: src/Packs/RankMath.php:86
+#: src/Packs/RankMathPack.php:86
 msgid "Get Rank Math SEO fields"
 msgstr ""
 
-#: src/Packs/RankMath.php:87
+#: src/Packs/RankMathPack.php:87
 msgid "Rank Math fields of one post (title, description, focus keyword, robots, canonical, social, primary category) with its SEO score."
 msgstr ""
 
-#: src/Packs/RankMath.php:97
+#: src/Packs/RankMathPack.php:97
 msgid "Update Rank Math SEO fields"
 msgstr ""
 
-#: src/Packs/RankMath.php:98
-msgid "Change Rank Math fields of one post. Only fields you pass change. Returns a diff and a change_id for tetherpress/undo."
+#: src/Packs/RankMathPack.php:98
+msgid "Change Rank Math fields of one post. Only fields you pass change. Returns a diff and a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: %s: list of directives.
-#: src/Packs/RankMath.php:146
+#: src/Packs/RankMathPack.php:146
 #, php-format
 msgid "Unknown robots directives: %s."
 msgstr ""
 
-#: src/Packs/RankMath.php:149
+#: src/Packs/RankMathPack.php:149
 msgid "Pass index or noindex, not both."
 msgstr ""
 
-#: src/Packs/SlimSeo.php:33
+#: src/Packs/SlimSeoPack.php:33
 msgid "Read and change Slim SEO titles, descriptions, noindex and canonical URLs."
 msgstr ""
 
-#: src/Packs/SlimSeo.php:43
+#: src/Packs/SlimSeoPack.php:43
 msgid "Get Slim SEO fields"
 msgstr ""
 
-#: src/Packs/SlimSeo.php:44
+#: src/Packs/SlimSeoPack.php:44
 msgid "Slim SEO fields of one post: title, description, noindex and canonical URL. Empty means Slim SEO generates it."
 msgstr ""
 
-#: src/Packs/SlimSeo.php:54
+#: src/Packs/SlimSeoPack.php:54
 msgid "Update Slim SEO fields"
 msgstr ""
 
-#: src/Packs/SlimSeo.php:55
-msgid "Change Slim SEO fields of one post. Only fields you pass change; empty text clears a field. Returns a diff and a change_id for tetherpress/undo."
+#: src/Packs/SlimSeoPack.php:55
+msgid "Change Slim SEO fields of one post. Only fields you pass change; empty text clears a field. Returns a diff and a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: %s: plugin name.
 #: src/Packs/Support.php:69
 #, php-format
-msgid "%s is not active, or this version does not offer what TetherPress needs."
+msgid "%s is not active, or this version does not offer what CordWP needs."
 msgstr ""
 
 #: src/Packs/Support.php:75
@@ -3071,7 +2980,7 @@ msgid "You cannot change this. Tell the user that someone with more rights in Wo
 msgstr ""
 
 #: src/Packs/Support.php:92
-msgid "No post with that id. Call tetherpress/list-posts (it takes a type, like page or product) to find the right one."
+msgid "No post with that id. Call cordwp/list-posts (it takes a type, like page or product) to find the right one."
 msgstr ""
 
 #: src/Packs/Support.php:98
@@ -3099,243 +3008,253 @@ msgstr ""
 msgid "The primary category must be one of the categories the post is in."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:44
+#: src/Packs/WooCommercePack.php:45
 msgid "List, create and edit simple products, read orders, change order status and add order notes."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:120
+#: src/Packs/WooCommercePack.php:121
 msgid "List products"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:121
-msgid "WooCommerce products, newest first, with price and stock. Returns ids for tetherpress/woocommerce-get-product."
+#: src/Packs/WooCommercePack.php:122
+msgid "WooCommerce products, newest first, with price and stock. Returns ids for cordwp/woocommerce-get-product."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:152
+#: src/Packs/WooCommercePack.php:153
 msgid "Get product"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:153
+#: src/Packs/WooCommercePack.php:154
 msgid "One WooCommerce product with prices, stock, descriptions, categories and images."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:160
+#: src/Packs/WooCommercePack.php:161
 msgid "Create product"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:161
-msgid "Create a simple WooCommerce product. Saved as a draft unless status says otherwise. Returns the new id and a change_id for tetherpress/undo."
+#: src/Packs/WooCommercePack.php:162
+msgid "Create a simple WooCommerce product. Saved as a draft unless status says otherwise. Returns the new id and a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:168
+#: src/Packs/WooCommercePack.php:169
 msgid "Update product"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:169
-msgid "Change fields of a WooCommerce product. Only fields you pass change; prices and stock only on simple products. Returns a diff and a change_id for tetherpress/undo."
+#: src/Packs/WooCommercePack.php:170
+msgid "Change fields of a WooCommerce product. Only fields you pass change; prices and stock only on simple products. Returns a diff and a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:176
+#: src/Packs/WooCommercePack.php:177
 msgid "List orders"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:177
+#: src/Packs/WooCommercePack.php:178
 msgid "WooCommerce orders, newest first: number, status, total, customer name. No payment data."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:202
+#: src/Packs/WooCommercePack.php:203
 msgid "Get order"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:203
+#: src/Packs/WooCommercePack.php:204
 msgid "One WooCommerce order: items, totals, addresses and notes. No payment data; email and phone are masked unless you can manage WooCommerce."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:210
+#: src/Packs/WooCommercePack.php:211
 msgid "Update order status"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:211
-msgid "Change an order's status, with an optional note. WooCommerce may email the customer about the new status; undo cannot take an email back. Returns a change_id for tetherpress/undo."
+#: src/Packs/WooCommercePack.php:212
+msgid "Change an order's status, with an optional note. WooCommerce may email the customer about the new status; undo cannot take an email back. Returns a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:232
+#: src/Packs/WooCommercePack.php:233
 msgid "Add order note"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:233
-msgid "Add a note to an order. Private by default; customer_note=true also emails it to the customer, which undo cannot take back. Returns a change_id for tetherpress/undo."
+#: src/Packs/WooCommercePack.php:234
+msgid "Add a note to an order. Private by default; customer_note=true also emails it to the customer, which undo cannot take back. Returns a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:362
+#: src/Packs/WooCommercePack.php:363
 msgid "Unknown product category."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:391
-#: src/Packs/WooCommerce.php:566
-#: src/Packs/WooCommerce.php:605
+#: src/Packs/WooCommercePack.php:394
+#: src/Packs/WooCommercePack.php:569
+#: src/Packs/WooCommercePack.php:608
 msgid "Product not found."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:431
+#: src/Packs/WooCommercePack.php:434
 msgid "A product needs a name."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:438
+#: src/Packs/WooCommercePack.php:441
 msgid "You cannot publish products. Save it as a draft or pending instead."
 msgstr ""
 
 #. translators: 1: product type. 2: field names.
-#: src/Packs/WooCommerce.php:445
+#: src/Packs/WooCommercePack.php:448
 #, php-format
 msgid "This is a %1$s product; change %2$s on its variations in wp-admin. Only simple products are supported here."
 msgstr ""
 
 #. translators: %s: field name.
-#: src/Packs/WooCommerce.php:456
+#: src/Packs/WooCommercePack.php:459
 #, php-format
 msgid "%s must be a number like 19.90, or empty."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:463
+#: src/Packs/WooCommercePack.php:466
 msgid "The sale price must be lower than the regular price."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:469
+#: src/Packs/WooCommercePack.php:472
 msgid "Another product already uses that SKU."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:479
+#: src/Packs/WooCommercePack.php:482
 msgid "stock_quantity needs manage_stock on."
 msgstr ""
 
 #. translators: %d: term id.
-#: src/Packs/WooCommerce.php:493
+#: src/Packs/WooCommercePack.php:496
 #, php-format
 msgid "Product category %d does not exist."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:547
+#: src/Packs/WooCommercePack.php:550
 msgid "WooCommerce did not create the product."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:743
-#: src/Packs/WooCommerce.php:917
-#: src/Packs/WooCommerce.php:975
+#: src/Packs/WooCommercePack.php:746
+#: src/Packs/WooCommercePack.php:920
+#: src/Packs/WooCommercePack.php:978
 msgid "Order not found."
 msgstr ""
 
 #. translators: %s: list of statuses.
-#: src/Packs/WooCommerce.php:768
-#: src/Packs/WooCommerce.php:884
+#: src/Packs/WooCommercePack.php:771
+#: src/Packs/WooCommercePack.php:887
 #, php-format
 msgid "Unknown order status. Use one of: %s."
 msgstr ""
 
 #. translators: %s: status.
-#: src/Packs/WooCommerce.php:929
+#: src/Packs/WooCommercePack.php:932
 #, php-format
 msgid "WooCommerce kept the status \"%s\"."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:956
+#: src/Packs/WooCommercePack.php:959
 msgid "The note is empty."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:979
+#: src/Packs/WooCommercePack.php:982
 msgid "WooCommerce did not add the note."
 msgstr ""
 
 #. translators: %d: product id.
-#: src/Packs/WooCommerce.php:1020
+#: src/Packs/WooCommercePack.php:1023
 #, php-format
 msgid "Product %d no longer exists, so this change cannot be undone."
 msgstr ""
 
 #. translators: %s: product name.
-#: src/Packs/WooCommerce.php:1036
+#: src/Packs/WooCommercePack.php:1039
 #, php-format
 msgid "Product “%s”"
 msgstr ""
 
+#: src/Packs/WooCommercePack.php:1052
+msgid "Undo would publish this product again, and you cannot publish products. Ask a shop manager to undo it."
+msgstr ""
+
 #. translators: %d: order id.
-#: src/Packs/WooCommerce.php:1065
+#: src/Packs/WooCommercePack.php:1077
 #, php-format
 msgid "Order %d no longer exists, so this change cannot be undone."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:1067
-msgid "Status restored by TetherPress undo."
+#: src/Packs/WooCommercePack.php:1079
+msgid "Status restored by CordWP undo."
 msgstr ""
 
 #. translators: %d: order id.
-#: src/Packs/WooCommerce.php:1073
+#: src/Packs/WooCommercePack.php:1085
 #, php-format
 msgid "Status of order #%d"
 msgstr ""
 
-#: src/Packs/WooCommerce.php:1093
+#: src/Packs/WooCommercePack.php:1105
 msgid "A deleted order note cannot be brought back."
 msgstr ""
 
-#: src/Packs/WooCommerce.php:1101
+#: src/Packs/WooCommercePack.php:1113
 msgid "Could not remove the order note."
 msgstr ""
 
 #. translators: %d: note id.
-#: src/Packs/WooCommerce.php:1105
+#: src/Packs/WooCommercePack.php:1117
 #, php-format
 msgid "Order note #%d"
 msgstr ""
 
-#: src/Packs/Yoast.php:35
+#: src/Packs/YoastPack.php:35
 msgid "Read and change Yoast SEO titles, descriptions, focus keyphrases, social previews and robots settings."
 msgstr ""
 
-#: src/Packs/Yoast.php:89
+#: src/Packs/YoastPack.php:89
 msgid "Get Yoast SEO fields"
 msgstr ""
 
-#: src/Packs/Yoast.php:90
+#: src/Packs/YoastPack.php:90
 msgid "Yoast SEO fields of one post (title, description, focus keyphrase, robots, canonical, social, primary category) with its SEO and readability scores."
 msgstr ""
 
-#: src/Packs/Yoast.php:100
+#: src/Packs/YoastPack.php:100
 msgid "Update Yoast SEO fields"
 msgstr ""
 
-#: src/Packs/Yoast.php:101
-msgid "Change Yoast SEO fields of one post. Only fields you pass change. Returns a diff and a change_id for tetherpress/undo."
+#: src/Packs/YoastPack.php:101
+msgid "Change Yoast SEO fields of one post. Only fields you pass change. Returns a diff and a change_id for cordwp/undo."
 msgstr ""
 
-#: src/Packs/Yoast.php:108
+#: src/Packs/YoastPack.php:108
 msgid "Get Yoast SEO site settings"
 msgstr ""
 
-#: src/Packs/Yoast.php:109
+#: src/Packs/YoastPack.php:109
 msgid "The title separator Yoast uses in SEO titles, and the separators you can choose."
 msgstr ""
 
-#: src/Packs/Yoast.php:119
+#: src/Packs/YoastPack.php:119
 msgid "Update Yoast SEO site settings"
 msgstr ""
 
-#: src/Packs/Yoast.php:120
-msgid "Change the title separator (%%sep%%) used in SEO titles across the site. Returns a change_id for tetherpress/undo."
+#: src/Packs/YoastPack.php:120
+msgid "Change the title separator (%%sep%%) used in SEO titles across the site. Returns a change_id for cordwp/undo."
 msgstr ""
 
 #. translators: %s: list of separator ids.
-#: src/Packs/Yoast.php:298
+#: src/Packs/YoastPack.php:298
 #, php-format
 msgid "Unknown separator. Choose one of: %s."
 msgstr ""
 
-#: src/Packs/Yoast.php:327
+#: src/Packs/YoastPack.php:327
 msgid "Yoast did not save the separator."
 msgstr ""
 
-#: src/Plugin.php:100
-msgid "TetherPress needs WordPress 6.9 or newer (the Abilities API)."
+#: src/Plugin.php:122
+msgid "CordWP needs WordPress 6.9 or newer (the Abilities API)."
+msgstr ""
+
+#. translators: %s: version number.
+#: src/Plugin.php:137
+#, php-format
+msgid "CordWP cannot start its MCP server: another plugin loaded an older copy of MCP Adapter. CordWP needs MCP Adapter %s or newer. Update or turn off the plugin that bundles the older copy."
 msgstr ""
 
 #. translators: 1: app name, 2: what it tried, e.g. "Tried to update post “About”", 3: why it failed.
@@ -3392,7 +3311,7 @@ msgstr[1] ""
 
 #: src/WeeklyEmail.php:285
 #: build/index.js:1
-#: src-ui/pages/Home.js:220
+#: src-ui/pages/Home.js:217
 msgid "Needs you"
 msgstr ""
 
@@ -3403,7 +3322,7 @@ msgid "Here is what AI apps did on %1$s from %2$s to %3$s."
 msgstr ""
 
 #: src/WeeklyEmail.php:309
-msgid "You get this email because “Email me a weekly summary” is on in TetherPress › Settings › History. Turn it off there to stop these emails."
+msgid "You get this email because “Email me a weekly summary” is on in CordWP › Settings › History. Turn it off there to stop these emails."
 msgstr ""
 
 #. translators: %s: person's name.
@@ -3413,19 +3332,15 @@ msgstr ""
 msgid "Hi %s,"
 msgstr ""
 
-#. translators: %s: link to the TetherPress Home screen.
+#. translators: %s: link to the CordWP Home screen.
 #: src/WeeklyEmail.php:330
 #, php-format
-msgid "See everything and undo changes on the TetherPress Home screen: %s"
-msgstr ""
-
-#: tetherpress.php:36
-msgid "TetherPress is missing its vendor folder. Run \"composer install\" or install a release zip."
+msgid "See everything and undo changes on the CordWP Home screen: %s"
 msgstr ""
 
 #: build/index.js:1
 #: src-ui/components/Header.js:78
-msgid "TetherPress sections"
+msgid "CordWP sections"
 msgstr ""
 
 #: build/index.js:1
@@ -3572,80 +3487,80 @@ msgid "This goes back to how it was before %1$s changed it at %2$s."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:57
+#: src-ui/components/undo.js:56
 msgid "You can redo it later from Activity."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:80
-#: src-ui/components/undo.js:94
+#: src-ui/components/undo.js:79
+#: src-ui/components/undo.js:93
 msgid "Change redone."
 msgstr ""
 
 #. translators: %s: title.
 #: build/index.js:1
-#: src-ui/components/undo.js:97
+#: src-ui/components/undo.js:96
 #, js-format
 msgid "Change undone. “%s” is restored."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:103
+#: src-ui/components/undo.js:99
 msgid "Change undone."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:108
-#: src-ui/components/undo.js:217
+#: src-ui/components/undo.js:104
+#: src-ui/components/undo.js:210
 msgid "Redo"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:121
+#: src-ui/components/undo.js:117
 msgid "Someone edited this after the AI app. Check what changed before you undo."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:140
+#: src-ui/components/undo.js:136
 msgid "Redo this change?"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:141
+#: src-ui/components/undo.js:137
 msgid "Undo this change?"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:145
+#: src-ui/components/undo.js:141
 msgid "Redo change"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:168
+#: src-ui/components/undo.js:163
 #: src-ui/pages/Activity.js:38
 #: src-ui/pages/ChangeDetail.js:266
 msgid "Failed"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:172
+#: src-ui/components/undo.js:166
 #: src-ui/pages/ChangeDetail.js:268
 msgid "No undo"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:175
+#: src-ui/components/undo.js:169
 #: src-ui/pages/ChangeDetail.js:270
 msgid "Read"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:181
+#: src-ui/components/undo.js:175
 msgid "Redone"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:182
+#: src-ui/components/undo.js:176
 #: src-ui/pages/Activity.js:37
 #: src-ui/pages/Activity.js:135
 #: src-ui/pages/ChangeDetail.js:272
@@ -3654,43 +3569,43 @@ msgstr ""
 
 #. translators: %s: change title.
 #: build/index.js:1
-#: src-ui/components/undo.js:201
+#: src-ui/components/undo.js:195
 #, js-format
 msgid "Redo: %s"
 msgstr ""
 
 #. translators: %s: change title.
 #: build/index.js:1
-#: src-ui/components/undo.js:208
+#: src-ui/components/undo.js:202
 #, js-format
 msgid "Undo: %s"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/components/undo.js:218
+#: src-ui/components/undo.js:210
 msgid "Undo"
 msgstr ""
 
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:547
+#: src-ui/pages/Abilities.js:541
 #: src-ui/pages/Home.js:67
 msgid "Dismiss"
 msgstr ""
 
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:234
+#: src-ui/pages/Abilities.js:228
 #: src-ui/pages/Activity.js:175
 #: src-ui/pages/ChangeDetail.js:198
-#: src-ui/pages/ConnectedApps.js:190
+#: src-ui/pages/ConnectedApps.js:187
 #: src-ui/pages/Home.js:106
 msgid "Loading"
 msgstr ""
 
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:386
+#: src-ui/pages/Abilities.js:380
 #: src-ui/pages/Home.js:159
 msgid "AI access is back on."
 msgstr ""
@@ -3701,51 +3616,51 @@ msgid "Fixed. AI apps can sign in now."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/pages/Home.js:182
+#: src-ui/pages/Home.js:179
 msgid "Hidden from Needs you."
 msgstr ""
 
 #. translators: %d: count.
 #: build/index.js:1
-#: src-ui/pages/Home.js:226
+#: src-ui/pages/Home.js:223
 #, js-format
 msgid "%d things"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/pages/Home.js:261
+#: src-ui/pages/Home.js:258
 msgid "Nothing needs you right now."
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/pages/Home.js:279
+#: src-ui/pages/Home.js:273
 msgid "Latest activity"
 msgstr ""
 
 #: build/index.js:1
-#: src-ui/pages/Home.js:286
+#: src-ui/pages/Home.js:280
 msgid "See all activity"
 msgstr ""
 
 #: build/index.js:1
 #: src-ui/pages/Activity.js:315
-#: src-ui/pages/Home.js:308
+#: src-ui/pages/Home.js:302
 msgid "No changes yet"
 msgstr ""
 
 #: build/index.js:1
 #: build/index.js:2
 #: src-ui/pages/Activity.js:322
-#: src-ui/pages/Connect.js:135
-#: src-ui/pages/ConnectedApps.js:178
-#: src-ui/pages/ConnectedApps.js:215
-#: src-ui/pages/Home.js:315
+#: src-ui/pages/Connect.js:134
+#: src-ui/pages/ConnectedApps.js:175
+#: src-ui/pages/ConnectedApps.js:212
+#: src-ui/pages/Home.js:309
 msgid "Connect an AI app"
 msgstr ""
 
 #: build/index.js:1
 #: src-ui/pages/Activity.js:327
-#: src-ui/pages/Home.js:323
+#: src-ui/pages/Home.js:314
 msgid "When an AI app edits a post, uploads an image or changes a setting, you’ll see it here with a button to undo it."
 msgstr ""
 
@@ -3814,7 +3729,7 @@ msgstr ""
 #. translators: %s: number.
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:616
+#: src-ui/pages/Abilities.js:610
 #: src-ui/pages/Activity.js:373
 #, js-format
 msgid "%s change"
@@ -3846,14 +3761,14 @@ msgstr ""
 
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:749
+#: src-ui/pages/Abilities.js:743
 #: src-ui/pages/Activity.js:337
 msgid "Nothing matches these filters"
 msgstr ""
 
 #: build/index.js:1
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:764
+#: src-ui/pages/Abilities.js:755
 #: src-ui/pages/Activity.js:346
 msgid "Clear filters"
 msgstr ""
@@ -4134,7 +4049,7 @@ msgid "The other edits stay as they are now."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ChangeDetail.js:616
+#: src-ui/pages/ChangeDetail.js:613
 msgid "The later edit is removed too."
 msgstr ""
 
@@ -4146,7 +4061,7 @@ msgstr ""
 #: build/index.js:2
 #: src-ui/pages/Abilities.js:43
 #: src-ui/pages/Abilities.js:53
-#: src-ui/pages/ConnectedApps.js:93
+#: src-ui/pages/ConnectedApps.js:90
 msgid "Changes"
 msgstr ""
 
@@ -4164,98 +4079,98 @@ msgstr ""
 
 #. translators: %s: number.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:87
+#: src-ui/pages/Abilities.js:84
 #, js-format
 msgid "All %s off"
 msgstr ""
 
 #. translators: 1: on, 2: total.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:99
-#: src-ui/pages/Abilities.js:580
+#: src-ui/pages/Abilities.js:93
+#: src-ui/pages/Abilities.js:574
 #, js-format
 msgid "%1$s of %2$s on"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:175
+#: src-ui/pages/Abilities.js:169
 msgid "Hide the list"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:176
+#: src-ui/pages/Abilities.js:170
 msgid "Show the list"
 msgstr ""
 
 #. translators: %s: group or plugin name.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:190
+#: src-ui/pages/Abilities.js:184
 #, js-format
 msgid "Everything in %s"
 msgstr ""
 
 #. translators: %s: ability.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:328
+#: src-ui/pages/Abilities.js:322
 #, js-format
 msgid "“%s” is on."
 msgstr ""
 
 #. translators: %s: ability.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:335
+#: src-ui/pages/Abilities.js:329
 #, js-format
 msgid "“%s” is off. AI apps can’t use it now."
 msgstr ""
 
 #. translators: %s: plugin.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:350
+#: src-ui/pages/Abilities.js:344
 #, js-format
 msgid "Everything in %s is on."
 msgstr ""
 
 #. translators: %s: plugin.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:357
+#: src-ui/pages/Abilities.js:351
 #, js-format
 msgid "Everything in %s is off. AI apps can’t use it now."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:371
+#: src-ui/pages/Abilities.js:365
 msgid "Everything is on again."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:372
+#: src-ui/pages/Abilities.js:366
 msgid "Everything is off. AI apps can still connect, but can’t do anything."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:403
+#: src-ui/pages/Abilities.js:397
 msgid "What AI apps can do on your site. Everything starts on. Switch off anything you’d rather they didn’t touch."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:417
+#: src-ui/pages/Abilities.js:411
 msgid "Turn all on"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:421
-#: src-ui/pages/Abilities.js:779
+#: src-ui/pages/Abilities.js:415
+#: src-ui/pages/Abilities.js:770
 msgid "Turn all off"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:475
+#: src-ui/pages/Abilities.js:469
 msgid "AI apps can’t do anything right now. These switches apply when you turn access back on."
 msgstr ""
 
 #. translators: 1: plugin, 2: number.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:498
+#: src-ui/pages/Abilities.js:492
 #, js-format
 msgid "%1$s added %2$s new thing AI apps can do"
 msgid_plural "%1$s added %2$s new things AI apps can do"
@@ -4263,28 +4178,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:509
+#: src-ui/pages/Abilities.js:503
 msgid "They’re on, like everything else. Turn off any you’d rather AI apps didn’t use."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:540
+#: src-ui/pages/Abilities.js:534
 msgid "Review them"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:555
+#: src-ui/pages/Abilities.js:549
 msgid "All abilities are off"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:557
+#: src-ui/pages/Abilities.js:551
 msgid "AI apps can still connect, but they can’t read or change anything. Turn things back on one by one, or all at once."
 msgstr ""
 
 #. translators: 1: on, 2: total.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:566
+#: src-ui/pages/Abilities.js:560
 #, js-format
 msgid "%1$s of %2$s ability is on"
 msgid_plural "%1$s of %2$s abilities are on"
@@ -4293,88 +4208,88 @@ msgstr[1] ""
 
 #. translators: %s: number.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:606
+#: src-ui/pages/Abilities.js:600
 #, js-format
 msgid "%s read"
 msgstr ""
 
 #. translators: %s: number.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:626
+#: src-ui/pages/Abilities.js:620
 #, js-format
 msgid "%s delete"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:653
-#: src-ui/pages/Abilities.js:654
+#: src-ui/pages/Abilities.js:647
+#: src-ui/pages/Abilities.js:648
 msgid "Search abilities"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:660
+#: src-ui/pages/Abilities.js:654
 msgid "Plugin"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:666
+#: src-ui/pages/Abilities.js:660
 msgid "All plugins"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:676
+#: src-ui/pages/Abilities.js:670
 msgid "On or off"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:682
+#: src-ui/pages/Abilities.js:676
 msgid "On and off"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:684
+#: src-ui/pages/Abilities.js:678
 msgid "Only on"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:687
+#: src-ui/pages/Abilities.js:681
 msgid "Only off"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:709
+#: src-ui/pages/Abilities.js:703
 msgid "Close all groups"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:710
+#: src-ui/pages/Abilities.js:704
 msgid "Open all groups"
 msgstr ""
 
 #. translators: %s: search text.
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:743
+#: src-ui/pages/Abilities.js:737
 #, js-format
 msgid "Nothing matches “%s”"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:763
+#: src-ui/pages/Abilities.js:754
 msgid "Clear search"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:768
+#: src-ui/pages/Abilities.js:759
 msgid "Try one word, like “order” or “delete”."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:778
+#: src-ui/pages/Abilities.js:769
 msgid "Turn everything off?"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Abilities.js:784
+#: src-ui/pages/Abilities.js:775
 msgid "AI apps stay connected, but they can’t read or change anything until you turn things back on here. To stop everything for a while, you can also pause AI access in Settings."
 msgstr ""
 
@@ -4392,405 +4307,405 @@ msgstr ""
 
 #. translators: %s: person.
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:79
+#: src-ui/pages/ConnectedApps.js:76
 #, js-format
 msgid "for %s"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:101
+#: src-ui/pages/ConnectedApps.js:98
 msgid "Signs in with"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:115
+#: src-ui/pages/ConnectedApps.js:112
 msgid "Not used for a while"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:120
+#: src-ui/pages/ConnectedApps.js:117
 msgid "See changes"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:123
-#: src-ui/pages/ConnectedApps.js:263
+#: src-ui/pages/ConnectedApps.js:120
+#: src-ui/pages/ConnectedApps.js:260
 msgid "Disconnect"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:168
+#: src-ui/pages/ConnectedApps.js:165
 msgid "Each app works with the rights of the person who connected it."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:209
+#: src-ui/pages/ConnectedApps.js:206
 msgid "No AI apps connected"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:219
+#: src-ui/pages/ConnectedApps.js:216
 msgid "Connect Claude, ChatGPT or another AI app so it can help you write posts, fix pages and keep your site tidy."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:255
+#: src-ui/pages/ConnectedApps.js:252
 #, js-format
 msgid "Disconnect %s?"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:148
+#: src-ui/pages/ConnectedApps.js:145
 #, js-format
 msgid "%s is disconnected."
 msgstr ""
 
 #. translators: 1: app name, 2: number of changes.
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:271
+#: src-ui/pages/ConnectedApps.js:268
 #, js-format
 msgid "%1$s stops working with your site right away. The %2$s changes it made stay in Activity, and you can still undo them."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:2
-#: src-ui/pages/ConnectedApps.js:279
+#: src-ui/pages/ConnectedApps.js:276
 #, js-format
 msgid "%s stops working with your site right away. Any changes it made stay in Activity, and you can still undo them."
 msgstr ""
 
 #: build/index.js:2
 #: build/index.js:3
-#: src-ui/pages/Connect.js:41
-#: src-ui/pages/Connect.js:555
+#: src-ui/pages/Connect.js:40
+#: src-ui/pages/Connect.js:548
 msgid "Copied."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:47
+#: src-ui/pages/Connect.js:46
 msgid "Couldn’t copy. Select the text and copy it yourself."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:66
+#: src-ui/pages/Connect.js:65
 msgid "Choose your app"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:67
+#: src-ui/pages/Connect.js:66
 msgid "Add your site"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:68
+#: src-ui/pages/Connect.js:67
 msgid "Allow access"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:73
+#: src-ui/pages/Connect.js:72
 msgid "Steps"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:136
+#: src-ui/pages/Connect.js:135
 msgid "Your AI app gets its own access. You can disconnect it any time."
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:178
+#: src-ui/pages/Connect.js:177
 msgid "Easiest"
 msgstr ""
 
 #: build/index.js:2
-#: src-ui/pages/Connect.js:193
+#: src-ui/pages/Connect.js:192
 msgid "Not sure? Pick the app you already chat with every day."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:2
-#: src-ui/pages/Connect.js:204
+#: src-ui/pages/Connect.js:203
 #, js-format
 msgid "Continue with %s"
 msgstr ""
 
 #. translators: %1$s: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:288
+#: src-ui/pages/Connect.js:287
 #, js-format
 msgid "Try asking %1$s: “Show me my last 5 blog posts” or “Fix the typos on my About page”. Every change %1$s makes appears in Activity, with an Undo button."
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:300
+#: src-ui/pages/Connect.js:299
 msgid "Go to Activity"
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:303
-#: src-ui/pages/Connect.js:332
+#: src-ui/pages/Connect.js:302
+#: src-ui/pages/Connect.js:331
 msgid "Connect another app"
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:358
+#: src-ui/pages/Connect.js:357
 msgid "On your phone?"
 msgstr ""
 
 #. translators: 1: website, 2: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:363
+#: src-ui/pages/Connect.js:362
 #, js-format
 msgid "Add it once on %1$s in a browser. The %2$s app picks it up by itself."
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:370
+#: src-ui/pages/Connect.js:369
 msgid "Add it once in a browser on your computer. The phone app picks it up by itself."
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:382
+#: src-ui/pages/Connect.js:381
 msgid "Not working?"
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:391
+#: src-ui/pages/Connect.js:390
 msgid "Run the health check."
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:393
+#: src-ui/pages/Connect.js:392
 msgid "It finds host settings that block AI apps and can fix most of them."
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:399
-msgid "Ask your site administrator to run the TetherPress health check."
+#: src-ui/pages/Connect.js:398
+msgid "Ask your site administrator to run the CordWP health check."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:3
 #: build/index.js:5
-#: src-ui/pages/Connect.js:427
-#: src-ui/pages/Connect.js:681
+#: src-ui/pages/Connect.js:426
+#: src-ui/pages/Connect.js:674
 #, js-format
 msgid "%s is connected."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:455
+#: src-ui/pages/Connect.js:454
 #, js-format
 msgid "Add your site to %s"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:465
+#: src-ui/pages/Connect.js:464
 #, js-format
 msgid "%s opens with your site’s name and link already filled in. Check it and press Add."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:472
+#: src-ui/pages/Connect.js:471
 #, js-format
 msgid "%s opens and asks to add your site. Press Install or Add."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:492
+#: src-ui/pages/Connect.js:491
 #, js-format
 msgid "Add to %s"
 msgstr ""
 
 #. translators: %s: website.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:508
+#: src-ui/pages/Connect.js:504
 #, js-format
 msgid "Opens %s in a new tab"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:3
-#: src-ui/pages/Connect.js:515
+#: src-ui/pages/Connect.js:511
 #, js-format
 msgid "Opens the %s app on this computer"
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:535
+#: src-ui/pages/Connect.js:531
 msgid "Or paste this link yourself:"
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:539
+#: src-ui/pages/Connect.js:535
 msgid "Your site’s link:"
 msgstr ""
 
 #: build/index.js:3
 #: build/index.js:7
-#: src-ui/pages/Connect.js:559
-#: src-ui/pages/Connect.js:580
-#: src-ui/pages/Settings.js:692
+#: src-ui/pages/Connect.js:552
+#: src-ui/pages/Connect.js:573
+#: src-ui/pages/Settings.js:686
 msgid "Copy"
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:573
+#: src-ui/pages/Connect.js:566
 msgid "Copied. Paste it where the steps say."
 msgstr ""
 
 #: build/index.js:3
-#: src-ui/pages/Connect.js:596
+#: src-ui/pages/Connect.js:589
 msgid "Press Allow"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:4
-#: src-ui/pages/Connect.js:602
+#: src-ui/pages/Connect.js:595
 #, js-format
 msgid "%s opens a page on your site. Check it shows your name, then press Allow. You’ll see it here right away."
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:4
-#: src-ui/pages/Connect.js:620
+#: src-ui/pages/Connect.js:613
 #, js-format
 msgid "Waiting for %s…"
 msgstr ""
 
 #: build/index.js:4
-#: src-ui/pages/Connect.js:630
+#: src-ui/pages/Connect.js:623
 msgid "App can’t sign in?"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:5
-#: src-ui/pages/Connect.js:633
+#: src-ui/pages/Connect.js:626
 #, js-format
 msgid "%s can’t sign in?"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:641
+#: src-ui/pages/Connect.js:634
 msgid "Use an app key instead"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:5
-#: src-ui/pages/Connect.js:661
+#: src-ui/pages/Connect.js:654
 #, js-format
 msgid "%s on my computer"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:726
+#: src-ui/pages/Connect.js:716
 msgid "create a key first"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:735
+#: src-ui/pages/Connect.js:725
 msgid "1. Create a key for this app"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:712
+#: src-ui/pages/Connect.js:702
 msgid "Key created. Copy the settings now."
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:743
+#: src-ui/pages/Connect.js:733
 msgid "Key name"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:749
+#: src-ui/pages/Connect.js:739
 msgid "Zed editor on my laptop"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:770
+#: src-ui/pages/Connect.js:762
 msgid "Key created"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:771
+#: src-ui/pages/Connect.js:763
 msgid "Create key"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:784
+#: src-ui/pages/Connect.js:776
 msgid "Copy it now. For your safety we show this key only once."
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:792
+#: src-ui/pages/Connect.js:784
 msgid "2. Paste this into your app’s MCP settings"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:812
+#: src-ui/pages/Connect.js:804
 msgid "Settings copied. Paste them into your app."
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:819
+#: src-ui/pages/Connect.js:811
 msgid "Copy settings"
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:822
+#: src-ui/pages/Connect.js:814
 msgid "Needs Node.js on your computer."
 msgstr ""
 
 #: build/index.js:5
-#: src-ui/pages/Connect.js:836
+#: src-ui/pages/Connect.js:825
 msgid "Back to the sign-in link"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:6
-#: src-ui/pages/Connect.js:842
+#: src-ui/pages/Connect.js:828
 #, js-format
 msgid "Back to signing in with %s"
 msgstr ""
 
 #: build/index.js:6
-#: src-ui/pages/Connect.js:861
+#: src-ui/pages/Connect.js:847
 msgid "Waiting for the app to sign in…"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:7
-#: src-ui/pages/Connect.js:867
+#: src-ui/pages/Connect.js:850
 #, js-format
 msgid "Waiting for %s to sign in…"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Connect.js:914
+#: src-ui/pages/Connect.js:897
 msgid "your app"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Connect.js:920
-#: src-ui/pages/Connect.js:935
+#: src-ui/pages/Connect.js:903
+#: src-ui/pages/Connect.js:918
 msgid "Choose another app"
 msgstr ""
 
 #. translators: %s: app name.
 #: build/index.js:7
-#: src-ui/pages/Connect.js:950
+#: src-ui/pages/Connect.js:933
 #, js-format
 msgid "Your site is only on this computer, so %s on the web can’t reach it. Apps that run on this computer, like Cursor, VS Code or Claude Code, can."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Connect.js:923
+#: src-ui/pages/Connect.js:906
 msgid "That app isn’t in the list. Choose another one."
 msgstr ""
 
@@ -4897,72 +4812,72 @@ msgstr ""
 
 #: build/index.js:7
 #: src-ui/pages/Settings.js:373
-#: src-ui/pages/Settings.js:387
+#: src-ui/pages/Settings.js:384
 msgid "Keep history for"
 msgstr ""
 
 #. translators: %s: size like "14 MB".
 #: build/index.js:7
-#: src-ui/pages/Settings.js:378
+#: src-ui/pages/Settings.js:375
 #, js-format
 msgid "Older changes can’t be undone after this. History uses %s now."
 msgstr ""
 
 #. translators: %s: length like "90 days".
 #: build/index.js:7
-#: src-ui/pages/Settings.js:396
+#: src-ui/pages/Settings.js:393
 #, js-format
 msgid "Saved. History is kept for %s."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:415
+#: src-ui/pages/Settings.js:412
 msgid "Show what AI apps only looked at"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:419
+#: src-ui/pages/Settings.js:416
 msgid "Adds reads to Activity, like “Claude read 20 posts”. Useful for checking, but makes the list long."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:431
+#: src-ui/pages/Settings.js:428
 msgid "Saved. Activity now shows reads too."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:435
+#: src-ui/pages/Settings.js:432
 msgid "Saved. Activity shows only changes."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:446
+#: src-ui/pages/Settings.js:443
 msgid "Email me a weekly summary"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:450
+#: src-ui/pages/Settings.js:447
 msgid "A short email to every administrator on Monday morning: what each app changed, anything that failed, and what needs you. No email in a quiet week."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:462
+#: src-ui/pages/Settings.js:459
 msgid "Saved. Administrators get a summary every Monday when AI apps were busy."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:466
+#: src-ui/pages/Settings.js:463
 msgid "Saved. No more weekly emails."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:482
+#: src-ui/pages/Settings.js:479
 msgid "Delete all history"
 msgstr ""
 
 #. translators: %s: number.
 #: build/index.js:7
-#: src-ui/pages/Settings.js:489
+#: src-ui/pages/Settings.js:483
 #, js-format
 msgid "Removes %s saved change. Nothing on your site changes, but you can’t undo it anymore."
 msgid_plural "Removes %s saved changes. Nothing on your site changes, but you can’t undo those changes anymore."
@@ -4970,117 +4885,117 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:504
-#: src-ui/pages/Settings.js:802
+#: src-ui/pages/Settings.js:498
+#: src-ui/pages/Settings.js:796
 msgid "Delete history"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:514
-msgid "TetherPress adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves."
+#: src-ui/pages/Settings.js:508
+msgid "CordWP adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:554
+#: src-ui/pages/Settings.js:548
 msgid "Found on your site"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:564
+#: src-ui/pages/Settings.js:558
 msgid "Not installed"
 msgstr ""
 
 #. translators: %s: plugin.
 #: build/index.js:7
-#: src-ui/pages/Settings.js:604
+#: src-ui/pages/Settings.js:598
 #, js-format
 msgid "%s support is on."
 msgstr ""
 
 #. translators: %s: plugin.
 #: build/index.js:7
-#: src-ui/pages/Settings.js:611
+#: src-ui/pages/Settings.js:605
 #, js-format
 msgid "%s support is off."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:631
+#: src-ui/pages/Settings.js:625
 msgid "No extra plugin support yet"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:637
-msgid "AI apps can still use any tools your plugins add. When TetherPress has extra support for one of your plugins, it shows up here."
+#: src-ui/pages/Settings.js:631
+msgid "AI apps can still use any tools your plugins add. When CordWP has extra support for one of your plugins, it shows up here."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:653
+#: src-ui/pages/Settings.js:647
 msgid "Site link for AI apps"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:657
+#: src-ui/pages/Settings.js:651
 msgid "Paste this into any app that supports MCP."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:677
+#: src-ui/pages/Settings.js:671
 msgid "Link copied."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:684
+#: src-ui/pages/Settings.js:678
 msgid "Couldn’t copy. Select the link and copy it yourself."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:699
+#: src-ui/pages/Settings.js:693
 msgid "Developer log"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:700
+#: src-ui/pages/Settings.js:694
 msgid "Writes one line to the PHP error log for every failed call (wp-content/debug.log when WP_DEBUG_LOG is on). Turn on only when someone is fixing a problem."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:712
+#: src-ui/pages/Settings.js:706
 msgid "Developer log is on. Turn it off when you’re done."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:716
+#: src-ui/pages/Settings.js:710
 msgid "Developer log is off."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:727
-msgid "Remove all TetherPress data when I delete the plugin"
+#: src-ui/pages/Settings.js:721
+msgid "Remove all CordWP data when I delete the plugin"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:731
+#: src-ui/pages/Settings.js:725
 msgid "History and settings are deleted with the plugin. Off means they stay, so reinstalling picks up where you left off. Sign-in connections always end when the plugin is deleted."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:743
+#: src-ui/pages/Settings.js:737
 msgid "Saved. Deleting the plugin will remove all its data."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:747
+#: src-ui/pages/Settings.js:741
 msgid "Saved. Your data stays if you delete the plugin."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:758
+#: src-ui/pages/Settings.js:752
 msgid "Move settings to another site"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:762
+#: src-ui/pages/Settings.js:756
 msgid "Download your settings as a file, or load a file from another site."
 msgstr ""
 
@@ -5090,18 +5005,18 @@ msgid "Settings downloaded."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:769
+#: src-ui/pages/Settings.js:763
 msgid "Download"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:777
+#: src-ui/pages/Settings.js:771
 msgid "Load file"
 msgstr ""
 
 #: build/index.js:7
 #: src-ui/pages/Settings.js:194
-msgid "This file isn’t a TetherPress settings file."
+msgid "This file isn’t a CordWP settings file."
 msgstr ""
 
 #: build/index.js:7
@@ -5110,7 +5025,7 @@ msgid "Settings loaded from the file."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Settings.js:801
+#: src-ui/pages/Settings.js:795
 msgid "Delete all history?"
 msgstr ""
 
@@ -5125,7 +5040,7 @@ msgstr[1] ""
 
 #. translators: %s: number.
 #: build/index.js:7
-#: src-ui/pages/Settings.js:808
+#: src-ui/pages/Settings.js:802
 #, js-format
 msgid "This removes %s saved change. Nothing on your site changes, but you won’t be able to undo it."
 msgid_plural "This removes %s saved changes. Nothing on your site changes, but you won’t be able to undo any of them."
@@ -5140,12 +5055,12 @@ msgid "%1$s of %2$s checks passed"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:121
+#: src-ui/pages/Health.js:118
 msgid "Health check"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:122
+#: src-ui/pages/Health.js:119
 msgid "Makes sure AI apps can reach your site and every change is saved."
 msgstr ""
 
@@ -5155,18 +5070,18 @@ msgid "Checked again. Everything works."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:98
+#: src-ui/pages/Health.js:95
 msgid "Checked again."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:133
+#: src-ui/pages/Health.js:130
 msgid "Run again"
 msgstr ""
 
 #. translators: %s: number.
 #: build/index.js:7
-#: src-ui/pages/Health.js:180
+#: src-ui/pages/Health.js:177
 #, js-format
 msgid "%s thing needs a look"
 msgid_plural "%s things need a look"
@@ -5174,53 +5089,53 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:188
+#: src-ui/pages/Health.js:185
 msgid "Everything works"
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:192
+#: src-ui/pages/Health.js:189
 msgid "Some AI apps may not connect until these are fixed."
 msgstr ""
 
 #: build/index.js:7
-#: src-ui/pages/Health.js:196
+#: src-ui/pages/Health.js:193
 msgid "AI apps can reach your site and every change is saved."
 msgstr ""
 
 #. translators: %s: when, e.g. "today at 14:45".
 #: build/index.js:7
-#: src-ui/pages/Health.js:204
+#: src-ui/pages/Health.js:201
 #, js-format
 msgid "Checked %s"
 msgstr ""
 
 #. translators: %s: problem title.
 #: build/index.js:8
-#: src-ui/pages/Health.js:112
+#: src-ui/pages/Health.js:109
 #, js-format
 msgid "Fixed: %s"
 msgstr ""
 
 #: build/index.js:8
-#: src-ui/pages/Health.js:289
-#: src-ui/pages/Health.js:300
+#: src-ui/pages/Health.js:286
+#: src-ui/pages/Health.js:297
 msgid "Remove the fix"
 msgstr ""
 
 #: build/index.js:8
-#: src-ui/pages/Health.js:299
+#: src-ui/pages/Health.js:296
 msgid "Remove the fix?"
 msgstr ""
 
 #: build/index.js:8
 #: src-ui/pages/Health.js:74
-msgid "Removed the line TetherPress added to .htaccess."
+msgid "Removed the line CordWP added to .htaccess."
 msgstr ""
 
 #: build/index.js:8
-#: src-ui/pages/Health.js:304
-msgid "TetherPress takes its line out of .htaccess again. Apps that use a key may stop signing in on this host."
+#: src-ui/pages/Health.js:301
+msgid "CordWP takes its line out of .htaccess again. Apps that use a key may stop signing in on this host."
 msgstr ""
 
 #: build/index.js:8

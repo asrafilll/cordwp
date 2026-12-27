@@ -4,17 +4,17 @@
  * Journal (undoable) merged with activity-log rows that have no journal entry
  * (failures, other plugins' tools that cannot be undone, and reads when shown).
  *
- * @package TetherPress
+ * @package CordWP
  */
 
 declare(strict_types=1);
 
-namespace TetherPress\Admin;
+namespace CordWP\Admin;
 
-use TetherPress\Audit;
-use TetherPress\Install;
-use TetherPress\Journal;
-use TetherPress\Settings;
+use CordWP\Audit;
+use CordWP\Install;
+use CordWP\Journal;
+use CordWP\Settings;
 use WP_Error;
 
 /**
@@ -160,9 +160,10 @@ final class ChangeLog {
 	 * @return array{items: array<int, array<string, mixed>>, total: int}
 	 */
 	private static function journal_items( array $filters, int $need ): array {
-		$items = array();
-		$total = 0;
-		$have  = 0;
+		$items  = array();
+		$total  = 0;
+		$have   = 0;
+		$hidden = 0;
 		for ( $page = 1; $have < $need; $page++ ) {
 			$res   = Journal::recent(
 				$filters + array(
@@ -173,6 +174,10 @@ final class ChangeLog {
 			$total = $res['total'];
 			foreach ( $res['items'] as $set ) {
 				$full = Journal::get( (string) $set['change_id'] );
+				if ( $full && ! Journal::can_view( $full ) ) {
+					++$hidden;
+					continue;
+				}
 				if ( $full ) {
 					$items[] = self::item_from_set( $full );
 					++$have;
@@ -181,10 +186,10 @@ final class ChangeLog {
 			if ( count( $res['items'] ) < min( 100, $need ) ) {
 				break;
 			}
-		}
+		}//end for
 		return array(
 			'items' => array_slice( $items, 0, $need ),
-			'total' => $total,
+			'total' => max( 0, $total - $hidden ),
 		);
 	}
 
@@ -206,7 +211,7 @@ final class ChangeLog {
 		$kinds = array( "a.status IN ('error','denied')" );
 		if ( ! $failed_only ) {
 			// Writes by other plugins' tools, unless that tool journaled its own change.
-			$kinds[] = "(a.status = 'done' AND a.tier <> 'read' AND a.ability NOT LIKE 'tetherpress/%%'
+			$kinds[] = "(a.status = 'done' AND a.tier <> 'read' AND a.ability NOT LIKE 'cordwp/%%'
 				AND NOT EXISTS (SELECT 1 FROM %i j WHERE j.ability = a.ability AND j.user_id = a.user_id
 					AND j.created_at BETWEEN a.created_at - INTERVAL 2 SECOND AND a.created_at + INTERVAL 10 SECOND))";
 			$args[]  = $changes;
@@ -234,7 +239,7 @@ final class ChangeLog {
 		}
 		$sql = 'FROM %i a WHERE ' . implode( ' AND ', $where );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Plugin tables; fixed fragments with placeholders.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Plugin tables; $sql is fixed fragments with placeholders, every value goes through prepare().
 		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) {$sql}", $args ) );
 		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT a.* {$sql} ORDER BY a.id DESC LIMIT %d", array_merge( $args, array( $need ) ) ), ARRAY_A );
 		// phpcs:enable
@@ -269,7 +274,7 @@ final class ChangeLog {
 			$what     = $original ? Describe::change( $original, self::rows( $original ) ) : null;
 			$desc     = array(
 				/* translators: %s: what was undone, e.g. Edited page “About us”. */
-				'title'  => $what ? sprintf( __( 'Undid: %s', 'tetherpress' ), $what['title'] ) : __( 'Undid a change', 'tetherpress' ),
+				'title'  => $what ? sprintf( __( 'Undid: %s', 'cordwp' ), $what['title'] ) : __( 'Undid a change', 'cordwp' ),
 				'detail' => $what ? $what['detail'] : '',
 				'icon'   => 'undone',
 				'object' => $what ? $what['object'] : null,
@@ -434,7 +439,7 @@ final class ChangeLog {
 		}
 
 		$set = Journal::get( $id );
-		if ( ! $set || ( $scope && (int) $set['user_id'] !== $scope ) ) {
+		if ( ! $set || ( $scope && (int) $set['user_id'] !== $scope ) || ! Journal::can_view( $set ) ) {
 			return self::not_found();
 		}
 		$item = self::item_from_set( $set );
@@ -465,8 +470,8 @@ final class ChangeLog {
 					}
 					if ( 'post_password' === $f ) {
 						// Never show the password itself.
-						$pair['before'] = '' === (string) $pair['before'] ? __( '(none)', 'tetherpress' ) : __( '(a password)', 'tetherpress' );
-						$pair['after']  = '' === (string) $pair['after'] ? __( '(none)', 'tetherpress' ) : __( '(a new password)', 'tetherpress' );
+						$pair['before'] = '' === (string) $pair['before'] ? __( '(none)', 'cordwp' ) : __( '(a password)', 'cordwp' );
+						$pair['after']  = '' === (string) $pair['after'] ? __( '(none)', 'cordwp' ) : __( '(a new password)', 'cordwp' );
 					}
 					if ( 'post_status' === $f ) {
 						$pair['before'] = null === $pair['before'] ? '' : Describe::status_label( (string) $pair['before'] );
@@ -569,13 +574,13 @@ final class ChangeLog {
 			$redo_id = $set ? (string) ( $set['redo_id'] ?? '' ) : '';
 		}
 		if ( '' === $redo_id ) {
-			return new WP_Error( 'tetherpress_nothing_to_redo', __( 'This change hasn’t been undone, so there is nothing to redo.', 'tetherpress' ), array( 'status' => 400 ) );
+			return new WP_Error( 'cordwp_nothing_to_redo', __( 'This change hasn’t been undone, so there is nothing to redo.', 'cordwp' ), array( 'status' => 400 ) );
 		}
 		$res = Journal::undo( $redo_id, array( 'force' => true ) );
 		return is_wp_error( $res ) ? $res : array( 'ok' => true );
 	}
 
 	private static function not_found(): WP_Error {
-		return new WP_Error( 'tetherpress_unknown_change', __( 'This change doesn’t exist anymore. It may be older than your history setting.', 'tetherpress' ), array( 'status' => 404 ) );
+		return new WP_Error( 'cordwp_unknown_change', __( 'This change doesn’t exist anymore. It may be older than your history setting.', 'cordwp' ), array( 'status' => 404 ) );
 	}
 }
