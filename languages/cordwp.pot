@@ -10,7 +10,7 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-26T20:59:00+00:00\n"
 "Project-Id-Version: CordWP 1.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/asrafilll/tetherpress/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/asrafilll/cordwp/issues\n"
 "X-Domain: cordwp\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: cordwp.php:4
-msgid "https://github.com/asrafilll/tetherpress"
+msgid "https://github.com/asrafilll/cordwp"
 msgstr ""
 
 #. Description of the plugin

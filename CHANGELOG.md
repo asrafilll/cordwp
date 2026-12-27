@@ -107,8 +107,8 @@ First development release.
 - Core tools: `site-info`, `list-posts`, `get-post`, `create-post`, `update-post`, `list-changes`, `undo`. Every other public ability is reachable through discover, get-info and execute.
 - End-to-end smoke test (`bin/smoke.sh`).
 
-[Unreleased]: https://github.com/asrafilll/tetherpress/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/asrafilll/tetherpress/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/asrafilll/tetherpress/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/asrafilll/tetherpress/compare/v0.1.0...v1.0.0
-[0.1.0]: https://github.com/asrafilll/tetherpress/commit/bdb6a4a
+[Unreleased]: https://github.com/asrafilll/cordwp/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/asrafilll/cordwp/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/asrafilll/cordwp/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/asrafilll/cordwp/compare/v0.1.0...v1.0.0
+[0.1.0]: https://github.com/asrafilll/cordwp/commit/bdb6a4a

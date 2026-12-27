@@ -60,7 +60,7 @@ final class Discovery {
 			'bearer_methods_supported' => array( 'header' ),
 			'scopes_supported'         => array( self::SCOPE ),
 			'resource_name'            => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
-			'resource_documentation'   => 'https://github.com/asrafilll/tetherpress',
+			'resource_documentation'   => 'https://github.com/asrafilll/cordwp',
 		);
 	}
 
@@ -80,7 +80,7 @@ final class Discovery {
 			'revocation_endpoint_auth_methods_supported' => array( 'none' ),
 			'scopes_supported'                           => array( self::SCOPE ),
 			'client_id_metadata_document_supported'      => true,
-			'service_documentation'                      => 'https://github.com/asrafilll/tetherpress',
+			'service_documentation'                      => 'https://github.com/asrafilll/cordwp',
 		);
 	}
 

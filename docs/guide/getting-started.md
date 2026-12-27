@@ -12,7 +12,7 @@ Cloud apps (Claude on the web or phone, ChatGPT) reach your site over the intern
 
 ## 1. Install the plugin
 
-1. Download the latest `cordwp-x.y.z.zip` from the [Releases page](https://github.com/asrafilll/tetherpress/releases). Do not use GitHub's "Source code" download; it is missing parts the plugin needs.
+1. Download the latest `cordwp-x.y.z.zip` from the [Releases page](https://github.com/asrafilll/cordwp/releases). Do not use GitHub's "Source code" download; it is missing parts the plugin needs.
 2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip and press **Install Now**.
 3. Press **Activate**.
 

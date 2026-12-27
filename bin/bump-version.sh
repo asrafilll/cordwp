@@ -72,7 +72,7 @@ def changelog(s):
         first = re.search(r"^## \[", s, flags=re.M)
         at = first.start() if first else len(s)
         s = s[:at] + section + "\n### Changed\n\n- Describe the changes in this release.\n\n" + s[at:]
-    repo = "https://github.com/asrafilll/tetherpress"
+    repo = "https://github.com/asrafilll/cordwp"
     s = re.sub(r"^\[Unreleased\]:.*$", f"[Unreleased]: {repo}/compare/v{new}...HEAD", s, flags=re.M)
     if not re.search(r"^\[" + re.escape(new) + r"\]:", s, flags=re.M):
         link = f"[{new}]: {repo}/compare/v{old}...v{new}"

@@ -86,4 +86,4 @@ Turn the developer log off when you are done. It only writes failed calls, but t
 
 ## Still stuck?
 
-Open an issue at [github.com/asrafilll/tetherpress/issues](https://github.com/asrafilll/tetherpress/issues) and paste the Health check results. Leave out passwords and anything private.
+Open an issue at [github.com/asrafilll/cordwp/issues](https://github.com/asrafilll/cordwp/issues) and paste the Health check results. Leave out passwords and anything private.

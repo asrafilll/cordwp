@@ -41,6 +41,6 @@ You can also turn off a single ability, as with any other ability. See [Turning 
 
 - Check that the plugin is active under **Plugins**.
 - Polylang: add at least one language in Polylang first.
-- Very old or very new plugin versions may lack something a pack needs. The app then gets a clear message instead of an error on your site. Please [report it](https://github.com/asrafilll/tetherpress/issues), with the plugin version.
+- Very old or very new plugin versions may lack something a pack needs. The app then gets a clear message instead of an error on your site. Please [report it](https://github.com/asrafilll/cordwp/issues), with the plugin version.
 
 Tested with Yoast SEO 28.7, Rank Math 1.0.284, Slim SEO 4.11.8, Polylang 3.9.3, WooCommerce 11.0.2, ACF 6.8.13 and Kadence Blocks 3.9.3, on WordPress 6.9.

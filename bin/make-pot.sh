@@ -15,7 +15,7 @@ docker run --rm \
 	--slug=cordwp \
 	--domain=cordwp \
 	--package-name="CordWP" \
-	--headers='{"Report-Msgid-Bugs-To":"https://github.com/asrafilll/tetherpress/issues"}' \
+	--headers='{"Report-Msgid-Bugs-To":"https://github.com/asrafilll/cordwp/issues"}' \
 	--exclude=vendor,node_modules,tests,bin,design,docs,dist,assets/src,languages \
 	--skip-audit
 

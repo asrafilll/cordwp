@@ -73,7 +73,7 @@ CordWP is free and open source (GPLv2 or later). There is no account, no licence
 
 CordWP is built on the WordPress Abilities API (part of WordPress 6.9) and the official WordPress MCP Adapter.
 
-Source code and issue tracker: https://github.com/asrafilll/tetherpress
+Source code and issue tracker: https://github.com/asrafilll/cordwp
 
 The admin screens are a React app. The compiled JavaScript in the build/ folder is made from the readable source in the src-ui/ folder of the GitHub repository. To build it yourself, run npm ci and then npm run build.
 
@@ -87,7 +87,7 @@ The admin screens are a React app. The compiled JavaScript in the build/ folder 
 
 If the connection fails, run the Health check from the CordWP Home screen. It tests the things that usually go wrong and explains how to fix each one.
 
-Step-by-step guides for each AI app are in the documentation: https://github.com/asrafilll/tetherpress/tree/main/docs/guide
+Step-by-step guides for each AI app are in the documentation: https://github.com/asrafilll/cordwp/tree/main/docs/guide
 
 == External services ==
 
