@@ -14,12 +14,12 @@
  * throws, or the journal cannot be stored, the transaction is rolled back and a
  * WP_Error is returned: a change_id is only ever returned for a stored set.
  *
- * @package TetherPress
+ * @package CordWP
  */
 
 declare(strict_types=1);
 
-namespace TetherPress;
+namespace CordWP;
 
 use WP_Error;
 
@@ -74,12 +74,12 @@ final class Journal {
 	 */
 	public static function register_type( string $type, array $adapter ): void {
 		if ( ! preg_match( '/^[a-z0-9_\-:]{1,64}$/', $type ) || null !== JournalTypes::adapter( $type ) || in_array( $type, array( 'post', 'option', 'term' ), true ) || str_starts_with( $type, 'meta:' ) ) {
-			_doing_it_wrong( __METHOD__, esc_html( sprintf( 'Journal type "%s" is reserved or invalid.', $type ) ), '1.0.1' );
+			_doing_it_wrong( __METHOD__, esc_html( sprintf( 'Journal type "%s" is reserved or invalid.', $type ) ), '1.1.0' );
 			return;
 		}
 		foreach ( array( 'current', 'restore', 'remove', 'label' ) as $required ) {
 			if ( ! isset( $adapter[ $required ] ) || ! is_callable( $adapter[ $required ] ) ) {
-				_doing_it_wrong( __METHOD__, esc_html( sprintf( 'Journal type "%1$s" needs a callable "%2$s".', $type, $required ) ), '1.0.1' );
+				_doing_it_wrong( __METHOD__, esc_html( sprintf( 'Journal type "%1$s" needs a callable "%2$s".', $type, $required ) ), '1.1.0' );
 				return;
 			}
 		}
@@ -124,33 +124,33 @@ final class Journal {
 		global $wpdb;
 		$cs        = new ChangeSet( wp_generate_uuid4(), $ability );
 		$depth     = count( self::$stack );
-		$savepoint = 'tetherpress_sp_' . $depth;
+		$savepoint = 'cordwp_sp_' . $depth;
 
 		/**
 		 * Filters whether writes already run inside someone else's transaction (a test suite,
-		 * a migration script). Then TetherPress uses savepoints and never commits that transaction.
+		 * a migration script). Then CordWP uses savepoints and never commits that transaction.
 		 *
 		 * @param bool $in_transaction Default false.
 		 */
-		$own = 0 === $depth && ! apply_filters( 'tetherpress_journal_in_transaction', false );
+		$own = 0 === $depth && ! apply_filters( 'cordwp_journal_in_transaction', false );
 
 		$begun = $own ? $wpdb->query( 'START TRANSACTION' ) : $wpdb->query( "SAVEPOINT {$savepoint}" );
 		if ( false === $begun ) {
-			return new WP_Error( 'tetherpress_journal_failed', __( 'Could not start a database transaction, so nothing was changed.', 'tetherpress' ) );
+			return new WP_Error( 'cordwp_journal_failed', __( 'Could not start a database transaction, so nothing was changed.', 'cordwp' ) );
 		}
 		self::$stack[] = $cs;
 
 		try {
 			$result = $mutate( $cs );
 		} catch ( \Throwable $e ) {
-			$result = new WP_Error( 'tetherpress_write_failed', $e->getMessage() );
+			$result = new WP_Error( 'cordwp_write_failed', $e->getMessage() );
 		}
 
 		if ( ! is_wp_error( $result ) && ! is_array( $result ) ) {
-			$result = new WP_Error( 'tetherpress_write_failed', __( 'The write returned no result, so it was rolled back.', 'tetherpress' ) );
+			$result = new WP_Error( 'cordwp_write_failed', __( 'The write returned no result, so it was rolled back.', 'cordwp' ) );
 		}
 		if ( ! is_wp_error( $result ) && ! $cs->rows() ) {
-			$result = new WP_Error( 'tetherpress_not_journaled', __( 'The write did not record anything in the change history, so it was rolled back.', 'tetherpress' ) );
+			$result = new WP_Error( 'cordwp_not_journaled', __( 'The write did not record anything in the change history, so it was rolled back.', 'cordwp' ) );
 		}
 		if ( ! is_wp_error( $result ) ) {
 			$stored = self::store( $cs );
@@ -161,7 +161,7 @@ final class Journal {
 		if ( ! is_wp_error( $result ) ) {
 			$done = $own ? $wpdb->query( 'COMMIT' ) : $wpdb->query( "RELEASE SAVEPOINT {$savepoint}" );
 			if ( false === $done ) {
-				$result = new WP_Error( 'tetherpress_journal_failed', __( 'The database did not confirm the change, so it was rolled back.', 'tetherpress' ) );
+				$result = new WP_Error( 'cordwp_journal_failed', __( 'The database did not confirm the change, so it was rolled back.', 'cordwp' ) );
 			}
 		}
 
@@ -212,7 +212,7 @@ final class Journal {
 				$row['after'] = ( $adapter['current'] )( $row['key'] );
 				$row['label'] = (string) ( $adapter['label'] )( $row['key'] );
 			} catch ( \Throwable $e ) {
-				return new WP_Error( 'tetherpress_journal_failed', $e->getMessage() );
+				return new WP_Error( 'cordwp_journal_failed', $e->getMessage() );
 			}
 			$rows[] = $row;
 		}
@@ -227,7 +227,7 @@ final class Journal {
 			$before = self::encode( $row['before'] );
 			$after  = self::encode( $row['after'], true );
 			if ( false === $before || false === $after ) {
-				return new WP_Error( 'tetherpress_journal_failed', __( 'Could not store the earlier state, so nothing was changed.', 'tetherpress' ) );
+				return new WP_Error( 'cordwp_journal_failed', __( 'Could not store the earlier state, so nothing was changed.', 'cordwp' ) );
 			}
 			list( $object_id, $object_key ) = self::storage_key( $row['type'], $row['key'] );
 
@@ -251,13 +251,13 @@ final class Journal {
 				array( '%s', '%s', '%d', '%s', '%s', '%d', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
 			);
 			if ( 1 !== $ok ) {
-				return new WP_Error( 'tetherpress_journal_failed', __( 'Could not save the change history, so nothing was changed.', 'tetherpress' ) );
+				return new WP_Error( 'cordwp_journal_failed', __( 'Could not save the change history, so nothing was changed.', 'cordwp' ) );
 			}
 		}//end foreach
 
 		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE change_set = %s', $table, $cs->id() ) );
 		if ( count( $rows ) !== $count ) {
-			return new WP_Error( 'tetherpress_journal_failed', __( 'The change history is incomplete, so nothing was changed.', 'tetherpress' ) );
+			return new WP_Error( 'cordwp_journal_failed', __( 'The change history is incomplete, so nothing was changed.', 'cordwp' ) );
 		}
 		return true;
 	}
@@ -474,13 +474,13 @@ final class Journal {
 		$sql_where = implode( ' AND ', $where );
 
 		$total_sql = "SELECT COUNT(DISTINCT change_set) FROM %i WHERE {$sql_where}";
-		$total     = (int) $wpdb->get_var( $wpdb->prepare( $total_sql, array_merge( array( $table ), $args ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Built from fixed fragments with placeholders.
+		$total     = (int) $wpdb->get_var( $wpdb->prepare( $total_sql, array_merge( array( $table ), $args ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Built from fixed fragments with placeholders; values go through prepare().
 
 		$list_sql = "SELECT change_set, MAX(id) AS last_id, MAX(ability) AS ability, MAX(user_id) AS user_id, MAX(client) AS client,
 			MIN(created_at) AS created_at, MAX(undone_at) AS undone_at, MAX(undone_by) AS undone_by, MAX(redo_id) AS redo_id,
 			MAX(undo_of) AS undo_of, COUNT(*) AS objects, GROUP_CONCAT(label ORDER BY id SEPARATOR '\n') AS labels
 			FROM %i WHERE {$sql_where} GROUP BY change_set ORDER BY last_id DESC LIMIT %d OFFSET %d";
-		$rows     = $wpdb->get_results( $wpdb->prepare( $list_sql, array_merge( array( $table ), $args, array( $per_page, ( $page - 1 ) * $per_page ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Built from fixed fragments with placeholders.
+		$rows     = $wpdb->get_results( $wpdb->prepare( $list_sql, array_merge( array( $table ), $args, array( $per_page, ( $page - 1 ) * $per_page ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Built from fixed fragments with placeholders; values go through prepare().
 
 		$items = array();
 		foreach ( is_array( $rows ) ? $rows : array() as $r ) {
@@ -559,6 +559,49 @@ final class Journal {
 			$out['rows'][] = $item;
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether the current user may see a change set (from get()). Administrators see every
+	 * set. Everyone else sees only their own sets, and only while they can still edit every
+	 * post the set touched, so history never shows titles or content of posts they cannot edit.
+	 *
+	 * @param array<string, mixed> $set Change set from get().
+	 */
+	public static function can_view( array $set ): bool {
+		if ( current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+		if ( get_current_user_id() !== (int) ( $set['user_id'] ?? 0 ) ) {
+			return false;
+		}
+		foreach ( (array) ( $set['rows'] ?? array() ) as $row ) {
+			$post_id = self::row_post_id( (array) $row );
+			if ( $post_id > 0 && get_post( $post_id ) && ! current_user_can( 'edit_post', $post_id ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * The post a journal row belongs to, or 0.
+	 *
+	 * @param array<string, mixed> $row Row from get().
+	 */
+	private static function row_post_id( array $row ): int {
+		$type = (string) ( $row['object_type'] ?? '' );
+		if ( 'post' === $type || 'meta:post' === $type ) {
+			return (int) ( $row['object_id'] ?? 0 );
+		}
+		if ( 'post_terms' === $type ) {
+			return (int) strtok( (string) ( $row['key'] ?? '' ), ':' );
+		}
+		if ( 'comment' === $type ) {
+			$comment = get_comment( (int) ( $row['object_id'] ?? 0 ) );
+			return $comment ? (int) $comment->comment_post_ID : 0;
+		}
+		return 0;
 	}
 
 	/**
@@ -652,7 +695,7 @@ final class Journal {
 		if ( is_array( $later ) ) {
 			return array(
 				'changed_by' => array(
-					'source'    => 'tetherpress',
+					'source'    => 'cordwp',
 					'change_id' => $later['change_set'],
 					'user_id'   => (int) $later['user_id'],
 					'name'      => self::user_name( (int) $later['user_id'] ),
@@ -734,13 +777,13 @@ final class Journal {
 
 		$rows = self::rows( $change_id );
 		if ( ! $rows ) {
-			return new WP_Error( 'tetherpress_unknown_change', __( 'No change with that id. Call tetherpress/list-changes to see recent changes and their ids.', 'tetherpress' ), array( 'status' => 404 ) );
+			return new WP_Error( 'cordwp_unknown_change', __( 'No change with that id. Call cordwp/list-changes to see recent changes and their ids.', 'cordwp' ), array( 'status' => 404 ) );
 		}
 		if ( null !== $rows[0]['undone_at'] ) {
-			return new WP_Error( 'tetherpress_already_undone', __( 'That change was already undone. tetherpress/list-changes shows it with its redo id, if you want it back.', 'tetherpress' ), array( 'status' => 409 ) );
+			return new WP_Error( 'cordwp_already_undone', __( 'That change was already undone. cordwp/list-changes shows it with its redo id, if you want it back.', 'cordwp' ), array( 'status' => 409 ) );
 		}
 		if ( get_current_user_id() !== (int) $rows[0]['user_id'] && ! current_user_can( 'manage_options' ) ) {
-			return new WP_Error( 'tetherpress_forbidden', __( 'Only an administrator can undo another user\'s changes.', 'tetherpress' ), array( 'status' => 403 ) );
+			return new WP_Error( 'cordwp_forbidden', __( 'Only an administrator can undo another user\'s changes.', 'cordwp' ), array( 'status' => 403 ) );
 		}
 
 		$plan = self::plan( $rows, $only );
@@ -753,30 +796,32 @@ final class Journal {
 			try {
 				$adapter = self::adapter( $step['type'] );
 			} catch ( \InvalidArgumentException $e ) {
-				return new WP_Error( 'tetherpress_unknown_type', $e->getMessage() );
+				return new WP_Error( 'cordwp_unknown_type', $e->getMessage() );
 			}
 			if ( isset( $adapter['can'] ) ) {
-				$can = ( $adapter['can'] )( $step['key'], $step['remove'] ? 'remove' : 'restore', $step['before'] );
+				// Undo must never let a user do what they could not do directly, so the adapter
+				// also sees the state it would restore and, for a partial undo, which fields.
+				$can = ( $adapter['can'] )( $step['key'], $step['remove'] ? 'remove' : 'restore', $step['before'], $step['fields'] );
 				if ( true !== $can ) {
-					return is_wp_error( $can ) ? $can : new WP_Error( 'tetherpress_forbidden', __( 'You cannot undo this change. Ask an administrator to do it.', 'tetherpress' ), array( 'status' => 403 ) );
+					return is_wp_error( $can ) ? $can : new WP_Error( 'cordwp_forbidden', __( 'You cannot undo this change. Ask an administrator to do it.', 'cordwp' ), array( 'status' => 403 ) );
 				}
 			} elseif ( ! current_user_can( 'manage_options' ) ) {
-				return new WP_Error( 'tetherpress_forbidden', __( 'Only an administrator can undo this kind of change. Ask one to undo it.', 'tetherpress' ), array( 'status' => 403 ) );
+				return new WP_Error( 'cordwp_forbidden', __( 'Only an administrator can undo this kind of change. Ask one to undo it.', 'cordwp' ), array( 'status' => 403 ) );
 			}
 			$conflict = self::row_conflict( $step['row'], $step['fields'] );
 			if ( null !== $conflict ) {
 				$conflicts[] = $conflict;
 			}
-		}
+		}//end foreach
 
 		$described = array_map( array( self::class, 'describe' ), $plan );
 
 		if ( $conflicts && ! $force ) {
 			$labels = implode( ', ', array_unique( array_column( $conflicts, 'label' ) ) );
 			return new WP_Error(
-				'tetherpress_conflict',
+				'cordwp_conflict',
 				/* translators: %s: list of changed objects. */
-				sprintf( __( 'Changed since: %s. Undo would overwrite those later edits. Pass force=true to undo anyway, or only=[...] to undo just the parts that did not change.', 'tetherpress' ), $labels ),
+				sprintf( __( 'Changed since: %s. Undo would overwrite those later edits. Pass force=true to undo anyway, or only=[...] to undo just the parts that did not change.', 'cordwp' ), $labels ),
 				array(
 					'status'    => 409,
 					'conflicts' => $conflicts,
@@ -798,18 +843,18 @@ final class Journal {
 		 *
 		 * @param string $change_id Change id.
 		 */
-		do_action( 'tetherpress_before_undo_claim', $change_id );
+		do_action( 'cordwp_before_undo_claim', $change_id );
 
 		// Atomic claim: only one request can flip undone_at from NULL.
 		$claimed_at = current_time( 'mysql', true );
 		$user       = get_current_user_id();
 		$claimed    = $wpdb->query( $wpdb->prepare( 'UPDATE %i SET undone_at = %s, undone_by = %d WHERE change_set = %s AND undone_at IS NULL', $table, $claimed_at, $user, $change_id ) );
 		if ( ! $claimed ) {
-			return new WP_Error( 'tetherpress_already_undone', __( 'That change was already undone, or is being undone right now. Call tetherpress/list-changes to check.', 'tetherpress' ), array( 'status' => 409 ) );
+			return new WP_Error( 'cordwp_already_undone', __( 'That change was already undone, or is being undone right now. Call cordwp/list-changes to check.', 'cordwp' ), array( 'status' => 409 ) );
 		}
 
 		$result = self::write(
-			'tetherpress/undo',
+			'cordwp/undo',
 			static function ( ChangeSet $cs ) use ( $plan, $change_id, $described ) {
 				$cs->set_undo_of( $change_id );
 				$targets = array();
@@ -834,7 +879,7 @@ final class Journal {
 							$current = ( $adapter['current'] )( $step['key'] );
 							if ( ! is_array( $current ) ) {
 								/* translators: %s: object label. */
-								return new WP_Error( 'tetherpress_restore_failed', sprintf( __( '%s no longer exists.', 'tetherpress' ), $step['row']['label'] ) );
+								return new WP_Error( 'cordwp_restore_failed', sprintf( __( '%s no longer exists.', 'cordwp' ), $step['row']['label'] ) );
 							}
 							$target = array_merge( $current, array_intersect_key( (array) $step['before'], array_flip( $step['fields'] ) ) );
 						}
@@ -843,7 +888,7 @@ final class Journal {
 					}
 					if ( true !== $done ) {
 						/* translators: %s: object label. */
-						return is_wp_error( $done ) ? $done : new WP_Error( 'tetherpress_restore_failed', sprintf( __( 'Could not restore %s.', 'tetherpress' ), $step['row']['label'] ) );
+						return is_wp_error( $done ) ? $done : new WP_Error( 'cordwp_restore_failed', sprintf( __( 'Could not restore %s.', 'cordwp' ), $step['row']['label'] ) );
 					}
 					if ( isset( $adapter['flush'] ) ) {
 						( $adapter['flush'] )( $step['key'] );
@@ -860,9 +905,9 @@ final class Journal {
 					}
 					if ( ! $ok ) {
 						return new WP_Error(
-							'tetherpress_restore_mismatch',
+							'cordwp_restore_mismatch',
 							/* translators: %s: object label. */
-							sprintf( __( '%s did not go back to its earlier state (WordPress or another plugin changed it on save), so nothing was undone.', 'tetherpress' ), $step['row']['label'] )
+							sprintf( __( '%s did not go back to its earlier state (WordPress or another plugin changed it on save), so nothing was undone.', 'cordwp' ), $step['row']['label'] )
 						);
 					}
 				}
@@ -953,10 +998,10 @@ final class Journal {
 		$unknown = array_diff( $keys_only, $matched );
 		if ( $unknown ) {
 			/* translators: %s: list of names. */
-			return new WP_Error( 'tetherpress_bad_only', sprintf( __( 'Not part of this change: %s. Use post field names (like title) or row ids from the change details.', 'tetherpress' ), implode( ', ', $unknown ) ), array( 'status' => 400 ) );
+			return new WP_Error( 'cordwp_bad_only', sprintf( __( 'Not part of this change: %s. Use post field names (like title) or row ids from the change details.', 'cordwp' ), implode( ', ', $unknown ) ), array( 'status' => 400 ) );
 		}
 		if ( ! $plan ) {
-			return new WP_Error( 'tetherpress_nothing_selected', __( 'Nothing in this change matches what you asked to undo.', 'tetherpress' ), array( 'status' => 400 ) );
+			return new WP_Error( 'cordwp_nothing_selected', __( 'Nothing in this change matches what you asked to undo.', 'cordwp' ), array( 'status' => 400 ) );
 		}
 		return $plan;
 	}
@@ -1018,7 +1063,7 @@ final class Journal {
 		$text  = implode( ', ', $shown );
 		if ( $count > count( $shown ) ) {
 			/* translators: %d: number of other objects. */
-			$text .= ' ' . sprintf( _n( 'and %d more', 'and %d more', $count - count( $shown ), 'tetherpress' ), $count - count( $shown ) );
+			$text .= ' ' . sprintf( _n( 'and %d more', 'and %d more', $count - count( $shown ), 'cordwp' ), $count - count( $shown ) );
 		}
 		return $text;
 	}

@@ -2,15 +2,15 @@
 /**
  * Database tables, activation and deactivation.
  *
- * @package TetherPress
+ * @package CordWP
  */
 
 declare(strict_types=1);
 
-namespace TetherPress;
+namespace CordWP;
 
 /**
- * Creates and upgrades the TetherPress tables.
+ * Creates and upgrades the CordWP tables.
  */
 final class Install {
 
@@ -35,26 +35,15 @@ final class Install {
 
 	/** Creates or upgrades tables when the stored schema version is older. */
 	public static function maybe_upgrade(): void {
-		if ( get_option( 'tetherpress_db_version' ) !== self::DB_VERSION ) {
+		if ( get_option( 'cordwp_db_version' ) !== self::DB_VERSION ) {
 			self::create_tables();
-			self::drop_removed();
-		}
-	}
-
-	/** Removes what older versions created: the rate-limit table and the site lock options. */
-	private static function drop_removed(): void {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Table name is built from $wpdb->prefix.
-		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', self::table( 'rate' ) ) );
-		foreach ( array( 'tetherpress_site_host', 'tetherpress_allowed_tiers', 'tetherpress_rate_limit', 'tetherpress_tier_overrides' ) as $old ) {
-			delete_option( $old );
 		}
 	}
 
 	/** Full table name with the site prefix. */
 	public static function table( string $name ): string {
 		global $wpdb;
-		return $wpdb->prefix . 'tetherpress_' . $name;
+		return $wpdb->prefix . 'cordwp_' . $name;
 	}
 
 	/** Creates or alters the tables with dbDelta. */
@@ -113,6 +102,6 @@ final class Install {
 			) {$charset};"
 		);
 
-		update_option( 'tetherpress_db_version', self::DB_VERSION, false );
+		update_option( 'cordwp_db_version', self::DB_VERSION, false );
 	}
 }

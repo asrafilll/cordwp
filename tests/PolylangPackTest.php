@@ -2,16 +2,16 @@
 /**
  * Polylang pack.
  *
- * @package TetherPress
+ * @package CordWP
  */
 
-namespace TetherPress\Tests;
+namespace CordWP\Tests;
 
-use TetherPress\Packs\Polylang;
+use CordWP\Packs\PolylangPack;
 
 /**
  * @group packs
- * @covers \TetherPress\Packs\Polylang
+ * @covers \CordWP\Packs\PolylangPack
  */
 final class PolylangPackTest extends PackTestCase {
 
@@ -21,7 +21,7 @@ final class PolylangPackTest extends PackTestCase {
 
 	public function set_up(): void {
 		parent::set_up();
-		if ( ! TETHERPRESS_TESTS_PACK_PLUGINS ) {
+		if ( ! CORDWP_TESTS_PACK_PLUGINS ) {
 			return;
 		}
 		// Test setup only: Polylang's model creates the languages, as its settings screen does.
@@ -41,7 +41,7 @@ final class PolylangPackTest extends PackTestCase {
 
 	public function tear_down(): void {
 		parent::tear_down();
-		if ( TETHERPRESS_TESTS_PACK_PLUGINS ) {
+		if ( CORDWP_TESTS_PACK_PLUGINS ) {
 			PLL()->model->clean_languages_cache();
 		}
 	}
@@ -55,7 +55,7 @@ final class PolylangPackTest extends PackTestCase {
 	public function test_list_languages(): void {
 		$this->need_plugin();
 		$this->login( 'editor' );
-		$result = $this->run_ability( 'tetherpress/polylang-list-languages' );
+		$result = $this->run_ability( 'cordwp/polylang-list-languages' );
 		$this->assertEqualsCanonicalizing( array( 'en', 'fr', 'de' ), array_column( $result['languages'], 'slug' ) );
 		$this->assertContains( 'post', $result['translated_post_types'] );
 	}
@@ -67,7 +67,7 @@ final class PolylangPackTest extends PackTestCase {
 		wp_delete_object_term_relationships( $post, 'language' );
 
 		$preview = $this->run_ability(
-			'tetherpress/polylang-set-language',
+			'cordwp/polylang-set-language',
 			array(
 				'id'       => $post,
 				'language' => 'fr',
@@ -75,22 +75,22 @@ final class PolylangPackTest extends PackTestCase {
 			)
 		);
 		$this->assertSame( 'fr', $preview['changed']['language']['after'] );
-		$this->assertSame( '', Polylang::post_language( $post ) );
+		$this->assertSame( '', PolylangPack::post_language( $post ) );
 
 		$result = $this->run_ability(
-			'tetherpress/polylang-set-language',
+			'cordwp/polylang-set-language',
 			array(
 				'id'       => $post,
 				'language' => 'fr',
 			)
 		);
 		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
-		$this->assertSame( 'fr', Polylang::post_language( $post ) );
+		$this->assertSame( 'fr', PolylangPack::post_language( $post ) );
 
 		$this->assertErrorCode(
-			'tetherpress_bad_language',
+			'cordwp_bad_language',
 			$this->run_ability(
-				'tetherpress/polylang-set-language',
+				'cordwp/polylang-set-language',
 				array(
 					'id'       => $post,
 					'language' => 'xx',
@@ -100,7 +100,42 @@ final class PolylangPackTest extends PackTestCase {
 
 		$undo = $this->undo( $result['change_id'] );
 		$this->assertIsArray( $undo, is_wp_error( $undo ) ? $undo->get_error_message() : '' );
-		$this->assertSame( '', Polylang::post_language( $post ) );
+		$this->assertSame( '', PolylangPack::post_language( $post ) );
+	}
+
+	public function test_translations_of_other_people_show_only_their_id(): void {
+		$this->need_plugin();
+		$me = $this->login( 'author' );
+		$en = $this->post_in(
+			'en',
+			array(
+				'post_author' => $me,
+				'post_status' => 'publish',
+				'post_title'  => 'My English post',
+			)
+		);
+		$de = $this->post_in(
+			'de',
+			array(
+				'post_author' => self::factory()->user->create( array( 'role' => 'editor' ) ),
+				'post_status' => 'draft',
+				'post_title'  => 'Secret German draft',
+			)
+		);
+		pll_save_post_translations(
+			array(
+				'en' => $en,
+				'de' => $de,
+			)
+		);
+		$result = $this->run_ability( 'cordwp/polylang-get-translations', array( 'id' => $en ) );
+		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
+		$translations = (array) $result['translations'];
+		$this->assertSame( 'My English post', $translations['en']['title'] );
+		$this->assertSame( $de, $translations['de']['id'] );
+		$this->assertSame( '', $translations['de']['title'] );
+		$this->assertFalse( $translations['de']['readable'] );
+		$this->assertStringNotContainsString( 'Secret', (string) wp_json_encode( $result ) );
 	}
 
 	public function test_link_translations_and_undo_restores_old_groups(): void {
@@ -117,9 +152,9 @@ final class PolylangPackTest extends PackTestCase {
 		);
 
 		$this->assertErrorCode(
-			'tetherpress_language_mismatch',
+			'cordwp_language_mismatch',
 			$this->run_ability(
-				'tetherpress/polylang-link-translations',
+				'cordwp/polylang-link-translations',
 				array(
 					'translations' => array(
 						'de' => $en,
@@ -130,7 +165,7 @@ final class PolylangPackTest extends PackTestCase {
 		);
 
 		$preview = $this->run_ability(
-			'tetherpress/polylang-link-translations',
+			'cordwp/polylang-link-translations',
 			array(
 				'translations' => array(
 					'en' => $en,
@@ -142,7 +177,7 @@ final class PolylangPackTest extends PackTestCase {
 		$this->assertSame( array( $de ), $preview['unlinked'] );
 
 		$result = $this->run_ability(
-			'tetherpress/polylang-link-translations',
+			'cordwp/polylang-link-translations',
 			array(
 				'translations' => array(
 					'en' => $en,
@@ -156,9 +191,9 @@ final class PolylangPackTest extends PackTestCase {
 				'en' => $en,
 				'fr' => $fr,
 			),
-			Polylang::group( $fr )
+			PolylangPack::group( $fr )
 		);
-		$this->assertSame( array( 'de' => $de ), Polylang::group( $de ) );
+		$this->assertSame( array( 'de' => $de ), PolylangPack::group( $de ) );
 
 		$undo = $this->undo( $result['change_id'] );
 		$this->assertIsArray( $undo, is_wp_error( $undo ) ? $undo->get_error_message() : '' );
@@ -167,9 +202,9 @@ final class PolylangPackTest extends PackTestCase {
 				'de' => $de,
 				'en' => $en,
 			),
-			Polylang::group( $en )
+			PolylangPack::group( $en )
 		);
-		$this->assertSame( array( 'fr' => $fr ), Polylang::group( $fr ) );
+		$this->assertSame( array( 'fr' => $fr ), PolylangPack::group( $fr ) );
 	}
 
 	public function test_create_translation_draft_with_undo(): void {
@@ -185,7 +220,7 @@ final class PolylangPackTest extends PackTestCase {
 		);
 
 		$result = $this->run_ability(
-			'tetherpress/polylang-create-translation',
+			'cordwp/polylang-create-translation',
 			array(
 				'id'       => $source,
 				'language' => 'fr',
@@ -196,13 +231,13 @@ final class PolylangPackTest extends PackTestCase {
 		$this->assertSame( 'draft', $copy->post_status );
 		$this->assertSame( 'Hello', $copy->post_title );
 		$this->assertStringContainsString( 'Hi there', $copy->post_content );
-		$this->assertSame( 'fr', Polylang::post_language( $copy->ID ) );
-		$this->assertSame( $copy->ID, Polylang::group( $source )['fr'] );
+		$this->assertSame( 'fr', PolylangPack::post_language( $copy->ID ) );
+		$this->assertSame( $copy->ID, PolylangPack::group( $source )['fr'] );
 
 		$this->assertErrorCode(
-			'tetherpress_translation_exists',
+			'cordwp_translation_exists',
 			$this->run_ability(
-				'tetherpress/polylang-create-translation',
+				'cordwp/polylang-create-translation',
 				array(
 					'id'       => $source,
 					'language' => 'fr',
@@ -213,7 +248,7 @@ final class PolylangPackTest extends PackTestCase {
 		$undo = $this->undo( $result['change_id'] );
 		$this->assertIsArray( $undo, is_wp_error( $undo ) ? $undo->get_error_message() : '' );
 		$this->assertSame( 'trash', get_post_status( $copy->ID ) );
-		$this->assertSame( array( 'en' => $source ), Polylang::group( $source ) );
+		$this->assertSame( array( 'en' => $source ), PolylangPack::group( $source ) );
 	}
 
 	public function test_permission_denied(): void {
@@ -225,7 +260,7 @@ final class PolylangPackTest extends PackTestCase {
 		$this->login( 'author' );
 		$this->assertWPError(
 			$this->run_ability(
-				'tetherpress/polylang-link-translations',
+				'cordwp/polylang-link-translations',
 				array(
 					'translations' => array(
 						'en' => $a,
@@ -235,16 +270,16 @@ final class PolylangPackTest extends PackTestCase {
 			)
 		);
 		$this->login( 'subscriber' );
-		$this->assertWPError( $this->run_ability( 'tetherpress/polylang-list-languages' ) );
+		$this->assertWPError( $this->run_ability( 'cordwp/polylang-list-languages' ) );
 	}
 
 	public function test_undo_refuses_without_polylang(): void {
-		if ( TETHERPRESS_TESTS_PACK_PLUGINS ) {
+		if ( CORDWP_TESTS_PACK_PLUGINS ) {
 			$this->markTestSkipped( 'Runs only without the pack plugins.' );
 		}
 		$this->login( 'administrator' );
 		$post = self::factory()->post->create();
-		$this->assert_type_refuses_without_plugin( Polylang::TYPE_GROUP, (string) $post );
-		$this->assert_type_refuses_without_plugin( Polylang::TYPE_LANGUAGE, (string) $post );
+		$this->assert_type_refuses_without_plugin( PolylangPack::TYPE_GROUP, (string) $post );
+		$this->assert_type_refuses_without_plugin( PolylangPack::TYPE_LANGUAGE, (string) $post );
 	}
 }
