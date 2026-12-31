@@ -1,21 +1,21 @@
 <?php
 /**
- * sitetwine/site-info
+ * hitchmcp/site-info
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
 final class Site {
 
 	public static function register(): void {
 		Registry::add(
-			'sitetwine/site-info',
-			__( 'Site info', 'sitetwine' ),
-			__( 'Basic facts about this WordPress site: name, URL, WordPress version, language, theme, content types and (for admins) active plugins. Call this first.', 'sitetwine' ),
+			'hitchmcp/site-info',
+			__( 'Site info', 'hitchmcp' ),
+			__( 'Basic facts about this WordPress site: name, URL, WordPress version, language, theme, content types and (for admins) active plugins. Call this first.', 'hitchmcp' ),
 			Registry::schema( array() ),
 			array( self::class, 'execute' ),
 			static fn(): bool => current_user_can( 'edit_posts' ),
@@ -52,11 +52,11 @@ final class Site {
 				'block_theme' => $theme->is_block_theme(),
 			),
 			'post_types'  => $types,
-			'sitetwine'   => array(
-				'version'    => SITETWINE_VERSION,
-				'turned_off' => \Sitetwine\Settings::disabled_abilities(),
+			'hitchmcp'    => array(
+				'version'    => HITCHMCP_VERSION,
+				'turned_off' => \HitchMCP\Settings::disabled_abilities(),
 				'packs'      => self::packs(),
-				'note'       => 'Every write is recorded. Use sitetwine/list-changes to see changes and sitetwine/undo to revert one.',
+				'note'       => 'Every write is recorded. Use hitchmcp/list-changes to see changes and hitchmcp/undo to revert one.',
 			),
 		);
 
@@ -86,8 +86,8 @@ final class Site {
 	 */
 	private static function packs(): array {
 		$out = array();
-		foreach ( \Sitetwine\Packs\Packs::all() as $pack ) {
-			if ( \Sitetwine\Packs\Packs::STATUS_ACTIVE === $pack['status'] ) {
+		foreach ( \HitchMCP\Packs\Packs::all() as $pack ) {
+			if ( \HitchMCP\Packs\Packs::STATUS_ACTIVE === $pack['status'] ) {
 				$out[] = array(
 					'id'        => $pack['id'],
 					'label'     => $pack['label'],

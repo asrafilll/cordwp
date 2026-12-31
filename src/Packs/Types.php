@@ -6,12 +6,12 @@
  * history can still describe these changes. Undo then refuses politely (each
  * adapter's `can` reports that the plugin is not active).
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Packs;
+namespace HitchMCP\Packs;
 
 /**
  * Registers the pack journal types once.

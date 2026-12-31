@@ -1,23 +1,23 @@
 <?php
 /**
- * Guideline 11: Sitetwine stays out of the way. The admin bar indicator is for
+ * Guideline 11: HitchMCP stays out of the way. The admin bar indicator is for
  * administrators in wp-admin only, setup notices appear on the Plugins screen
  * only, styles go through the WordPress styles API, and there are no
  * dashboard widgets.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Admin\Admin;
-use Sitetwine\OAuth\ConsentPage;
-use Sitetwine\Plugin;
+use HitchMCP\Admin\Admin;
+use HitchMCP\OAuth\ConsentPage;
+use HitchMCP\Plugin;
 
 /**
- * @covers \Sitetwine\Admin\Admin
- * @covers \Sitetwine\OAuth\ConsentPage
- * @covers \Sitetwine\Plugin
+ * @covers \HitchMCP\Admin\Admin
+ * @covers \HitchMCP\OAuth\ConsentPage
+ * @covers \HitchMCP\Plugin
  */
 final class AdminScopeTest extends TestCase {
 
@@ -37,18 +37,18 @@ final class AdminScopeTest extends TestCase {
 	public function test_admin_bar_indicator_only_for_administrators_in_wp_admin(): void {
 		set_current_screen( 'dashboard' );
 		$this->login( 'administrator' );
-		$this->assertContains( 'sitetwine-status', $this->bar_nodes() );
+		$this->assertContains( 'hitchmcp-status', $this->bar_nodes() );
 
 		foreach ( array( 'editor', 'author', 'contributor' ) as $role ) {
 			$this->login( $role );
-			$this->assertNotContains( 'sitetwine-status', $this->bar_nodes(), $role );
+			$this->assertNotContains( 'hitchmcp-status', $this->bar_nodes(), $role );
 		}
 
 		// Front end: nothing, not even for administrators.
 		unset( $GLOBALS['current_screen'] );
 		$this->login( 'administrator' );
 		$this->assertFalse( is_admin() );
-		$this->assertNotContains( 'sitetwine-status', $this->bar_nodes() );
+		$this->assertNotContains( 'hitchmcp-status', $this->bar_nodes() );
 		$this->assertFalse( has_action( 'wp_head', array( Admin::class, 'admin_bar_style' ) ) );
 	}
 
@@ -57,8 +57,8 @@ final class AdminScopeTest extends TestCase {
 		$this->login( 'administrator' );
 		add_filter( 'show_admin_bar', '__return_true' );
 		Admin::admin_bar_style();
-		$this->assertTrue( wp_style_is( 'sitetwine-admin-bar', 'enqueued' ) );
-		$this->assertNotEmpty( wp_styles()->get_data( 'sitetwine-admin-bar', 'after' ) );
+		$this->assertTrue( wp_style_is( 'hitchmcp-admin-bar', 'enqueued' ) );
+		$this->assertNotEmpty( wp_styles()->get_data( 'hitchmcp-admin-bar', 'after' ) );
 	}
 
 	public function test_wp_version_notice_only_on_the_plugins_screen(): void {
@@ -80,13 +80,13 @@ final class AdminScopeTest extends TestCase {
 	}
 
 	public function test_no_dashboard_widgets_or_global_notices(): void {
-		$this->assertFalse( $this->hooked_by_sitetwine( 'wp_dashboard_setup' ) );
-		$this->assertFalse( $this->hooked_by_sitetwine( 'admin_notices' ) );
-		$this->assertFalse( $this->hooked_by_sitetwine( 'all_admin_notices' ) );
-		$this->assertFalse( $this->hooked_by_sitetwine( 'network_admin_notices' ) );
+		$this->assertFalse( $this->hooked_by_hitchmcp( 'wp_dashboard_setup' ) );
+		$this->assertFalse( $this->hooked_by_hitchmcp( 'admin_notices' ) );
+		$this->assertFalse( $this->hooked_by_hitchmcp( 'all_admin_notices' ) );
+		$this->assertFalse( $this->hooked_by_hitchmcp( 'network_admin_notices' ) );
 	}
 
-	private function hooked_by_sitetwine( string $hook ): bool {
+	private function hooked_by_hitchmcp( string $hook ): bool {
 		global $wp_filter;
 		if ( empty( $wp_filter[ $hook ] ) ) {
 			return false;
@@ -94,7 +94,7 @@ final class AdminScopeTest extends TestCase {
 		foreach ( $wp_filter[ $hook ]->callbacks as $callbacks ) {
 			foreach ( $callbacks as $cb ) {
 				$fn = $cb['function'];
-				if ( is_array( $fn ) && is_string( $fn[0] ) && str_starts_with( $fn[0], 'Sitetwine\\' ) ) {
+				if ( is_array( $fn ) && is_string( $fn[0] ) && str_starts_with( $fn[0], 'HitchMCP\\' ) ) {
 					return true;
 				}
 			}
@@ -104,12 +104,12 @@ final class AdminScopeTest extends TestCase {
 
 	public function test_consent_page_prints_styles_through_the_styles_api(): void {
 		$html = (string) ConsentPage::error( 'test' )->get_data();
-		$this->assertStringContainsString( 'sitetwine-consent-inline-css', $html );
+		$this->assertStringContainsString( 'hitchmcp-consent-inline-css', $html );
 		$this->assertSame( 1, substr_count( $html, '<style' ) );
 		$this->assertStringNotContainsString( '<script', $html );
 
 		// A second page in the same request still gets its styles.
 		$again = (string) ConsentPage::paused()->get_data();
-		$this->assertStringContainsString( 'sitetwine-consent-inline-css', $again );
+		$this->assertStringContainsString( 'hitchmcp-consent-inline-css', $again );
 	}
 }

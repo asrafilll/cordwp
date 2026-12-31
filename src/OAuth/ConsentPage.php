@@ -6,12 +6,12 @@
  * No external fonts, scripts or CDNs. The styles are a registered style handle with
  * wp_add_inline_style(), printed in the head with wp_print_styles(); text is escaped.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\OAuth;
+namespace HitchMCP\OAuth;
 
 use WP_REST_Response;
 
@@ -54,9 +54,9 @@ final class ConsentPage {
 		$fields .= '<input type="hidden" name="' . esc_attr( $a['nonce_field'] ) . '" value="' . esc_attr( $a['nonce'] ) . '">';
 
 		$items = array(
-			array( 'file', 'blue', __( 'Read and change posts, pages and media', 'sitetwine' ) ),
-			array( 'sliders', 'amber', __( 'Change everyday settings and run plugin tools', 'sitetwine' ) ),
-			array( 'undo', 'green', __( 'Changes are saved first, and most can be undone', 'sitetwine' ) ),
+			array( 'file', 'blue', __( 'Read and change posts, pages and media', 'hitchmcp' ) ),
+			array( 'sliders', 'amber', __( 'Change everyday settings and run plugin tools', 'hitchmcp' ) ),
+			array( 'undo', 'green', __( 'Changes are saved first, and most can be undone', 'hitchmcp' ) ),
 		);
 		$list  = '';
 		foreach ( $items as $item ) {
@@ -67,20 +67,20 @@ final class ConsentPage {
 			. '<div class="conn">' . self::avatar( $app, self::app_color( $app ) ) . '<span class="dots"><i></i><i></i><i></i><span class="link">' . self::icon( 'link', 14 ) . '</span><i></i><i></i><i></i></span>' . self::site_avatar() . '</div>'
 			. '<div class="head"><h1>'
 			/* translators: 1: app name, 2: site name. */
-			. esc_html( sprintf( __( '%1$s wants to work on %2$s', 'sitetwine' ), $app, $site ) ) . '</h1>'
+			. esc_html( sprintf( __( '%1$s wants to work on %2$s', 'hitchmcp' ), $app, $site ) ) . '</h1>'
 			/* translators: 1: user display name, 2: role name. */
-			. '<p class="muted">' . esc_html( sprintf( __( 'Signed in as %1$s · %2$s', 'sitetwine' ), $a['user'], $a['role'] ) ) . '</p></div>'
+			. '<p class="muted">' . esc_html( sprintf( __( 'Signed in as %1$s · %2$s', 'hitchmcp' ), $a['user'], $a['role'] ) ) . '</p></div>'
 			. '<ul class="cando">' . $list . '</ul>'
 			. '<form method="post" action="' . esc_url( $a['action'] ) . '" class="buttons">' . $fields
-			. '<button type="submit" name="decision" value="cancel" class="btn">' . esc_html__( 'Cancel', 'sitetwine' ) . '</button>'
-			. '<button type="submit" name="decision" value="allow" class="btn primary">' . esc_html__( 'Allow', 'sitetwine' ) . '</button>'
+			. '<button type="submit" name="decision" value="cancel" class="btn">' . esc_html__( 'Cancel', 'hitchmcp' ) . '</button>'
+			. '<button type="submit" name="decision" value="allow" class="btn primary">' . esc_html__( 'Allow', 'hitchmcp' ) . '</button>'
 			. '</form>'
 			/* translators: %s: app name. */
-			. '<p class="note">' . esc_html( sprintf( __( '%s acts as you, with your rights. Disconnect it any time in Sitetwine.', 'sitetwine' ), $app ) ) . '</p>'
+			. '<p class="note">' . esc_html( sprintf( __( '%s acts as you, with your rights. Disconnect it any time in HitchMCP.', 'hitchmcp' ), $app ) ) . '</p>'
 			. '</main>';
 
 		/* translators: %s: app name. */
-		return self::page( sprintf( __( 'Connect %s', 'sitetwine' ), $app ), $body );
+		return self::page( sprintf( __( 'Connect %s', 'hitchmcp' ), $app ), $body );
 	}
 
 	/** Shown after Allow when the app opens through its own scheme (cursor://, vscode://). */
@@ -91,40 +91,40 @@ final class ConsentPage {
 			'check',
 			'ok',
 			/* translators: %s: app name. */
-			sprintf( __( '%s is connected', 'sitetwine' ), $app ),
+			sprintf( __( '%s is connected', 'hitchmcp' ), $app ),
 			/* translators: %s: app name. */
-			sprintf( __( 'You can close this tab and go back to %s.', 'sitetwine' ), $app ),
+			sprintf( __( 'You can close this tab and go back to %s.', 'hitchmcp' ), $app ),
 			/* translators: %s: app name. */
-			'<a class="quiet" href="' . $url . '">' . esc_html( sprintf( __( 'Didn’t open? Open %s', 'sitetwine' ), $app ) ) . '</a>'
+			'<a class="quiet" href="' . $url . '">' . esc_html( sprintf( __( 'Didn’t open? Open %s', 'hitchmcp' ), $app ) ) . '</a>'
 		);
 		$head = '<meta http-equiv="refresh" content="0;url=' . $url . '">';
 		/* translators: %s: app name. */
-		return self::page( sprintf( __( '%s is connected', 'sitetwine' ), $app ), $body, 200, $head );
+		return self::page( sprintf( __( '%s is connected', 'hitchmcp' ), $app ), $body, 200, $head );
 	}
 
 	public static function paused(): WP_REST_Response {
-		$button = '<a class="btn" href="' . esc_url( admin_url( 'admin.php?page=sitetwine' ) ) . '">' . esc_html__( 'Open Sitetwine', 'sitetwine' ) . '</a>';
+		$button = '<a class="btn" href="' . esc_url( admin_url( 'admin.php?page=hitchmcp' ) ) . '">' . esc_html__( 'Open HitchMCP', 'hitchmcp' ) . '</a>';
 		$body   = self::state_card(
 			'pause',
 			'grey',
-			__( 'AI access is paused on this site', 'sitetwine' ),
-			__( 'An administrator paused AI access. Turn it back on in Sitetwine › Home, then try connecting again.', 'sitetwine' ),
+			__( 'AI access is paused on this site', 'hitchmcp' ),
+			__( 'An administrator paused AI access. Turn it back on in HitchMCP › Home, then try connecting again.', 'hitchmcp' ),
 			$button
 		);
-		return self::page( __( 'AI access is paused', 'sitetwine' ), $body, 403 );
+		return self::page( __( 'AI access is paused', 'hitchmcp' ), $body, 403 );
 	}
 
 	public static function no_rights( string $user, string $role, string $needed_role, string $switch_url ): WP_REST_Response {
-		$button = '<a class="btn" href="' . esc_url( $switch_url ) . '">' . esc_html__( 'Sign in as someone else', 'sitetwine' ) . '</a>';
+		$button = '<a class="btn" href="' . esc_url( $switch_url ) . '">' . esc_html__( 'Sign in as someone else', 'hitchmcp' ) . '</a>';
 		$body   = self::state_card(
 			'lock',
 			'warn',
-			__( 'Your account can’t connect AI apps', 'sitetwine' ),
+			__( 'Your account can’t connect AI apps', 'hitchmcp' ),
 			/* translators: 1: user name, 2: their role, 3: role needed. */
-			sprintf( __( 'You’re signed in as %1$s (%2$s). Ask a site administrator to give you the %3$s role, or to connect the app for you.', 'sitetwine' ), $user, $role, $needed_role ),
+			sprintf( __( 'You’re signed in as %1$s (%2$s). Ask a site administrator to give you the %3$s role, or to connect the app for you.', 'hitchmcp' ), $user, $role, $needed_role ),
 			$button
 		);
-		return self::page( __( 'Can’t connect', 'sitetwine' ), $body, 403 );
+		return self::page( __( 'Can’t connect', 'hitchmcp' ), $body, 403 );
 	}
 
 	/** A request we cannot verify. Never redirects anywhere. */
@@ -132,11 +132,11 @@ final class ConsentPage {
 		$body = self::state_card(
 			'alert',
 			'bad',
-			__( 'This sign-in link can’t be used', 'sitetwine' ),
-			__( 'Go back to the app and try connecting again.', 'sitetwine' ),
+			__( 'This sign-in link can’t be used', 'hitchmcp' ),
+			__( 'Go back to the app and try connecting again.', 'hitchmcp' ),
 			'<p class="detail">' . esc_html( $detail ) . '</p>'
 		);
-		return self::page( __( 'Sign-in problem', 'sitetwine' ), $body, 400 );
+		return self::page( __( 'Sign-in problem', 'hitchmcp' ), $body, 400 );
 	}
 
 	private static function state_card( string $icon, string $tone, string $title, string $text, string $extra_html ): string {
@@ -155,12 +155,12 @@ final class ConsentPage {
 			. '<title>' . esc_html( $title . ' · ' . self::site_name() ) . '</title>' . $head_extra
 			. self::styles() . '</head><body>'
 			. $body
-			. '<footer><span class="brand">' . self::icon( 'link', 12 ) . '</span>' . esc_html__( 'Secured by Sitetwine · open source', 'sitetwine' ) . '</footer>'
+			. '<footer><span class="brand">' . self::icon( 'link', 12 ) . '</span>' . esc_html__( 'Secured by HitchMCP · open source', 'hitchmcp' ) . '</footer>'
 			. '</body></html>';
 
 		$response = new WP_REST_Response( $html, $status );
 		$response->header( 'Content-Type', 'text/html; charset=utf-8' );
-		$response->header( 'X-Sitetwine-Html', '1' );
+		$response->header( 'X-HitchMCP-Html', '1' );
 		$response->header( 'Cache-Control', 'no-store, private' );
 		$response->header( 'X-Frame-Options', 'DENY' );
 		$response->header( 'X-Content-Type-Options', 'nosniff' );
@@ -172,12 +172,12 @@ final class ConsentPage {
 	/** The page's styles, through the WordPress styles API (no hand-written style tag). */
 	private static function styles(): string {
 		$styles = wp_styles();
-		wp_deregister_style( 'sitetwine-consent' );
-		$styles->done = array_values( array_diff( $styles->done, array( 'sitetwine-consent' ) ) );
-		wp_register_style( 'sitetwine-consent', false, array(), SITETWINE_VERSION );
-		wp_add_inline_style( 'sitetwine-consent', self::css() );
+		wp_deregister_style( 'hitchmcp-consent' );
+		$styles->done = array_values( array_diff( $styles->done, array( 'hitchmcp-consent' ) ) );
+		wp_register_style( 'hitchmcp-consent', false, array(), HITCHMCP_VERSION );
+		wp_add_inline_style( 'hitchmcp-consent', self::css() );
 		ob_start();
-		wp_print_styles( array( 'sitetwine-consent' ) );
+		wp_print_styles( array( 'hitchmcp-consent' ) );
 		return (string) ob_get_clean();
 	}
 

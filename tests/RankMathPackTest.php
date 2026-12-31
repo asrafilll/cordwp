@@ -2,14 +2,14 @@
 /**
  * Rank Math pack.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
 /**
  * @group packs
- * @covers \Sitetwine\Packs\RankMathPack
+ * @covers \HitchMCP\Packs\RankMathPack
  */
 final class RankMathPackTest extends PackTestCase {
 
@@ -23,13 +23,13 @@ final class RankMathPackTest extends PackTestCase {
 		$post = self::factory()->post->create();
 		update_post_meta( $post, 'rank_math_seo_score', '82' );
 
-		$get = $this->run_ability( 'sitetwine/rankmath-get-seo', array( 'id' => $post ) );
+		$get = $this->run_ability( 'hitchmcp/rankmath-get-seo', array( 'id' => $post ) );
 		$this->assertSame( 82, $get['seo_score']['score'] );
 		$this->assertSame( 'good', $get['seo_score']['rating'] );
 		$this->assertSame( array(), $get['seo']['robots'] );
 
 		$result = $this->run_ability(
-			'sitetwine/rankmath-update-seo',
+			'hitchmcp/rankmath-update-seo',
 			array(
 				'id'            => $post,
 				'title'         => '%title% %sep% Shop',
@@ -58,9 +58,9 @@ final class RankMathPackTest extends PackTestCase {
 		$this->login( 'administrator' );
 		$post = self::factory()->post->create();
 		$this->assertErrorCode(
-			'sitetwine_bad_value',
+			'hitchmcp_bad_value',
 			$this->run_ability(
-				'sitetwine/rankmath-update-seo',
+				'hitchmcp/rankmath-update-seo',
 				array(
 					'id'     => $post,
 					'robots' => array( 'index', 'noindex' ),
@@ -77,7 +77,7 @@ final class RankMathPackTest extends PackTestCase {
 		$this->login( 'author' );
 		$this->assertWPError(
 			$this->run_ability(
-				'sitetwine/rankmath-update-seo',
+				'hitchmcp/rankmath-update-seo',
 				array(
 					'id'    => $post,
 					'title' => 'x',

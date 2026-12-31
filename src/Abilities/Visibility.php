@@ -9,12 +9,12 @@
  * people's posts of that type (drafts, pending, scheduled) or read their
  * private posts (private). Every item is checked with `read_post` as well.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
 use WP_Post_Type;
 use WP_Query;

@@ -2,19 +2,19 @@
 /**
  * Weekly summary email: schedule, content, recipients, quiet weeks, redaction; developer log.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Audit;
-use Sitetwine\Install;
-use Sitetwine\Journal;
-use Sitetwine\WeeklyEmail;
+use HitchMCP\Audit;
+use HitchMCP\Install;
+use HitchMCP\Journal;
+use HitchMCP\WeeklyEmail;
 
 /**
- * @covers \Sitetwine\WeeklyEmail
- * @covers \Sitetwine\Audit
+ * @covers \HitchMCP\WeeklyEmail
+ * @covers \HitchMCP\Audit
  */
 final class WeeklyEmailTest extends TestCase {
 
@@ -26,8 +26,8 @@ final class WeeklyEmailTest extends TestCase {
 		// The test site is "localhost", which makes WordPress's default sender address invalid.
 		add_filter( 'wp_mail_from', static fn() => 'wordpress@example.test' );
 		WeeklyEmail::unschedule();
-		update_option( 'sitetwine_weekly_email', '0' );
-		update_option( 'sitetwine_dev_log', '0' );
+		update_option( 'hitchmcp_weekly_email', '0' );
+		update_option( 'hitchmcp_dev_log', '0' );
 		$this->admin = self::factory()->user->create(
 			array(
 				'role'         => 'administrator',
@@ -37,7 +37,7 @@ final class WeeklyEmailTest extends TestCase {
 		);
 		// Health results without loopback requests: one problem with a fix.
 		set_transient(
-			'sitetwine_health',
+			'hitchmcp_health',
 			array(
 				array(
 					'id'     => 'authorization_header',
@@ -52,10 +52,10 @@ final class WeeklyEmailTest extends TestCase {
 	}
 
 	public function tear_down(): void {
-		remove_all_filters( 'sitetwine_audit_client' );
+		remove_all_filters( 'hitchmcp_audit_client' );
 		remove_all_filters( 'wp_mail_from' );
 		WeeklyEmail::unschedule();
-		delete_transient( 'sitetwine_health' );
+		delete_transient( 'hitchmcp_health' );
 		reset_phpmailer_instance();
 		parent::tear_down();
 	}
@@ -63,16 +63,16 @@ final class WeeklyEmailTest extends TestCase {
 	/** Two changes by Claude (one undone) and one failed call. */
 	private function make_activity(): void {
 		wp_set_current_user( $this->admin );
-		add_filter( 'sitetwine_audit_client', static fn() => 'claude-ai' );
+		add_filter( 'hitchmcp_audit_client', static fn() => 'claude-ai' );
 		$a = $this->run_ability(
-			'sitetwine/create-post',
+			'hitchmcp/create-post',
 			array(
 				'title'  => 'Spring menu',
 				'status' => 'draft',
 			)
 		);
 		$b = $this->run_ability(
-			'sitetwine/create-post',
+			'hitchmcp/create-post',
 			array(
 				'title'  => 'Opening hours',
 				'status' => 'draft',
@@ -81,7 +81,7 @@ final class WeeklyEmailTest extends TestCase {
 		$this->assertIsArray( $a );
 		$this->assertIsArray( $b );
 		$this->assertIsArray( Journal::undo( $a['change_id'] ) );
-		$this->assertWPError( $this->run_ability( 'sitetwine-test/fail' ) );
+		$this->assertWPError( $this->run_ability( 'hitchmcp-test/fail' ) );
 		Audit::reset();
 		wp_set_current_user( 0 );
 	}
@@ -95,7 +95,7 @@ final class WeeklyEmailTest extends TestCase {
 	public function test_turning_the_setting_on_schedules_monday_morning_and_off_unschedules(): void {
 		$this->assertFalse( wp_next_scheduled( WeeklyEmail::HOOK ) );
 
-		update_option( 'sitetwine_weekly_email', '1' );
+		update_option( 'hitchmcp_weekly_email', '1' );
 		$next = wp_next_scheduled( WeeklyEmail::HOOK );
 		$this->assertIsInt( $next );
 		$this->assertGreaterThan( time(), $next );
@@ -104,12 +104,12 @@ final class WeeklyEmailTest extends TestCase {
 		$this->assertSame( '1 09:00', $local->format( 'N H:i' ) );
 		$this->assertSame( 'weekly', wp_get_schedule( WeeklyEmail::HOOK ) );
 
-		update_option( 'sitetwine_weekly_email', '0' );
+		update_option( 'hitchmcp_weekly_email', '0' );
 		$this->assertFalse( wp_next_scheduled( WeeklyEmail::HOOK ) );
 	}
 
 	public function test_activation_schedules_and_deactivation_unschedules(): void {
-		update_option( 'sitetwine_weekly_email', '1' );
+		update_option( 'hitchmcp_weekly_email', '1' );
 		WeeklyEmail::unschedule();
 
 		Install::activate();
@@ -120,14 +120,14 @@ final class WeeklyEmailTest extends TestCase {
 	}
 
 	public function test_sync_on_init_repairs_a_missing_schedule(): void {
-		update_option( 'sitetwine_weekly_email', '1' );
+		update_option( 'hitchmcp_weekly_email', '1' );
 		WeeklyEmail::unschedule();
 		WeeklyEmail::sync();
 		$this->assertIsInt( wp_next_scheduled( WeeklyEmail::HOOK ) );
 	}
 
 	public function test_nothing_is_sent_in_a_quiet_week(): void {
-		update_option( 'sitetwine_weekly_email', '1' );
+		update_option( 'hitchmcp_weekly_email', '1' );
 		$this->assertSame( 0, WeeklyEmail::run() );
 		$this->assertCount( 0, $this->sent() );
 	}
@@ -157,7 +157,7 @@ final class WeeklyEmailTest extends TestCase {
 			)
 		);
 		$this->make_activity();
-		update_option( 'sitetwine_weekly_email', '1' );
+		update_option( 'hitchmcp_weekly_email', '1' );
 
 		// Every administrator (the test site's own admin and Dewi), never the editor.
 		$this->assertSame( 2, WeeklyEmail::run() );
@@ -178,19 +178,19 @@ final class WeeklyEmailTest extends TestCase {
 		$this->assertStringContainsString( '1 call failed', $html );
 		$this->assertStringContainsString( 'Needs you', $html );
 		$this->assertStringContainsString( 'Your server removes the sign-in header', $html );
-		$this->assertStringContainsString( esc_url( admin_url( 'admin.php?page=sitetwine' ) ), $html );
+		$this->assertStringContainsString( esc_url( admin_url( 'admin.php?page=hitchmcp' ) ), $html );
 
 		$mailer = tests_retrieve_phpmailer_instance();
 		$text   = $mailer->AltBody; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		$this->assertStringContainsString( '- Claude made 2 changes (1 was undone)', $text );
-		$this->assertStringContainsString( admin_url( 'admin.php?page=sitetwine' ), $text );
+		$this->assertStringContainsString( admin_url( 'admin.php?page=hitchmcp' ), $text );
 		$this->assertStringNotContainsString( '<', $text );
 	}
 
 	public function test_dismissed_needs_you_items_are_left_out_per_person(): void {
 		$this->make_activity();
-		update_option( 'sitetwine_weekly_email', '1' );
-		update_user_meta( $this->admin, 'sitetwine_dismissed_todos', array( 'health-authorization_header' => time() ) );
+		update_option( 'hitchmcp_weekly_email', '1' );
+		update_user_meta( $this->admin, 'hitchmcp_dismissed_todos', array( 'health-authorization_header' => time() ) );
 		$this->assertSame( 2, WeeklyEmail::run() );
 		foreach ( $this->sent() as $mail ) {
 			if ( 'dewi@example.test' === $mail['to'][0][0] ) {
@@ -206,7 +206,7 @@ final class WeeklyEmailTest extends TestCase {
 		$wpdb->insert(
 			Install::table( 'audit' ),
 			array(
-				'ability'    => 'sitetwine/get-post',
+				'ability'    => 'hitchmcp/get-post',
 				'tier'       => 'read',
 				'user_id'    => $this->admin,
 				'client'     => 'Cursor',
@@ -216,7 +216,7 @@ final class WeeklyEmailTest extends TestCase {
 				'created_at' => current_time( 'mysql', true ),
 			)
 		);
-		update_option( 'sitetwine_weekly_email', '1' );
+		update_option( 'hitchmcp_weekly_email', '1' );
 		$this->assertSame( 2, WeeklyEmail::run() );
 		$body = $this->sent()[0]['body'] . tests_retrieve_phpmailer_instance()->AltBody; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		$this->assertStringNotContainsString( 'abcdef1234567890xyz', $body );
@@ -225,26 +225,26 @@ final class WeeklyEmailTest extends TestCase {
 	}
 
 	public function test_scrub_masks_tokens_and_keeps_normal_text(): void {
-		$this->assertSame( 'Bearer [redacted] ok', Audit::scrub( 'Bearer sitetwine_a_0123456789abcdef0123 ok' ) );
-		$this->assertSame( 'token [redacted]', Audit::scrub( 'token sitetwine_r_0123456789abcdef0123456789' ) );
+		$this->assertSame( 'Bearer [redacted] ok', Audit::scrub( 'Bearer hitchmcp_a_0123456789abcdef0123 ok' ) );
+		$this->assertSame( 'token [redacted]', Audit::scrub( 'token hitchmcp_r_0123456789abcdef0123456789' ) );
 		$this->assertSame( 'Post not found.', Audit::scrub( 'Post not found.' ) );
 	}
 
 	public function test_developer_log_writes_one_line_per_failed_call(): void {
-		$log      = (string) wp_tempnam( 'sitetwine-devlog' );
+		$log      = (string) wp_tempnam( 'hitchmcp-devlog' );
 		$previous = ini_set( 'error_log', $log ); // phpcs:ignore WordPress.PHP.IniSet.Risky -- Capture error_log() in this test.
 		try {
 			wp_set_current_user( $this->admin );
-			$this->assertWPError( $this->run_ability( 'sitetwine-test/fail' ) );
+			$this->assertWPError( $this->run_ability( 'hitchmcp-test/fail' ) );
 			$this->assertSame( '', (string) file_get_contents( $log ), 'Nothing is logged while the setting is off.' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
-			update_option( 'sitetwine_dev_log', '1' );
-			add_filter( 'sitetwine_audit_client', static fn() => 'Claude' );
+			update_option( 'hitchmcp_dev_log', '1' );
+			add_filter( 'hitchmcp_audit_client', static fn() => 'Claude' );
 			Audit::reset();
-			$this->assertWPError( $this->run_ability( 'sitetwine-test/fail' ) );
+			$this->assertWPError( $this->run_ability( 'hitchmcp-test/fail' ) );
 			$lines = array_values( array_filter( explode( "\n", (string) file_get_contents( $log ) ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			$this->assertCount( 1, $lines );
-			$this->assertStringContainsString( '[Sitetwine] failed sitetwine-test/fail', $lines[0] );
+			$this->assertStringContainsString( '[HitchMCP] failed hitchmcp-test/fail', $lines[0] );
 			$this->assertStringContainsString( 'Inner failure', $lines[0] );
 			$this->assertStringContainsString( 'user ' . $this->admin, $lines[0] );
 			$this->assertStringContainsString( 'app Claude', $lines[0] );
@@ -255,17 +255,17 @@ final class WeeklyEmailTest extends TestCase {
 	}
 
 	public function test_developer_log_notes_refused_calls(): void {
-		$log      = (string) wp_tempnam( 'sitetwine-devlog' );
+		$log      = (string) wp_tempnam( 'hitchmcp-devlog' );
 		$previous = ini_set( 'error_log', $log ); // phpcs:ignore WordPress.PHP.IniSet.Risky -- Capture error_log() in this test.
 		try {
-			update_option( 'sitetwine_dev_log', '1' );
-			update_option( 'sitetwine_disabled_abilities', array( 'sitetwine/site-info' ) );
+			update_option( 'hitchmcp_dev_log', '1' );
+			update_option( 'hitchmcp_disabled_abilities', array( 'hitchmcp/site-info' ) );
 			wp_set_current_user( $this->admin );
 			$this->setExpectedIncorrectUsage( 'WP_Ability::execute' );
-			$this->assertWPError( $this->run_ability( 'sitetwine/site-info' ) );
+			$this->assertWPError( $this->run_ability( 'hitchmcp/site-info' ) );
 			Audit::flush_denials();
 			$text = (string) file_get_contents( $log ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			$this->assertStringContainsString( '[Sitetwine] refused sitetwine/site-info', $text );
+			$this->assertStringContainsString( '[HitchMCP] refused hitchmcp/site-info', $text );
 		} finally {
 			ini_set( 'error_log', (string) $previous ); // phpcs:ignore WordPress.PHP.IniSet.Risky
 			wp_delete_file( $log );

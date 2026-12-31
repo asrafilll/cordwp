@@ -6,16 +6,16 @@
  * the user can manage WooCommerce. Undo covers product field edits, created
  * products, order status changes and order notes added here.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Packs;
+namespace HitchMCP\Packs;
 
-use Sitetwine\Abilities\Visibility;
-use Sitetwine\ChangeSet;
-use Sitetwine\Journal;
+use HitchMCP\Abilities\Visibility;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
 use WP_Error;
 
 /**
@@ -23,9 +23,9 @@ use WP_Error;
  */
 final class WooCommercePack extends BasePack {
 
-	public const TYPE_PRODUCT      = 'sitetwine-wc-product';
-	public const TYPE_ORDER_STATUS = 'sitetwine-wc-order-status';
-	public const TYPE_ORDER_NOTE   = 'sitetwine-wc-order-note';
+	public const TYPE_PRODUCT      = 'hitchmcp-wc-product';
+	public const TYPE_ORDER_STATUS = 'hitchmcp-wc-order-status';
+	public const TYPE_ORDER_NOTE   = 'hitchmcp-wc-order-note';
 
 	private const PRODUCT_STATUSES = array( 'draft', 'pending', 'private', 'publish' );
 	private const STOCK_STATUSES   = array( 'instock', 'outofstock', 'onbackorder' );
@@ -42,7 +42,7 @@ final class WooCommercePack extends BasePack {
 	}
 
 	public function description(): string {
-		return __( 'List, create and edit simple products, read orders, change order status and add order notes.', 'sitetwine' );
+		return __( 'List, create and edit simple products, read orders, change order status and add order notes.', 'hitchmcp' );
 	}
 
 	public function detect(): bool {
@@ -118,8 +118,8 @@ final class WooCommercePack extends BasePack {
 
 		return array(
 			'list-products'       => array(
-				'label'       => __( 'List products', 'sitetwine' ),
-				'description' => __( 'WooCommerce products, newest first, with price and stock. Returns ids for sitetwine/woocommerce-get-product.', 'sitetwine' ),
+				'label'       => __( 'List products', 'hitchmcp' ),
+				'description' => __( 'WooCommerce products, newest first, with price and stock. Returns ids for hitchmcp/woocommerce-get-product.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'search'      => array( 'type' => 'string' ),
@@ -150,32 +150,32 @@ final class WooCommercePack extends BasePack {
 				'annotations' => $read,
 			),
 			'get-product'         => array(
-				'label'       => __( 'Get product', 'sitetwine' ),
-				'description' => __( 'One WooCommerce product with prices, stock, descriptions, categories and images.', 'sitetwine' ),
+				'label'       => __( 'Get product', 'hitchmcp' ),
+				'description' => __( 'One WooCommerce product with prices, stock, descriptions, categories and images.', 'hitchmcp' ),
 				'input'       => Support::schema( array( 'id' => Support::id_property( 'Product id.' ) ), array( 'id' ) ),
 				'execute'     => array( $this, 'get_product' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
 				'annotations' => $read,
 			),
 			'create-product'      => array(
-				'label'       => __( 'Create product', 'sitetwine' ),
-				'description' => __( 'Create a simple WooCommerce product. Saved as a draft unless status says otherwise. Returns the new id and a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Create product', 'hitchmcp' ),
+				'description' => __( 'Create a simple WooCommerce product. Saved as a draft unless status says otherwise. Returns the new id and a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema( $create, array( 'name' ) ),
 				'execute'     => array( $this, 'create_product' ),
 				'permission'  => static fn(): bool => current_user_can( 'edit_products' ),
 				'annotations' => array(),
 			),
 			'update-product'      => array(
-				'label'       => __( 'Update product', 'sitetwine' ),
-				'description' => __( 'Change fields of a WooCommerce product. Only fields you pass change; prices and stock only on simple products. Returns a diff and a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Update product', 'hitchmcp' ),
+				'description' => __( 'Change fields of a WooCommerce product. Only fields you pass change; prices and stock only on simple products. Returns a diff and a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema( array( 'id' => Support::id_property( 'Product id.' ) ) + $product_fields, array( 'id' ) ),
 				'execute'     => array( $this, 'update_product' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
 				'annotations' => array( 'idempotent' => true ),
 			),
 			'list-orders'         => array(
-				'label'       => __( 'List orders', 'sitetwine' ),
-				'description' => __( 'WooCommerce orders, newest first: number, status, total, customer name. No payment data.', 'sitetwine' ),
+				'label'       => __( 'List orders', 'hitchmcp' ),
+				'description' => __( 'WooCommerce orders, newest first: number, status, total, customer name. No payment data.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'status'   => array(
@@ -200,16 +200,16 @@ final class WooCommercePack extends BasePack {
 				'annotations' => $read,
 			),
 			'get-order'           => array(
-				'label'       => __( 'Get order', 'sitetwine' ),
-				'description' => __( 'One WooCommerce order: items, totals, addresses and notes. No payment data; email and phone are masked unless you can manage WooCommerce.', 'sitetwine' ),
+				'label'       => __( 'Get order', 'hitchmcp' ),
+				'description' => __( 'One WooCommerce order: items, totals, addresses and notes. No payment data; email and phone are masked unless you can manage WooCommerce.', 'hitchmcp' ),
 				'input'       => Support::schema( array( 'id' => Support::id_property( 'Order id.' ) ), array( 'id' ) ),
 				'execute'     => array( $this, 'get_order' ),
 				'permission'  => static fn(): bool => current_user_can( 'edit_shop_orders' ),
 				'annotations' => $read,
 			),
 			'update-order-status' => array(
-				'label'       => __( 'Update order status', 'sitetwine' ),
-				'description' => __( 'Change an order\'s status, with an optional note. WooCommerce may email the customer about the new status; undo cannot take an email back. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Update order status', 'hitchmcp' ),
+				'description' => __( 'Change an order\'s status, with an optional note. WooCommerce may email the customer about the new status; undo cannot take an email back. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'id'      => Support::id_property( 'Order id.' ),
@@ -230,8 +230,8 @@ final class WooCommercePack extends BasePack {
 				'annotations' => array( 'idempotent' => true ),
 			),
 			'add-order-note'      => array(
-				'label'       => __( 'Add order note', 'sitetwine' ),
-				'description' => __( 'Add a note to an order. Private by default; customer_note=true also emails it to the customer, which undo cannot take back. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Add order note', 'hitchmcp' ),
+				'description' => __( 'Add a note to an order. Private by default; customer_note=true also emails it to the customer, which undo cannot take back. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'id'            => Support::id_property( 'Order id.' ),
@@ -360,7 +360,7 @@ final class WooCommercePack extends BasePack {
 		if ( ! empty( $input['category_id'] ) ) {
 			$term = get_term( (int) $input['category_id'], 'product_cat' );
 			if ( ! $term instanceof \WP_Term ) {
-				return Support::error( 'sitetwine_bad_term', __( 'Unknown product category.', 'sitetwine' ) );
+				return Support::error( 'hitchmcp_bad_term', __( 'Unknown product category.', 'hitchmcp' ) );
 			}
 			$args['category'] = array( $term->slug );
 		}
@@ -391,7 +391,7 @@ final class WooCommercePack extends BasePack {
 		}
 		$product = wc_get_product( (int) $input['id'] );
 		if ( ! $product instanceof \WC_Product ) {
-			return Support::error( 'sitetwine_not_found', __( 'Product not found.', 'sitetwine' ), 404 );
+			return Support::error( 'hitchmcp_not_found', __( 'Product not found.', 'hitchmcp' ), 404 );
 		}
 		$state      = (array) self::product_state( $product->get_id() );
 		$categories = array();
@@ -431,21 +431,21 @@ final class WooCommercePack extends BasePack {
 			}
 		}
 		if ( array_key_exists( 'name', $set ) && '' === trim( $set['name'] ) ) {
-			return Support::error( 'sitetwine_empty', __( 'A product needs a name.', 'sitetwine' ) );
+			return Support::error( 'hitchmcp_empty', __( 'A product needs a name.', 'hitchmcp' ) );
 		}
 
 		if ( array_key_exists( 'status', $input ) ) {
 			$set['status'] = (string) $input['status'];
 		}
 		if ( in_array( $set['status'] ?? '', array( 'publish', 'private' ), true ) && ! current_user_can( 'publish_products' ) ) {
-			return Support::forbidden( __( 'You cannot publish products. Save it as a draft or pending instead.', 'sitetwine' ) );
+			return Support::forbidden( __( 'You cannot publish products. Save it as a draft or pending instead.', 'hitchmcp' ) );
 		}
 
 		if ( 'simple' !== $type ) {
 			$blocked = array_intersect( self::SIMPLE_ONLY, array_keys( $input ) );
 			if ( $blocked ) {
 				/* translators: 1: product type. 2: field names. */
-				return Support::error( 'sitetwine_not_supported', sprintf( __( 'This is a %1$s product; change %2$s on its variations in wp-admin. Only simple products are supported here.', 'sitetwine' ), $type, implode( ', ', $blocked ) ), 501 );
+				return Support::error( 'hitchmcp_not_supported', sprintf( __( 'This is a %1$s product; change %2$s on its variations in wp-admin. Only simple products are supported here.', 'hitchmcp' ), $type, implode( ', ', $blocked ) ), 501 );
 			}
 		}
 
@@ -456,20 +456,20 @@ final class WooCommercePack extends BasePack {
 			$raw = trim( (string) $input[ $field ] );
 			if ( '' !== $raw && ( ! is_numeric( $raw ) || (float) $raw < 0 ) ) {
 				/* translators: %s: field name. */
-				return Support::error( 'sitetwine_bad_price', sprintf( __( '%s must be a number like 19.90, or empty.', 'sitetwine' ), $field ) );
+				return Support::error( 'hitchmcp_bad_price', sprintf( __( '%s must be a number like 19.90, or empty.', 'hitchmcp' ), $field ) );
 			}
 			$set[ $field ] = '' === $raw ? '' : (string) wc_format_decimal( $raw );
 		}
 		$regular = $set['regular_price'] ?? ( $current['regular_price'] ?? '' );
 		$sale    = $set['sale_price'] ?? ( $current['sale_price'] ?? '' );
 		if ( '' !== $sale && ( '' === $regular || (float) $sale >= (float) $regular ) ) {
-			return Support::error( 'sitetwine_bad_price', __( 'The sale price must be lower than the regular price.', 'sitetwine' ) );
+			return Support::error( 'hitchmcp_bad_price', __( 'The sale price must be lower than the regular price.', 'hitchmcp' ) );
 		}
 
 		if ( array_key_exists( 'sku', $input ) ) {
 			$sku = trim( (string) $input['sku'] );
 			if ( '' !== $sku && function_exists( 'wc_product_has_unique_sku' ) && ! wc_product_has_unique_sku( $id, $sku ) ) {
-				return Support::error( 'sitetwine_sku_taken', __( 'Another product already uses that SKU.', 'sitetwine' ), 409 );
+				return Support::error( 'hitchmcp_sku_taken', __( 'Another product already uses that SKU.', 'hitchmcp' ), 409 );
 			}
 			$set['sku'] = $sku;
 		}
@@ -479,7 +479,7 @@ final class WooCommercePack extends BasePack {
 		}
 		if ( array_key_exists( 'stock_quantity', $input ) ) {
 			if ( array_key_exists( 'manage_stock', $set ) && ! $set['manage_stock'] ) {
-				return Support::error( 'sitetwine_bad_value', __( 'stock_quantity needs manage_stock on.', 'sitetwine' ) );
+				return Support::error( 'hitchmcp_bad_value', __( 'stock_quantity needs manage_stock on.', 'hitchmcp' ) );
 			}
 			$set['manage_stock']   = true;
 			$set['stock_quantity'] = (int) $input['stock_quantity'];
@@ -493,7 +493,7 @@ final class WooCommercePack extends BasePack {
 			foreach ( $ids as $term_id ) {
 				if ( ! get_term( $term_id, 'product_cat' ) instanceof \WP_Term ) {
 					/* translators: %d: term id. */
-					return Support::error( 'sitetwine_bad_term', sprintf( __( 'Product category %d does not exist.', 'sitetwine' ), $term_id ) );
+					return Support::error( 'hitchmcp_bad_term', sprintf( __( 'Product category %d does not exist.', 'hitchmcp' ), $term_id ) );
 				}
 			}
 			sort( $ids );
@@ -547,7 +547,7 @@ final class WooCommercePack extends BasePack {
 				self::apply( $product, $set );
 				$id = (int) $product->save();
 				if ( ! $id ) {
-					return Support::error( 'sitetwine_write_failed', __( 'WooCommerce did not create the product.', 'sitetwine' ), 500 );
+					return Support::error( 'hitchmcp_write_failed', __( 'WooCommerce did not create the product.', 'hitchmcp' ), 500 );
 				}
 				$cs->post_created( $id );
 				return array( 'dry_run' => false ) + self::saved( $id, $set );
@@ -566,7 +566,7 @@ final class WooCommercePack extends BasePack {
 		$id      = (int) $input['id'];
 		$product = wc_get_product( $id );
 		if ( ! $product instanceof \WC_Product ) {
-			return Support::error( 'sitetwine_not_found', __( 'Product not found.', 'sitetwine' ), 404 );
+			return Support::error( 'hitchmcp_not_found', __( 'Product not found.', 'hitchmcp' ), 404 );
 		}
 		$current = (array) self::product_state( $id );
 		$set     = self::prepare_product( $input, $current, $id, $product->get_type() );
@@ -605,7 +605,7 @@ final class WooCommercePack extends BasePack {
 				$cs->capture( self::TYPE_PRODUCT, (string) $id );
 				$product = wc_get_product( $id );
 				if ( ! $product instanceof \WC_Product ) {
-					return Support::error( 'sitetwine_not_found', __( 'Product not found.', 'sitetwine' ), 404 );
+					return Support::error( 'hitchmcp_not_found', __( 'Product not found.', 'hitchmcp' ), 404 );
 				}
 				self::apply( $product, $set );
 				$product->save();
@@ -743,7 +743,7 @@ final class WooCommercePack extends BasePack {
 	private static function order( int $id ) {
 		$order = wc_get_order( $id );
 		if ( ! $order instanceof \WC_Order ) {
-			return Support::error( 'sitetwine_not_found', __( 'Order not found.', 'sitetwine' ), 404 );
+			return Support::error( 'hitchmcp_not_found', __( 'Order not found.', 'hitchmcp' ), 404 );
 		}
 		return $order;
 	}
@@ -768,7 +768,7 @@ final class WooCommercePack extends BasePack {
 			$status = preg_replace( '/^wc-/', '', (string) $input['status'] );
 			if ( ! isset( self::order_statuses()[ $status ] ) ) {
 				/* translators: %s: list of statuses. */
-				return Support::error( 'sitetwine_bad_status', sprintf( __( 'Unknown order status. Use one of: %s.', 'sitetwine' ), implode( ', ', array_keys( self::order_statuses() ) ) ) );
+				return Support::error( 'hitchmcp_bad_status', sprintf( __( 'Unknown order status. Use one of: %s.', 'hitchmcp' ), implode( ', ', array_keys( self::order_statuses() ) ) ) );
 			}
 			$args['status'] = array( $status );
 		}
@@ -884,7 +884,7 @@ final class WooCommercePack extends BasePack {
 		$statuses = self::order_statuses();
 		if ( ! isset( $statuses[ $status ] ) ) {
 			/* translators: %s: list of statuses. */
-			return Support::error( 'sitetwine_bad_status', sprintf( __( 'Unknown order status. Use one of: %s.', 'sitetwine' ), implode( ', ', array_keys( $statuses ) ) ) );
+			return Support::error( 'hitchmcp_bad_status', sprintf( __( 'Unknown order status. Use one of: %s.', 'hitchmcp' ), implode( ', ', array_keys( $statuses ) ) ) );
 		}
 		$old = $order->get_status();
 		if ( $old === $status ) {
@@ -917,7 +917,7 @@ final class WooCommercePack extends BasePack {
 				$before = self::note_ids( $id );
 				$order  = wc_get_order( $id );
 				if ( ! $order instanceof \WC_Order ) {
-					return Support::error( 'sitetwine_not_found', __( 'Order not found.', 'sitetwine' ), 404 );
+					return Support::error( 'hitchmcp_not_found', __( 'Order not found.', 'hitchmcp' ), 404 );
 				}
 				$order->set_status( $status, $note, true );
 				$order->save();
@@ -929,7 +929,7 @@ final class WooCommercePack extends BasePack {
 				$now   = $saved instanceof \WC_Order ? $saved->get_status() : '';
 				if ( $now !== $status ) {
 					/* translators: %s: status. */
-					return Support::error( 'sitetwine_write_failed', sprintf( __( 'WooCommerce kept the status "%s".', 'sitetwine' ), $now ), 500 );
+					return Support::error( 'hitchmcp_write_failed', sprintf( __( 'WooCommerce kept the status "%s".', 'hitchmcp' ), $now ), 500 );
 				}
 				return array(
 					'dry_run'     => false,
@@ -956,7 +956,7 @@ final class WooCommercePack extends BasePack {
 		}
 		$note = trim( (string) $input['note'] );
 		if ( '' === $note ) {
-			return Support::error( 'sitetwine_empty', __( 'The note is empty.', 'sitetwine' ) );
+			return Support::error( 'hitchmcp_empty', __( 'The note is empty.', 'hitchmcp' ) );
 		}
 		$customer = ! empty( $input['customer_note'] );
 		if ( ! empty( $input['dry_run'] ) ) {
@@ -975,11 +975,11 @@ final class WooCommercePack extends BasePack {
 			static function ( ChangeSet $cs ) use ( $id, $note, $customer ) {
 				$order = wc_get_order( $id );
 				if ( ! $order instanceof \WC_Order ) {
-					return Support::error( 'sitetwine_not_found', __( 'Order not found.', 'sitetwine' ), 404 );
+					return Support::error( 'hitchmcp_not_found', __( 'Order not found.', 'hitchmcp' ), 404 );
 				}
 				$note_id = (int) $order->add_order_note( $note, $customer ? 1 : 0, true );
 				if ( ! $note_id ) {
-					return Support::error( 'sitetwine_write_failed', __( 'WooCommerce did not add the note.', 'sitetwine' ), 500 );
+					return Support::error( 'hitchmcp_write_failed', __( 'WooCommerce did not add the note.', 'hitchmcp' ), 500 );
 				}
 				$cs->object_created( self::TYPE_ORDER_NOTE, (string) $note_id );
 				return array(
@@ -1020,23 +1020,23 @@ final class WooCommercePack extends BasePack {
 					$product = wc_get_product( (int) $key );
 					if ( ! $product instanceof \WC_Product || ! is_array( $before ) ) {
 						/* translators: %d: product id. */
-						return Support::error( 'sitetwine_missing_post', sprintf( __( 'Product %d no longer exists, so this change cannot be undone.', 'sitetwine' ), (int) $key ) );
+						return Support::error( 'hitchmcp_missing_post', sprintf( __( 'Product %d no longer exists, so this change cannot be undone.', 'hitchmcp' ), (int) $key ) );
 					}
 					try {
 						self::apply( $product, $before );
 						$product->save();
 					} catch ( \Exception $e ) {
-						return Support::error( 'sitetwine_restore_failed', $e->getMessage(), 500 );
+						return Support::error( 'hitchmcp_restore_failed', $e->getMessage(), 500 );
 					}
 					return true;
 				},
 				'remove'  => static function ( string $key ) {
-					return \Sitetwine\JournalTypes::post_remove( $key );
+					return \HitchMCP\JournalTypes::post_remove( $key );
 				},
 				'label'   => static function ( string $key ): string {
 					$product = function_exists( 'wc_get_product' ) ? wc_get_product( (int) $key ) : null;
 					/* translators: %s: product name. */
-					return $product instanceof \WC_Product ? sprintf( __( 'Product “%s”', 'sitetwine' ), $product->get_name() ) : sprintf( 'Product #%d', (int) $key );
+					return $product instanceof \WC_Product ? sprintf( __( 'Product “%s”', 'hitchmcp' ), $product->get_name() ) : sprintf( 'Product #%d', (int) $key );
 				},
 				'can'     => static function ( string $key, string $action = 'restore', $state = null ) {
 					if ( ! self::available() ) {
@@ -1049,7 +1049,7 @@ final class WooCommercePack extends BasePack {
 					// Undo never publishes for someone who cannot publish products.
 					$status = is_array( $state ) ? (string) ( $state['status'] ?? '' ) : '';
 					if ( 'restore' === $action && in_array( $status, array( 'publish', 'future', 'private' ), true ) && get_post_status( $id ) !== $status && ! current_user_can( 'publish_products' ) ) {
-						return Support::forbidden( __( 'Undo would publish this product again, and you cannot publish products. Ask a shop manager to undo it.', 'sitetwine' ) );
+						return Support::forbidden( __( 'Undo would publish this product again, and you cannot publish products. Ask a shop manager to undo it.', 'hitchmcp' ) );
 					}
 					return true;
 				},
@@ -1074,15 +1074,15 @@ final class WooCommercePack extends BasePack {
 					$order = wc_get_order( (int) $key );
 					if ( ! $order instanceof \WC_Order ) {
 						/* translators: %d: order id. */
-						return Support::error( 'sitetwine_missing_order', sprintf( __( 'Order %d no longer exists, so this change cannot be undone.', 'sitetwine' ), (int) $key ) );
+						return Support::error( 'hitchmcp_missing_order', sprintf( __( 'Order %d no longer exists, so this change cannot be undone.', 'hitchmcp' ), (int) $key ) );
 					}
-					$order->set_status( (string) $before, __( 'Status restored by Sitetwine undo.', 'sitetwine' ), true );
+					$order->set_status( (string) $before, __( 'Status restored by HitchMCP undo.', 'hitchmcp' ), true );
 					$order->save();
 					return true;
 				},
 				'remove'  => static fn(): bool => true,
 				/* translators: %d: order id. */
-				'label'   => static fn( string $key ): string => sprintf( __( 'Status of order #%d', 'sitetwine' ), (int) $key ),
+				'label'   => static fn( string $key ): string => sprintf( __( 'Status of order #%d', 'hitchmcp' ), (int) $key ),
 				'can'     => $can_orders,
 			)
 		);
@@ -1102,7 +1102,7 @@ final class WooCommercePack extends BasePack {
 					);
 				},
 				'restore' => static function () {
-					return Support::error( 'sitetwine_restore_failed', __( 'A deleted order note cannot be brought back.', 'sitetwine' ), 501 );
+					return Support::error( 'hitchmcp_restore_failed', __( 'A deleted order note cannot be brought back.', 'hitchmcp' ), 501 );
 				},
 				'remove'  => static function ( string $key ) {
 					$id = (int) $key;
@@ -1110,11 +1110,11 @@ final class WooCommercePack extends BasePack {
 						return true;
 					}
 					$done = function_exists( 'wc_delete_order_note' ) ? wc_delete_order_note( $id ) : wp_delete_comment( $id, true );
-					return $done ? true : Support::error( 'sitetwine_restore_failed', __( 'Could not remove the order note.', 'sitetwine' ), 500 );
+					return $done ? true : Support::error( 'hitchmcp_restore_failed', __( 'Could not remove the order note.', 'hitchmcp' ), 500 );
 				},
 				'removed' => static fn( string $key ): bool => ! get_comment( (int) $key ),
 				/* translators: %d: note id. */
-				'label'   => static fn( string $key ): string => sprintf( __( 'Order note #%d', 'sitetwine' ), (int) $key ),
+				'label'   => static fn( string $key ): string => sprintf( __( 'Order note #%d', 'hitchmcp' ), (int) $key ),
 				'can'     => $can_orders,
 				'flush'   => static function ( string $key ): void {
 					clean_comment_cache( (int) $key );

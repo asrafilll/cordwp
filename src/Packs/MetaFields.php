@@ -14,15 +14,15 @@
  * (an array) and may return a WP_Error. The diff and the dry run come from the same
  * code path as the real write.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Packs;
+namespace HitchMCP\Packs;
 
-use Sitetwine\ChangeSet;
-use Sitetwine\Journal;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
 use WP_Error;
 
 /**
@@ -97,7 +97,7 @@ final class MetaFields {
 			}
 			if ( ! empty( $spec['advanced'] ) && null !== $can_advanced && ! $can_advanced() ) {
 				/* translators: %s: field name. */
-				return Support::forbidden( sprintf( __( 'Your role may not change %s on this site (the SEO plugin keeps advanced settings for editors and administrators).', 'sitetwine' ), $field ) );
+				return Support::forbidden( sprintf( __( 'Your role may not change %s on this site (the SEO plugin keeps advanced settings for editors and administrators).', 'hitchmcp' ), $field ) );
 			}
 			$write = ( $spec['write'] )( $input[ $field ], $pending, $post_id );
 			if ( is_wp_error( $write ) ) {
@@ -108,7 +108,7 @@ final class MetaFields {
 		}
 
 		if ( ! $asked ) {
-			return Support::error( 'sitetwine_nothing_to_change', __( 'Pass at least one field to change.', 'sitetwine' ) );
+			return Support::error( 'hitchmcp_nothing_to_change', __( 'Pass at least one field to change.', 'hitchmcp' ) );
 		}
 
 		$diff   = array();

@@ -1,19 +1,19 @@
 <?php
 /**
- * The Sitetwine MCP server: POST /wp-json/mcp/sitetwine
+ * The HitchMCP MCP server: POST /wp-json/mcp/hitchmcp
  *
  * Core abilities are exposed as direct tools (small, predictable tool list for any
  * model). Every other public ability on the site, including other plugins', is
  * reachable through mcp-adapter's discover / get-info / execute tools.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine;
+namespace HitchMCP;
 
-use Sitetwine\Abilities\Registry;
+use HitchMCP\Abilities\Registry;
 use WP\MCP\Core\McpAdapter;
 use WP\MCP\Infrastructure\ErrorHandling\ErrorLogMcpErrorHandler;
 use WP\MCP\Infrastructure\Observability\NullMcpObservabilityHandler;
@@ -21,8 +21,8 @@ use WP\MCP\Transport\HttpTransport;
 
 final class Server {
 
-	public const ID    = 'sitetwine';
-	public const ROUTE = 'sitetwine';
+	public const ID    = 'hitchmcp';
+	public const ROUTE = 'hitchmcp';
 
 	public static function register(): void {
 		add_action( 'mcp_adapter_init', array( self::class, 'create' ) );
@@ -42,13 +42,13 @@ final class Server {
 			self::ID,
 			'mcp',
 			self::ROUTE,
-			'Sitetwine',
+			'HitchMCP',
 			self::instructions(),
-			SITETWINE_VERSION,
+			HITCHMCP_VERSION,
 			array( HttpTransport::class ),
 			ErrorLogMcpErrorHandler::class,
 			NullMcpObservabilityHandler::class,
-			(array) apply_filters( 'sitetwine_server_tools', $tools )
+			(array) apply_filters( 'hitchmcp_server_tools', $tools )
 		);
 
 		if ( is_wp_error( $result ) ) {
@@ -59,10 +59,10 @@ final class Server {
 	/** Sent to the client as the MCP "instructions" at initialize. Short and model-agnostic. */
 	public static function instructions(): string {
 		return (string) apply_filters(
-			'sitetwine_instructions',
-			'WordPress site via Sitetwine. Start with sitetwine-site-info. '
-			. 'Every write is recorded: writes return a change_id, sitetwine-list-changes shows history, sitetwine-undo reverts one. '
-			. 'Pass dry_run=true to preview a write. To change one block of a page, use sitetwine-get-blocks then sitetwine-update-block. '
+			'hitchmcp_instructions',
+			'WordPress site via HitchMCP. Start with hitchmcp-site-info. '
+			. 'Every write is recorded: writes return a change_id, hitchmcp-list-changes shows history, hitchmcp-undo reverts one. '
+			. 'Pass dry_run=true to preview a write. To change one block of a page, use hitchmcp-get-blocks then hitchmcp-update-block. '
 			. 'Media, categories and tags, menus, comments, site settings, users, plugins and themes, and tools from other plugins, are listed by mcp-adapter-discover-abilities.'
 		);
 	}

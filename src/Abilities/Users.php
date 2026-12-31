@@ -6,12 +6,12 @@
  * Everyone else sees only people who published something, with public fields, like the REST API.
  * Password hashes, activation keys, sessions and application passwords are never returned.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
 use WP_Error;
 use WP_User;
@@ -43,9 +43,9 @@ final class Users {
 		);
 
 		Registry::add(
-			'sitetwine/list-users',
-			__( 'List users', 'sitetwine' ),
-			__( 'List people on the site (authors and, for administrators, everyone with roles and emails). Read only.', 'sitetwine' ),
+			'hitchmcp/list-users',
+			__( 'List users', 'hitchmcp' ),
+			__( 'List people on the site (authors and, for administrators, everyone with roles and emails). Read only.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'search'   => array( 'type' => 'string' ),
@@ -67,9 +67,9 @@ final class Users {
 		);
 
 		Registry::add(
-			'sitetwine/get-user',
-			__( 'Get user', 'sitetwine' ),
-			__( 'Get one person by id, or yourself when no id is given. Read only.', 'sitetwine' ),
+			'hitchmcp/get-user',
+			__( 'Get user', 'hitchmcp' ),
+			__( 'Get one person by id, or yourself when no id is given. Read only.', 'hitchmcp' ),
 			Registry::schema( array( 'id' => Shape::id( 'User id. Default: the connected user.' ) ) ),
 			array( self::class, 'get' ),
 			static fn(): bool => current_user_can( 'edit_posts' ),
@@ -130,7 +130,7 @@ final class Users {
 		$me   = get_current_user_id() === $id;
 		$full = $me || current_user_can( 'list_users' );
 		if ( ! $user instanceof WP_User || ( ! $full && ! count_user_posts( $id, array_keys( get_post_types( array( 'public' => true ) ) ), true ) ) ) {
-			return Shape::not_found( __( 'No user with that id, or the user has no published posts you can see. Call sitetwine/list-users to find the right one.', 'sitetwine' ) );
+			return Shape::not_found( __( 'No user with that id, or the user has no published posts you can see. Call hitchmcp/list-users to find the right one.', 'hitchmcp' ) );
 		}
 		return self::item( $user, $full );
 	}

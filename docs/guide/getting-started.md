@@ -1,6 +1,6 @@
 # Getting started
 
-This guide installs Sitetwine and connects your first AI app. It takes about five minutes.
+This guide installs HitchMCP and connects your first AI app. It takes about five minutes.
 
 ## What you need
 
@@ -12,21 +12,21 @@ Cloud apps (Claude on the web or phone, ChatGPT) reach your site over the intern
 
 ## 1. Install the plugin
 
-1. Download the latest `sitetwine-x.y.z.zip` from the [Releases page](https://github.com/asrafilll/sitetwine/releases). Do not use GitHub's "Source code" download; it is missing parts the plugin needs.
+1. Download the latest `hitchmcp-x.y.z.zip` from the [Releases page](https://github.com/asrafilll/hitchmcp/releases). Do not use GitHub's "Source code" download; it is missing parts the plugin needs.
 2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip and press **Install Now**.
 3. Press **Activate**.
 
-Once Sitetwine is listed on WordPress.org you can also search for it under **Plugins → Add New Plugin**.
+Once HitchMCP is listed on WordPress.org you can also search for it under **Plugins → Add New Plugin**.
 
-You now have a **Sitetwine** menu in the admin. The badge at the top says **AI access on**.
+You now have a **HitchMCP** menu in the admin. The badge at the top says **AI access on**.
 
 ## 2. Connect your AI app
 
-1. Go to **Sitetwine → Connect an AI** and pick your app.
+1. Go to **HitchMCP → Connect an AI** and pick your app.
 2. Follow the steps on screen. For most apps you paste your site's MCP address into the app:
 
    ```
-   https://example.com/wp-json/mcp/sitetwine
+   https://example.com/wp-json/mcp/hitchmcp
    ```
 
    Replace `example.com` with your own site address. The Connect screen shows the exact address with a Copy button.
@@ -54,7 +54,7 @@ Then try a small change you can see:
 
 > Create a draft post called "Hello from my AI app".
 
-Open **Sitetwine → Activity**. The new draft is listed there with an **Undo** button. See [Undo and history](undo-and-history.md).
+Open **HitchMCP → Activity**. The new draft is listed there with an **Undo** button. See [Undo and history](undo-and-history.md).
 
 ### More things to ask
 
@@ -85,7 +85,7 @@ The app then runs a small helper, `@automattic/mcp-wordpress-remote`, that passe
       "command": "npx",
       "args": ["-y", "@automattic/mcp-wordpress-remote@0.5"],
       "env": {
-        "WP_API_URL": "https://example.com/wp-json/mcp/sitetwine",
+        "WP_API_URL": "https://example.com/wp-json/mcp/hitchmcp",
         "WP_API_USERNAME": "your-username",
         "WP_API_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx"
       }
@@ -100,4 +100,4 @@ Keep the password private. It lets anyone who has it act as you on the site. To 
 
 ## If something does not work
 
-Run the Health check from the Sitetwine Home screen. It tests the things that usually go wrong, such as a host that removes the sign-in header, and fixes most of them. More help is in [Troubleshooting](troubleshooting.md).
+Run the Health check from the HitchMCP Home screen. It tests the things that usually go wrong, such as a host that removes the sign-in header, and fixes most of them. More help is in [Troubleshooting](troubleshooting.md).

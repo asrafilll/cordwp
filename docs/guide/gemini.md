@@ -2,25 +2,25 @@
 
 ## Connect with your site address
 
-1. In WordPress, go to **Sitetwine → Connect an AI → Gemini CLI** and copy your site's MCP address.
+1. In WordPress, go to **HitchMCP → Connect an AI → Gemini CLI** and copy your site's MCP address.
 2. Add your site to Gemini CLI's settings file, `~/.gemini/settings.json` (or `.gemini/settings.json` inside a project to use it there only):
 
    ```json
    {
      "mcpServers": {
-       "sitetwine": {
-         "httpUrl": "https://example.com/wp-json/mcp/sitetwine"
+       "hitchmcp": {
+         "httpUrl": "https://example.com/wp-json/mcp/hitchmcp"
        }
      }
    }
    ```
 
    Recent versions can do this for you with
-   `gemini mcp add --transport http sitetwine https://example.com/wp-json/mcp/sitetwine`.
+   `gemini mcp add --transport http hitchmcp https://example.com/wp-json/mcp/hitchmcp`.
 3. Start Gemini CLI and run:
 
    ```
-   /mcp auth sitetwine
+   /mcp auth hitchmcp
    ```
 
    Your browser opens a page on your site. Check your name and press **Allow**.
@@ -36,11 +36,11 @@ Create an application password first, see [Connect with a key](getting-started.m
 ```json
 {
   "mcpServers": {
-    "sitetwine": {
+    "hitchmcp": {
       "command": "npx",
       "args": ["-y", "@automattic/mcp-wordpress-remote@0.5"],
       "env": {
-        "WP_API_URL": "https://example.com/wp-json/mcp/sitetwine",
+        "WP_API_URL": "https://example.com/wp-json/mcp/hitchmcp",
         "WP_API_USERNAME": "your-username",
         "WP_API_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx"
       }

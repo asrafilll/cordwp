@@ -2,14 +2,14 @@
 /**
  * wp-admin screens: menu pages, the React app, its REST API and the admin bar status.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
-use Sitetwine\Settings;
+use HitchMCP\Settings;
 
 final class Admin {
 
@@ -19,7 +19,7 @@ final class Admin {
 		add_action( 'rest_api_init', array( RestController::class, 'register_routes' ) );
 		add_action( 'admin_bar_menu', array( self::class, 'admin_bar' ), 100 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'admin_bar_style' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( SITETWINE_FILE ), array( self::class, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( HITCHMCP_FILE ), array( self::class, 'action_links' ) );
 	}
 
 	/**
@@ -38,13 +38,13 @@ final class Admin {
 		$on = Settings::is_enabled();
 		$bar->add_node(
 			array(
-				'id'     => 'sitetwine-status',
+				'id'     => 'hitchmcp-status',
 				'parent' => 'top-secondary',
-				'title'  => '<span class="sitetwine-ab-dot" aria-hidden="true"></span><span class="sitetwine-ab-label">' . esc_html( $on ? __( 'AI access on', 'sitetwine' ) : __( 'AI access paused', 'sitetwine' ) ) . '</span>',
+				'title'  => '<span class="hitchmcp-ab-dot" aria-hidden="true"></span><span class="hitchmcp-ab-label">' . esc_html( $on ? __( 'AI access on', 'hitchmcp' ) : __( 'AI access paused', 'hitchmcp' ) ) . '</span>',
 				'href'   => admin_url( 'admin.php?page=' . Menu::SLUG ),
 				'meta'   => array(
-					'class' => $on ? 'sitetwine-ab-on' : 'sitetwine-ab-off',
-					'title' => __( 'Open Sitetwine', 'sitetwine' ),
+					'class' => $on ? 'hitchmcp-ab-on' : 'hitchmcp-ab-off',
+					'title' => __( 'Open HitchMCP', 'hitchmcp' ),
 				),
 			)
 		);
@@ -55,15 +55,15 @@ final class Admin {
 		if ( ! self::show_admin_bar_status() ) {
 			return;
 		}
-		wp_register_style( 'sitetwine-admin-bar', false, array( 'admin-bar' ), SITETWINE_VERSION );
-		wp_enqueue_style( 'sitetwine-admin-bar' );
+		wp_register_style( 'hitchmcp-admin-bar', false, array( 'admin-bar' ), HITCHMCP_VERSION );
+		wp_enqueue_style( 'hitchmcp-admin-bar' );
 		wp_add_inline_style(
-			'sitetwine-admin-bar',
-			'#wpadminbar #wp-admin-bar-sitetwine-status>.ab-item{display:flex;align-items:center;gap:6px}'
-			. '#wpadminbar #wp-admin-bar-sitetwine-status .sitetwine-ab-label{background:#2C3338;border-radius:3px;padding:0 8px 0 21px;margin-left:-15px;line-height:22px;font-size:12px}'
-			. '#wpadminbar #wp-admin-bar-sitetwine-status .sitetwine-ab-dot{width:7px;height:7px;border-radius:50%;background:#4AB866;position:relative;z-index:1;margin-left:8px}'
-			. '#wpadminbar #wp-admin-bar-sitetwine-status.sitetwine-ab-off .sitetwine-ab-dot{background:#D63638}'
-			. '@media (max-width:782px){#wpadminbar #wp-admin-bar-sitetwine-status{display:none}}'
+			'hitchmcp-admin-bar',
+			'#wpadminbar #wp-admin-bar-hitchmcp-status>.ab-item{display:flex;align-items:center;gap:6px}'
+			. '#wpadminbar #wp-admin-bar-hitchmcp-status .hitchmcp-ab-label{background:#2C3338;border-radius:3px;padding:0 8px 0 21px;margin-left:-15px;line-height:22px;font-size:12px}'
+			. '#wpadminbar #wp-admin-bar-hitchmcp-status .hitchmcp-ab-dot{width:7px;height:7px;border-radius:50%;background:#4AB866;position:relative;z-index:1;margin-left:8px}'
+			. '#wpadminbar #wp-admin-bar-hitchmcp-status.hitchmcp-ab-off .hitchmcp-ab-dot{background:#D63638}'
+			. '@media (max-width:782px){#wpadminbar #wp-admin-bar-hitchmcp-status{display:none}}'
 		);
 	}
 
@@ -73,7 +73,7 @@ final class Admin {
 	 */
 	public static function action_links( array $links ): array {
 		if ( current_user_can( 'edit_posts' ) ) {
-			array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . Menu::SLUG ) ) . '">' . esc_html__( 'Open', 'sitetwine' ) . '</a>' );
+			array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . Menu::SLUG ) ) . '">' . esc_html__( 'Open', 'hitchmcp' ) . '</a>' );
 		}
 		return $links;
 	}

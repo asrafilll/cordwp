@@ -1,16 +1,16 @@
 <?php
 /**
- * What the "Connect an AI" screen offers for each app, from Sitetwine\Connect\Links.
+ * What the "Connect an AI" screen offers for each app, from HitchMCP\Connect\Links.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
-use Sitetwine\Connect\Links;
-use Sitetwine\OAuth\Discovery;
+use HitchMCP\Connect\Links;
+use HitchMCP\OAuth\Discovery;
 
 /**
  * Shapes the connect links for the React app.

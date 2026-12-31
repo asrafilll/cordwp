@@ -26,54 +26,54 @@ export function initial( name ) {
 export function clientInfo() {
 	return {
 		claude: {
-			subtitle: __( 'Desktop, web and mobile', 'sitetwine' ),
+			subtitle: __( 'Desktop, web and mobile', 'hitchmcp' ),
 			lead: __(
 				'Works in Claude on the web, the desktop app and your phone. About a minute.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			host: 'claude.ai',
 		},
 		chatgpt: {
-			subtitle: __( 'Plus, Pro and Business plans', 'sitetwine' ),
+			subtitle: __( 'Plus, Pro and Business plans', 'hitchmcp' ),
 			lead: __(
 				'Works in ChatGPT on the web and the desktop app. Takes a few minutes.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			host: 'chatgpt.com',
 		},
 		gemini: {
-			subtitle: __( 'Gemini CLI', 'sitetwine' ),
-			lead: __( 'Works in Gemini CLI on your computer.', 'sitetwine' ),
+			subtitle: __( 'Gemini CLI', 'hitchmcp' ),
+			lead: __( 'Works in Gemini CLI on your computer.', 'hitchmcp' ),
 			host: '',
 		},
 		cursor: {
-			subtitle: __( 'Code editor', 'sitetwine' ),
-			lead: __( 'Works in Cursor’s chat and agent.', 'sitetwine' ),
+			subtitle: __( 'Code editor', 'hitchmcp' ),
+			lead: __( 'Works in Cursor’s chat and agent.', 'hitchmcp' ),
 			host: 'cursor.com',
 		},
 		vscode: {
-			subtitle: __( 'With GitHub Copilot', 'sitetwine' ),
+			subtitle: __( 'With GitHub Copilot', 'hitchmcp' ),
 			lead: __(
 				'Works in VS Code with GitHub Copilot’s agent mode.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			host: 'vscode.dev',
 		},
 		codex: {
-			subtitle: __( 'OpenAI’s coding agent', 'sitetwine' ),
-			lead: __( 'Works in Codex on your computer.', 'sitetwine' ),
+			subtitle: __( 'OpenAI’s coding agent', 'hitchmcp' ),
+			lead: __( 'Works in Codex on your computer.', 'hitchmcp' ),
 			host: '',
 		},
 		'claude-code': {
-			subtitle: __( 'Terminal', 'sitetwine' ),
-			lead: __( 'Works in Claude Code in your terminal.', 'sitetwine' ),
+			subtitle: __( 'Terminal', 'hitchmcp' ),
+			lead: __( 'Works in Claude Code in your terminal.', 'hitchmcp' ),
 			host: '',
 		},
 		other: {
-			subtitle: __( 'Any app that supports MCP', 'sitetwine' ),
+			subtitle: __( 'Any app that supports MCP', 'hitchmcp' ),
 			lead: __(
 				'For apps that don’t sign in with a browser yet.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			host: '',
 		},

@@ -2,14 +2,14 @@
 /**
  * Who may see and do what in the admin screens.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
-use Sitetwine\Settings;
+use HitchMCP\Settings;
 
 /**
  * Capability checks for the admin screens.

@@ -1,30 +1,30 @@
 <?php
 /**
- * Registers the Sitetwine ability category and core abilities.
+ * Registers the HitchMCP ability category and core abilities.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
 final class Registry {
 
-	public const CATEGORY = 'sitetwine';
+	public const CATEGORY = 'hitchmcp';
 
 	/** Our abilities, exposed directly as MCP tools so small models do not need discovery first. */
 	public const CORE = array(
-		'sitetwine/site-info',
-		'sitetwine/list-posts',
-		'sitetwine/get-post',
-		'sitetwine/create-post',
-		'sitetwine/update-post',
-		'sitetwine/get-blocks',
-		'sitetwine/update-block',
-		'sitetwine/upload-media',
-		'sitetwine/list-changes',
-		'sitetwine/undo',
+		'hitchmcp/site-info',
+		'hitchmcp/list-posts',
+		'hitchmcp/get-post',
+		'hitchmcp/create-post',
+		'hitchmcp/update-post',
+		'hitchmcp/get-blocks',
+		'hitchmcp/update-block',
+		'hitchmcp/upload-media',
+		'hitchmcp/list-changes',
+		'hitchmcp/undo',
 	);
 
 	public static function register(): void {
@@ -36,8 +36,8 @@ final class Registry {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'Sitetwine', 'sitetwine' ),
-				'description' => __( 'Site content and change history, with undo.', 'sitetwine' ),
+				'label'       => __( 'HitchMCP', 'hitchmcp' ),
+				'description' => __( 'Site content and change history, with undo.', 'hitchmcp' ),
 			)
 		);
 	}

@@ -3,18 +3,18 @@
  * Classic navigation menus: list menus and items, add, update, remove and reorder items.
  *
  * Block themes keep their navigation in a wp_navigation post instead; edit it with
- * sitetwine/get-blocks and sitetwine/update-block.
+ * hitchmcp/get-blocks and hitchmcp/update-block.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
-use Sitetwine\ChangeSet;
-use Sitetwine\Journal;
-use Sitetwine\JournalTypes;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
+use HitchMCP\JournalTypes;
 use WP_Error;
 use WP_Post;
 use WP_Term;
@@ -37,9 +37,9 @@ final class Menus {
 		$item = self::item_schema();
 
 		Registry::add(
-			'sitetwine/list-menus',
-			__( 'List menus', 'sitetwine' ),
-			__( 'List navigation menus and the theme locations they are shown in. Block themes use navigation posts instead (listed here too; edit them with sitetwine/get-blocks).', 'sitetwine' ),
+			'hitchmcp/list-menus',
+			__( 'List menus', 'hitchmcp' ),
+			__( 'List navigation menus and the theme locations they are shown in. Block themes use navigation posts instead (listed here too; edit them with hitchmcp/get-blocks).', 'hitchmcp' ),
 			Registry::schema( array() ),
 			array( self::class, 'list_menus' ),
 			$can,
@@ -86,9 +86,9 @@ final class Menus {
 		);
 
 		Registry::add(
-			'sitetwine/list-menu-items',
-			__( 'List menu items', 'sitetwine' ),
-			__( 'List the items of one menu in display order, with parent ids for sub-items.', 'sitetwine' ),
+			'hitchmcp/list-menu-items',
+			__( 'List menu items', 'hitchmcp' ),
+			__( 'List the items of one menu in display order, with parent ids for sub-items.', 'hitchmcp' ),
 			Registry::schema( array( 'menu' => $menu ), array( 'menu' ) ),
 			array( self::class, 'list_items' ),
 			$can,
@@ -121,9 +121,9 @@ final class Menus {
 		);
 
 		Registry::add(
-			'sitetwine/add-menu-item',
-			__( 'Add menu item', 'sitetwine' ),
-			__( 'Add a link to a menu: a page or post (post_id), a category or tag (term_id), or any address (url, needs a title). Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+			'hitchmcp/add-menu-item',
+			__( 'Add menu item', 'hitchmcp' ),
+			__( 'Add a link to a menu: a page or post (post_id), a category or tag (term_id), or any address (url, needs a title). Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'menu'     => $menu,
@@ -148,9 +148,9 @@ final class Menus {
 		);
 
 		Registry::add(
-			'sitetwine/update-menu-item',
-			__( 'Update menu item', 'sitetwine' ),
-			__( 'Change the label, address, parent, new-tab setting, description or classes of a menu item. Only fields you pass change. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+			'hitchmcp/update-menu-item',
+			__( 'Update menu item', 'hitchmcp' ),
+			__( 'Change the label, address, parent, new-tab setting, description or classes of a menu item. Only fields you pass change. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'id'  => Shape::id( 'Menu item id.' ),
@@ -168,9 +168,9 @@ final class Menus {
 		);
 
 		Registry::add(
-			'sitetwine/delete-menu-item',
-			__( 'Delete menu item', 'sitetwine' ),
-			__( 'Remove an item from its menu (moved to the trash; sub-items move up a level). sitetwine/undo puts it back.', 'sitetwine' ),
+			'hitchmcp/delete-menu-item',
+			__( 'Delete menu item', 'hitchmcp' ),
+			__( 'Remove an item from its menu (moved to the trash; sub-items move up a level). hitchmcp/undo puts it back.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'id'      => Shape::id( 'Menu item id.' ),
@@ -193,9 +193,9 @@ final class Menus {
 		);
 
 		Registry::add(
-			'sitetwine/reorder-menu-items',
-			__( 'Reorder menu items', 'sitetwine' ),
-			__( 'Set the order (and optionally the nesting) of all items in a menu. List every item once, parents before their sub-items. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+			'hitchmcp/reorder-menu-items',
+			__( 'Reorder menu items', 'hitchmcp' ),
+			__( 'Set the order (and optionally the nesting) of all items in a menu. List every item once, parents before their sub-items. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'menu'    => $menu,
@@ -301,7 +301,7 @@ final class Menus {
 					'status' => $post->post_status,
 				);
 			}
-			$out['note'] = 'This is a block theme: its menus are navigation posts. Edit them with sitetwine/get-blocks and sitetwine/update-block (pass the navigation id).';
+			$out['note'] = 'This is a block theme: its menus are navigation posts. Edit them with hitchmcp/get-blocks and hitchmcp/update-block (pass the navigation id).';
 		}
 		return $out;
 	}
@@ -332,14 +332,14 @@ final class Menus {
 		}
 		$targets = array_filter( array( isset( $input['post_id'] ), isset( $input['term_id'] ), isset( $input['url'] ) ) );
 		if ( 1 !== count( $targets ) ) {
-			return Shape::bad( 'sitetwine_bad_target', __( 'Pass exactly one of post_id, term_id or url.', 'sitetwine' ) );
+			return Shape::bad( 'hitchmcp_bad_target', __( 'Pass exactly one of post_id, term_id or url.', 'hitchmcp' ) );
 		}
 
 		$args = array( 'menu-item-status' => 'publish' );
 		if ( isset( $input['post_id'] ) ) {
 			$post = get_post( (int) $input['post_id'] );
 			if ( ! $post || ! in_array( $post->post_status, array( 'publish', 'private', 'future' ), true ) ) {
-				return Shape::bad( 'sitetwine_bad_target', __( 'That post does not exist or is not published.', 'sitetwine' ) );
+				return Shape::bad( 'hitchmcp_bad_target', __( 'That post does not exist or is not published.', 'hitchmcp' ) );
 			}
 			$args += array(
 				'menu-item-type'      => 'post_type',
@@ -349,7 +349,7 @@ final class Menus {
 		} elseif ( isset( $input['term_id'] ) ) {
 			$term = get_term( (int) $input['term_id'] );
 			if ( ! $term instanceof WP_Term ) {
-				return Shape::bad( 'sitetwine_bad_target', __( 'That term does not exist.', 'sitetwine' ) );
+				return Shape::bad( 'hitchmcp_bad_target', __( 'That term does not exist.', 'hitchmcp' ) );
 			}
 			$args += array(
 				'menu-item-type'      => 'taxonomy',
@@ -362,7 +362,7 @@ final class Menus {
 				return $url;
 			}
 			if ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
-				return Shape::bad( 'sitetwine_empty', __( 'A custom link needs a title.', 'sitetwine' ) );
+				return Shape::bad( 'hitchmcp_empty', __( 'A custom link needs a title.', 'hitchmcp' ) );
 			}
 			$args += array(
 				'menu-item-type' => 'custom',
@@ -392,7 +392,7 @@ final class Menus {
 
 		$menu_id = $menu->term_id;
 		return Journal::write(
-			'sitetwine/add-menu-item',
+			'hitchmcp/add-menu-item',
 			static function ( ChangeSet $cs ) use ( $menu_id, $args, $items, $position ) {
 				// Make room: items at or after the new position move down one place.
 				$shifted = self::renumber( $cs, array_merge( array_slice( $items, 0, $position - 1 ), array( null ), array_slice( $items, $position - 1 ) ) );
@@ -404,7 +404,7 @@ final class Menus {
 					return $id;
 				}
 				if ( ! $id ) {
-					return new WP_Error( 'sitetwine_write_failed', __( 'WordPress did not add the menu item. Nothing was changed. Try once more; if it fails again, tell the user.', 'sitetwine' ) );
+					return new WP_Error( 'hitchmcp_write_failed', __( 'WordPress did not add the menu item. Nothing was changed. Try once more; if it fails again, tell the user.', 'hitchmcp' ) );
 				}
 				$cs->post_created( (int) $id );
 				clean_post_cache( (int) $id );
@@ -431,7 +431,7 @@ final class Menus {
 		}
 		if ( isset( $input['url'] ) ) {
 			if ( 'custom' !== self::prop( $item, 'type' ) ) {
-				return Shape::bad( 'sitetwine_bad_target', __( 'Only custom links have their own address. To link elsewhere, add a new item and delete this one.', 'sitetwine' ) );
+				return Shape::bad( 'hitchmcp_bad_target', __( 'Only custom links have their own address. To link elsewhere, add a new item and delete this one.', 'hitchmcp' ) );
 			}
 			$url = self::clean_url( (string) $input['url'] );
 			if ( is_wp_error( $url ) ) {
@@ -466,7 +466,7 @@ final class Menus {
 
 		$id = $item->ID;
 		return Journal::write(
-			'sitetwine/update-menu-item',
+			'hitchmcp/update-menu-item',
 			static function ( ChangeSet $cs ) use ( $id, $menu_id, $args, $extra, $diff ) {
 				foreach ( self::ITEM_META as $key ) {
 					$cs->meta_before( 'post', $id, $key );
@@ -511,7 +511,7 @@ final class Menus {
 			);
 		}
 		return Journal::write(
-			'sitetwine/delete-menu-item',
+			'hitchmcp/delete-menu-item',
 			static function ( ChangeSet $cs ) use ( $id, $parent, $children, $item ) {
 				foreach ( $children as $child ) {
 					$cs->meta_before( 'post', $child, '_menu_item_menu_item_parent' );
@@ -556,16 +556,16 @@ final class Menus {
 			$id = (int) $entry['id'];
 			if ( ! isset( $items[ $id ] ) ) {
 				/* translators: %d: item id. */
-				return Shape::bad( 'sitetwine_bad_item', sprintf( __( 'Item %d is not in this menu.', 'sitetwine' ), $id ) );
+				return Shape::bad( 'hitchmcp_bad_item', sprintf( __( 'Item %d is not in this menu.', 'hitchmcp' ), $id ) );
 			}
 			if ( isset( $seen[ $id ] ) ) {
 				/* translators: %d: item id. */
-				return Shape::bad( 'sitetwine_bad_item', sprintf( __( 'Item %d is listed twice.', 'sitetwine' ), $id ) );
+				return Shape::bad( 'hitchmcp_bad_item', sprintf( __( 'Item %d is listed twice.', 'hitchmcp' ), $id ) );
 			}
 			$parent = array_key_exists( 'parent', $entry ) ? (int) $entry['parent'] : (int) self::prop( $items[ $id ], 'menu_item_parent' );
 			if ( $parent && ! isset( $seen[ $parent ] ) ) {
 				/* translators: 1: item id, 2: parent id. */
-				return Shape::bad( 'sitetwine_bad_parent', sprintf( __( 'Item %1$d: its parent %2$d must be in the menu and listed before it.', 'sitetwine' ), $id, $parent ) );
+				return Shape::bad( 'hitchmcp_bad_parent', sprintf( __( 'Item %1$d: its parent %2$d must be in the menu and listed before it.', 'hitchmcp' ), $id, $parent ) );
 			}
 			$seen[ $id ]    = true;
 			$order[]        = $items[ $id ];
@@ -574,7 +574,7 @@ final class Menus {
 		$missing = array_diff( array_keys( $items ), array_keys( $seen ) );
 		if ( $missing ) {
 			/* translators: %s: item ids. */
-			return Shape::bad( 'sitetwine_bad_item', sprintf( __( 'List every item of the menu. Missing: %s.', 'sitetwine' ), implode( ', ', $missing ) ) );
+			return Shape::bad( 'hitchmcp_bad_item', sprintf( __( 'List every item of the menu. Missing: %s.', 'hitchmcp' ), implode( ', ', $missing ) ) );
 		}
 
 		$moved = 0;
@@ -603,7 +603,7 @@ final class Menus {
 
 		$menu_id = $menu->term_id;
 		return Journal::write(
-			'sitetwine/reorder-menu-items',
+			'hitchmcp/reorder-menu-items',
 			static function ( ChangeSet $cs ) use ( $order, $parents, $menu_id, $menu, $moved ) {
 				foreach ( $order as $item ) {
 					$id = (int) $item->ID;
@@ -680,10 +680,10 @@ final class Menus {
 			if ( $parent ) {
 				$ids = array_map( static fn( WP_Post $p ): int => (int) $p->ID, $items );
 				if ( $parent === $item_id || ! in_array( $parent, $ids, true ) ) {
-					return Shape::bad( 'sitetwine_bad_parent', __( 'The parent must be another item in the same menu.', 'sitetwine' ) );
+					return Shape::bad( 'hitchmcp_bad_parent', __( 'The parent must be another item in the same menu.', 'hitchmcp' ) );
 				}
 				if ( $item_id && in_array( $parent, self::descendants( $items, $item_id ), true ) ) {
-					return Shape::bad( 'sitetwine_bad_parent', __( 'An item cannot move under its own sub-item.', 'sitetwine' ) );
+					return Shape::bad( 'hitchmcp_bad_parent', __( 'An item cannot move under its own sub-item.', 'hitchmcp' ) );
 				}
 			}
 			$args['menu-item-parent-id'] = $parent;
@@ -742,7 +742,7 @@ final class Menus {
 	private static function clean_url( string $url ) {
 		$clean = esc_url_raw( trim( $url ) );
 		if ( '' === $clean ) {
-			return Shape::bad( 'sitetwine_bad_url', __( 'That address is not a valid link.', 'sitetwine' ) );
+			return Shape::bad( 'hitchmcp_bad_url', __( 'That address is not a valid link.', 'hitchmcp' ) );
 		}
 		return $clean;
 	}
@@ -756,7 +756,7 @@ final class Menus {
 	private static function menu( $ref ) {
 		$menu = wp_get_nav_menu_object( is_numeric( $ref ) ? (int) $ref : (string) $ref );
 		if ( ! $menu instanceof WP_Term ) {
-			return Shape::not_found( __( 'Menu not found. sitetwine/list-menus lists the menus.', 'sitetwine' ) );
+			return Shape::not_found( __( 'Menu not found. hitchmcp/list-menus lists the menus.', 'hitchmcp' ) );
 		}
 		return $menu;
 	}
@@ -775,10 +775,10 @@ final class Menus {
 	private static function menu_item( int $id ) {
 		$post = get_post( $id );
 		if ( ! $post || 'nav_menu_item' !== $post->post_type || 'trash' === $post->post_status ) {
-			return Shape::not_found( __( 'Menu item not found. sitetwine/list-menu-items lists the ids.', 'sitetwine' ) );
+			return Shape::not_found( __( 'Menu item not found. hitchmcp/list-menu-items lists the ids.', 'hitchmcp' ) );
 		}
 		$item = wp_setup_nav_menu_item( $post );
-		return $item instanceof WP_Post ? $item : Shape::not_found( __( 'Menu item not found. sitetwine/list-menu-items lists the ids.', 'sitetwine' ) );
+		return $item instanceof WP_Post ? $item : Shape::not_found( __( 'Menu item not found. hitchmcp/list-menu-items lists the ids.', 'hitchmcp' ) );
 	}
 
 	/**

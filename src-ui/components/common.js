@@ -79,7 +79,7 @@ export function BackLink( { to, children } ) {
  * @param root0.className
  */
 export function AppChip( { app, label, className } ) {
-	const name = label || app?.name || __( 'AI app', 'sitetwine' );
+	const name = label || app?.name || __( 'AI app', 'hitchmcp' );
 	return (
 		<span
 			className={ cn(
@@ -198,14 +198,14 @@ export function ErrorState( { message, onRetry } ) {
 				<CircleAlert className="h-5 w-5" aria-hidden="true" />
 			</span>
 			<h2 className="font-display text-17 font-bold text-ink">
-				{ __( 'This page didn’t load', 'sitetwine' ) }
+				{ __( 'This page didn’t load', 'hitchmcp' ) }
 			</h2>
 			<p className="max-w-[460px] text-14 leading-[1.5] text-ink2">
 				{ message }
 			</p>
 			{ onRetry && (
 				<Button variant="secondary" size="sm" onClick={ onRetry }>
-					{ __( 'Try again', 'sitetwine' ) }
+					{ __( 'Try again', 'hitchmcp' ) }
 				</Button>
 			) }
 		</Card>

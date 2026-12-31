@@ -1,25 +1,25 @@
 <?php
 /**
  * Every registered ability, grouped by the plugin (category) that added it,
- * with its on/off state. Off switches live in sitetwine_disabled_abilities.
+ * with its on/off state. Off switches live in hitchmcp_disabled_abilities.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
-use Sitetwine\Gate;
-use Sitetwine\Packs\Packs;
-use Sitetwine\Settings;
+use HitchMCP\Gate;
+use HitchMCP\Packs\Packs;
+use HitchMCP\Settings;
 
 final class AbilityList {
 
-	private const KNOWN = 'sitetwine_known_abilities';
+	private const KNOWN = 'hitchmcp_known_abilities';
 
 	/**
-	 * Sitetwine's own abilities, split by what they work on so the list stays short.
+	 * HitchMCP's own abilities, split by what they work on so the list stays short.
 	 * Area => [ability name suffixes]. Abilities not listed land in "More tools".
 	 */
 	private const AREAS = array(
@@ -53,8 +53,8 @@ final class AbilityList {
 			}
 			$cat   = (string) $ability->get_category();
 			$group = '' !== $cat ? $cat : (string) strstr( $name . '/', '/', true );
-			if ( 'sitetwine' === $group ) {
-				$group = 'sitetwine:' . self::area( $name );
+			if ( 'hitchmcp' === $group ) {
+				$group = 'hitchmcp:' . self::area( $name );
 			}
 			$out[] = array(
 				'name'        => $name,
@@ -106,8 +106,8 @@ final class AbilityList {
 		unset( $group );
 
 		$groups = array_values( $groups );
-		// Sitetwine areas first, in the order of AREAS; then other plugins by name.
-		$rank = array_flip( array_map( static fn( $a ) => 'sitetwine:' . $a, array_merge( array_keys( self::AREAS ), array( 'other' ) ) ) );
+		// HitchMCP areas first, in the order of AREAS; then other plugins by name.
+		$rank = array_flip( array_map( static fn( $a ) => 'hitchmcp:' . $a, array_merge( array_keys( self::AREAS ), array( 'other' ) ) ) );
 		usort(
 			$groups,
 			static function ( $x, $y ) use ( $rank ) {
@@ -128,9 +128,9 @@ final class AbilityList {
 		);
 	}
 
-	/** Area of a Sitetwine ability, like "posts" or "menus". */
+	/** Area of a HitchMCP ability, like "posts" or "menus". */
 	private static function area( string $name ): string {
-		$short = substr( $name, strlen( 'sitetwine/' ) );
+		$short = substr( $name, strlen( 'hitchmcp/' ) );
 		foreach ( self::AREAS as $area => $names ) {
 			if ( in_array( $short, $names, true ) ) {
 				return $area;
@@ -139,84 +139,84 @@ final class AbilityList {
 		return 'other';
 	}
 
-	/** Plain-English label for a Sitetwine ability on this screen; other plugins' labels stay as they wrote them. */
+	/** Plain-English label for a HitchMCP ability on this screen; other plugins' labels stay as they wrote them. */
 	public static function label( string $name, string $fallback ): string {
 		$labels = array(
-			'sitetwine/list-posts'         => __( 'Find posts and pages', 'sitetwine' ),
-			'sitetwine/get-post'           => __( 'Read a post or page', 'sitetwine' ),
-			'sitetwine/create-post'        => __( 'Create posts and pages', 'sitetwine' ),
-			'sitetwine/update-post'        => __( 'Edit posts and pages', 'sitetwine' ),
-			'sitetwine/delete-post'        => __( 'Delete posts and pages', 'sitetwine' ),
-			'sitetwine/get-blocks'         => __( 'Read the blocks on a page', 'sitetwine' ),
-			'sitetwine/update-block'       => __( 'Edit one block on a page', 'sitetwine' ),
-			'sitetwine/list-block-types'   => __( 'See which blocks are available', 'sitetwine' ),
-			'sitetwine/list-media'         => __( 'Find images and files', 'sitetwine' ),
-			'sitetwine/get-media'          => __( 'Read image and file details', 'sitetwine' ),
-			'sitetwine/upload-media'       => __( 'Add images and files from a link', 'sitetwine' ),
-			'sitetwine/update-media'       => __( 'Edit image details and alt text', 'sitetwine' ),
-			'sitetwine/delete-media'       => __( 'Delete images and files', 'sitetwine' ),
-			'sitetwine/list-terms'         => __( 'Read categories and tags', 'sitetwine' ),
-			'sitetwine/create-term'        => __( 'Create categories and tags', 'sitetwine' ),
-			'sitetwine/update-term'        => __( 'Edit categories and tags', 'sitetwine' ),
-			'sitetwine/delete-term'        => __( 'Delete categories and tags', 'sitetwine' ),
-			'sitetwine/assign-terms'       => __( 'Put posts in categories and tags', 'sitetwine' ),
-			'sitetwine/list-menus'         => __( 'Read menus', 'sitetwine' ),
-			'sitetwine/list-menu-items'    => __( 'Read the links in a menu', 'sitetwine' ),
-			'sitetwine/add-menu-item'      => __( 'Add links to menus', 'sitetwine' ),
-			'sitetwine/update-menu-item'   => __( 'Edit menu links', 'sitetwine' ),
-			'sitetwine/delete-menu-item'   => __( 'Remove menu links', 'sitetwine' ),
-			'sitetwine/reorder-menu-items' => __( 'Reorder menu links', 'sitetwine' ),
-			'sitetwine/list-comments'      => __( 'Read comments', 'sitetwine' ),
-			'sitetwine/moderate-comments'  => __( 'Approve, spam or trash comments', 'sitetwine' ),
-			'sitetwine/reply-to-comment'   => __( 'Reply to comments', 'sitetwine' ),
-			'sitetwine/update-comment'     => __( 'Edit comments', 'sitetwine' ),
-			'sitetwine/site-info'          => __( 'Read basic site info', 'sitetwine' ),
-			'sitetwine/get-options'        => __( 'Read site settings', 'sitetwine' ),
-			'sitetwine/update-options'     => __( 'Change site settings', 'sitetwine' ),
-			'sitetwine/list-users'         => __( 'See who has an account', 'sitetwine' ),
-			'sitetwine/get-user'           => __( 'Read a user’s profile', 'sitetwine' ),
-			'sitetwine/list-plugins'       => __( 'See installed plugins', 'sitetwine' ),
-			'sitetwine/list-themes'        => __( 'See installed themes', 'sitetwine' ),
-			'sitetwine/list-changes'       => __( 'Read the change history', 'sitetwine' ),
-			'sitetwine/undo'               => __( 'Undo changes', 'sitetwine' ),
+			'hitchmcp/list-posts'         => __( 'Find posts and pages', 'hitchmcp' ),
+			'hitchmcp/get-post'           => __( 'Read a post or page', 'hitchmcp' ),
+			'hitchmcp/create-post'        => __( 'Create posts and pages', 'hitchmcp' ),
+			'hitchmcp/update-post'        => __( 'Edit posts and pages', 'hitchmcp' ),
+			'hitchmcp/delete-post'        => __( 'Delete posts and pages', 'hitchmcp' ),
+			'hitchmcp/get-blocks'         => __( 'Read the blocks on a page', 'hitchmcp' ),
+			'hitchmcp/update-block'       => __( 'Edit one block on a page', 'hitchmcp' ),
+			'hitchmcp/list-block-types'   => __( 'See which blocks are available', 'hitchmcp' ),
+			'hitchmcp/list-media'         => __( 'Find images and files', 'hitchmcp' ),
+			'hitchmcp/get-media'          => __( 'Read image and file details', 'hitchmcp' ),
+			'hitchmcp/upload-media'       => __( 'Add images and files from a link', 'hitchmcp' ),
+			'hitchmcp/update-media'       => __( 'Edit image details and alt text', 'hitchmcp' ),
+			'hitchmcp/delete-media'       => __( 'Delete images and files', 'hitchmcp' ),
+			'hitchmcp/list-terms'         => __( 'Read categories and tags', 'hitchmcp' ),
+			'hitchmcp/create-term'        => __( 'Create categories and tags', 'hitchmcp' ),
+			'hitchmcp/update-term'        => __( 'Edit categories and tags', 'hitchmcp' ),
+			'hitchmcp/delete-term'        => __( 'Delete categories and tags', 'hitchmcp' ),
+			'hitchmcp/assign-terms'       => __( 'Put posts in categories and tags', 'hitchmcp' ),
+			'hitchmcp/list-menus'         => __( 'Read menus', 'hitchmcp' ),
+			'hitchmcp/list-menu-items'    => __( 'Read the links in a menu', 'hitchmcp' ),
+			'hitchmcp/add-menu-item'      => __( 'Add links to menus', 'hitchmcp' ),
+			'hitchmcp/update-menu-item'   => __( 'Edit menu links', 'hitchmcp' ),
+			'hitchmcp/delete-menu-item'   => __( 'Remove menu links', 'hitchmcp' ),
+			'hitchmcp/reorder-menu-items' => __( 'Reorder menu links', 'hitchmcp' ),
+			'hitchmcp/list-comments'      => __( 'Read comments', 'hitchmcp' ),
+			'hitchmcp/moderate-comments'  => __( 'Approve, spam or trash comments', 'hitchmcp' ),
+			'hitchmcp/reply-to-comment'   => __( 'Reply to comments', 'hitchmcp' ),
+			'hitchmcp/update-comment'     => __( 'Edit comments', 'hitchmcp' ),
+			'hitchmcp/site-info'          => __( 'Read basic site info', 'hitchmcp' ),
+			'hitchmcp/get-options'        => __( 'Read site settings', 'hitchmcp' ),
+			'hitchmcp/update-options'     => __( 'Change site settings', 'hitchmcp' ),
+			'hitchmcp/list-users'         => __( 'See who has an account', 'hitchmcp' ),
+			'hitchmcp/get-user'           => __( 'Read a user’s profile', 'hitchmcp' ),
+			'hitchmcp/list-plugins'       => __( 'See installed plugins', 'hitchmcp' ),
+			'hitchmcp/list-themes'        => __( 'See installed themes', 'hitchmcp' ),
+			'hitchmcp/list-changes'       => __( 'Read the change history', 'hitchmcp' ),
+			'hitchmcp/undo'               => __( 'Undo changes', 'hitchmcp' ),
 			// Built into WordPress 6.9 (category "site" and "user").
-			'core/get-site-info'           => __( 'Read the site’s name, address and language', 'sitetwine' ),
-			'core/get-environment-info'    => __( 'Read the server setup (PHP and database versions)', 'sitetwine' ),
-			'core/get-user-info'           => __( 'Read who the app is signed in as', 'sitetwine' ),
+			'core/get-site-info'          => __( 'Read the site’s name, address and language', 'hitchmcp' ),
+			'core/get-environment-info'   => __( 'Read the server setup (PHP and database versions)', 'hitchmcp' ),
+			'core/get-user-info'          => __( 'Read who the app is signed in as', 'hitchmcp' ),
 		);
 		return $labels[ $name ] ?? $fallback;
 	}
 
 	/**
-	 * Name and description of a Sitetwine area group.
+	 * Name and description of a HitchMCP area group.
 	 *
 	 * @return array{0: string, 1: string}
 	 */
 	private static function area_info( string $area ): array {
 		$areas = array(
-			'posts'      => array( __( 'Posts and pages', 'sitetwine' ), __( 'Write, edit and tidy your content', 'sitetwine' ) ),
-			'blocks'     => array( __( 'Blocks', 'sitetwine' ), __( 'Single blocks inside a post or page', 'sitetwine' ) ),
-			'media'      => array( __( 'Media', 'sitetwine' ), __( 'Images and files in the Media Library', 'sitetwine' ) ),
-			'terms'      => array( __( 'Categories and tags', 'sitetwine' ), __( 'How your posts are grouped', 'sitetwine' ) ),
-			'menus'      => array( __( 'Menus', 'sitetwine' ), __( 'The links in your site’s menus', 'sitetwine' ) ),
-			'comments'   => array( __( 'Comments', 'sitetwine' ), __( 'What visitors write under your posts', 'sitetwine' ) ),
-			'settings'   => array( __( 'Site settings', 'sitetwine' ), __( 'Site title, tagline and other settings', 'sitetwine' ) ),
-			'users'      => array( __( 'Users', 'sitetwine' ), __( 'People with an account (read only)', 'sitetwine' ) ),
-			'extensions' => array( __( 'Plugins and themes', 'sitetwine' ), __( 'See which plugins and themes are installed', 'sitetwine' ) ),
-			'history'    => array( __( 'History and undo', 'sitetwine' ), __( 'What AI apps changed, and taking it back', 'sitetwine' ) ),
+			'posts'      => array( __( 'Posts and pages', 'hitchmcp' ), __( 'Write, edit and tidy your content', 'hitchmcp' ) ),
+			'blocks'     => array( __( 'Blocks', 'hitchmcp' ), __( 'Single blocks inside a post or page', 'hitchmcp' ) ),
+			'media'      => array( __( 'Media', 'hitchmcp' ), __( 'Images and files in the Media Library', 'hitchmcp' ) ),
+			'terms'      => array( __( 'Categories and tags', 'hitchmcp' ), __( 'How your posts are grouped', 'hitchmcp' ) ),
+			'menus'      => array( __( 'Menus', 'hitchmcp' ), __( 'The links in your site’s menus', 'hitchmcp' ) ),
+			'comments'   => array( __( 'Comments', 'hitchmcp' ), __( 'What visitors write under your posts', 'hitchmcp' ) ),
+			'settings'   => array( __( 'Site settings', 'hitchmcp' ), __( 'Site title, tagline and other settings', 'hitchmcp' ) ),
+			'users'      => array( __( 'Users', 'hitchmcp' ), __( 'People with an account (read only)', 'hitchmcp' ) ),
+			'extensions' => array( __( 'Plugins and themes', 'hitchmcp' ), __( 'See which plugins and themes are installed', 'hitchmcp' ) ),
+			'history'    => array( __( 'History and undo', 'hitchmcp' ), __( 'What AI apps changed, and taking it back', 'hitchmcp' ) ),
 		);
-		return $areas[ $area ] ?? array( __( 'More Sitetwine tools', 'sitetwine' ), '' );
+		return $areas[ $area ] ?? array( __( 'More HitchMCP tools', 'hitchmcp' ), '' );
 	}
 
 	/** @return array<string, mixed> */
 	private static function group_info( string $slug, string $sample ): array {
-		if ( str_starts_with( $slug, 'sitetwine:' ) ) {
-			list( $name, $desc ) = self::area_info( substr( $slug, strlen( 'sitetwine:' ) ) );
+		if ( str_starts_with( $slug, 'hitchmcp:' ) ) {
+			list( $name, $desc ) = self::area_info( substr( $slug, strlen( 'hitchmcp:' ) ) );
 			return array(
 				'id'          => $slug,
 				'name'        => $name,
 				'description' => $desc,
-				'provider'    => 'Sitetwine',
+				'provider'    => 'HitchMCP',
 				'letter'      => strtoupper( function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 1 ) : substr( $name, 0, 1 ) ),
 				'color'       => '#5B5BF0',
 				'abilities'   => array(),
@@ -225,7 +225,7 @@ final class AbilityList {
 		$name = '';
 		$desc = '';
 		$pack = '';
-		// A Sitetwine pack: show the plugin's name ("Yoast SEO"), not the category label.
+		// A HitchMCP pack: show the plugin's name ("Yoast SEO"), not the category label.
 		if ( str_starts_with( $slug, Packs::CATEGORY_PREFIX ) ) {
 			$packs = Packs::all();
 			$id    = substr( $slug, strlen( Packs::CATEGORY_PREFIX ) );
@@ -237,8 +237,8 @@ final class AbilityList {
 		}
 		// WordPress's own categories describe themselves for developers; say it plainly.
 		$core = array(
-			'site' => array( __( 'WordPress site info', 'sitetwine' ), __( 'Built into WordPress: the site’s name, address and setup', 'sitetwine' ) ),
-			'user' => array( __( 'Your WordPress account', 'sitetwine' ), __( 'Built into WordPress: who the app is signed in as', 'sitetwine' ) ),
+			'site' => array( __( 'WordPress site info', 'hitchmcp' ), __( 'Built into WordPress: the site’s name, address and setup', 'hitchmcp' ) ),
+			'user' => array( __( 'Your WordPress account', 'hitchmcp' ), __( 'Built into WordPress: who the app is signed in as', 'hitchmcp' ) ),
 		);
 		if ( '' === $name && isset( $core[ $slug ] ) && str_starts_with( $sample, 'core/' ) ) {
 			list( $name, $desc ) = $core[ $slug ];
@@ -290,7 +290,7 @@ final class AbilityList {
 				$by_group[ $a['group'] ][] = $a;
 			}
 		}
-		// One notice per plugin: Sitetwine's own areas count as one plugin.
+		// One notice per plugin: HitchMCP's own areas count as one plugin.
 		$out = array();
 		foreach ( $groups as $g ) {
 			if ( empty( $by_group[ $g['id'] ] ) ) {
@@ -339,6 +339,6 @@ final class AbilityList {
 
 		$disabled = Settings::disabled_abilities();
 		$disabled = $enabled ? array_diff( $disabled, $targets ) : array_unique( array_merge( $disabled, $targets ) );
-		update_option( 'sitetwine_disabled_abilities', array_values( $disabled ) );
+		update_option( 'hitchmcp_disabled_abilities', array_values( $disabled ) );
 	}
 }

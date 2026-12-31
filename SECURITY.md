@@ -1,6 +1,6 @@
 # Security
 
-Sitetwine lets AI apps change WordPress sites, so we take reports seriously.
+HitchMCP lets AI apps change WordPress sites, so we take reports seriously.
 
 ## Reporting a problem
 
@@ -10,4 +10,4 @@ Include what you found, how to reproduce it, and which version you tested. We ai
 
 ## Supported versions
 
-Sitetwine is in early development (0.x). Only the latest release gets fixes.
+HitchMCP is in early development (0.x). Only the latest release gets fixes.

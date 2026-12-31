@@ -3,12 +3,12 @@
  * Turns journal rows and activity-log rows into plain sentences for people:
  * "Edited page “About us”", "Changed the site tagline".
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
 final class Describe {
 
@@ -24,18 +24,18 @@ final class Describe {
 
 	public static function field_label( string $field ): string {
 		$labels = array(
-			'post_title'     => __( 'Title', 'sitetwine' ),
-			'post_content'   => __( 'Content', 'sitetwine' ),
-			'post_excerpt'   => __( 'Excerpt', 'sitetwine' ),
-			'post_status'    => __( 'Status', 'sitetwine' ),
-			'post_name'      => __( 'Link (slug)', 'sitetwine' ),
-			'post_parent'    => __( 'Parent', 'sitetwine' ),
-			'menu_order'     => __( 'Order', 'sitetwine' ),
-			'post_date'      => __( 'Publish date', 'sitetwine' ),
-			'post_author'    => __( 'Author', 'sitetwine' ),
-			'post_password'  => __( 'Password', 'sitetwine' ),
-			'comment_status' => __( 'Comments', 'sitetwine' ),
-			'ping_status'    => __( 'Pingbacks', 'sitetwine' ),
+			'post_title'     => __( 'Title', 'hitchmcp' ),
+			'post_content'   => __( 'Content', 'hitchmcp' ),
+			'post_excerpt'   => __( 'Excerpt', 'hitchmcp' ),
+			'post_status'    => __( 'Status', 'hitchmcp' ),
+			'post_name'      => __( 'Link (slug)', 'hitchmcp' ),
+			'post_parent'    => __( 'Parent', 'hitchmcp' ),
+			'menu_order'     => __( 'Order', 'hitchmcp' ),
+			'post_date'      => __( 'Publish date', 'hitchmcp' ),
+			'post_author'    => __( 'Author', 'hitchmcp' ),
+			'post_password'  => __( 'Password', 'hitchmcp' ),
+			'comment_status' => __( 'Comments', 'hitchmcp' ),
+			'ping_status'    => __( 'Pingbacks', 'hitchmcp' ),
 		);
 		return $labels[ $field ] ?? $field;
 	}
@@ -44,10 +44,10 @@ final class Describe {
 	public static function type_name( string $post_type ): string {
 		$obj = get_post_type_object( $post_type );
 		if ( ! $obj ) {
-			return __( 'item', 'sitetwine' );
+			return __( 'item', 'hitchmcp' );
 		}
 		if ( 'attachment' === $post_type ) {
-			return __( 'image', 'sitetwine' );
+			return __( 'image', 'hitchmcp' );
 		}
 		return function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) $obj->labels->singular_name ) : strtolower( (string) $obj->labels->singular_name );
 	}
@@ -56,15 +56,15 @@ final class Describe {
 		$post = get_post( $id );
 		if ( ! $post ) {
 			/* translators: %d: post id. */
-			return sprintf( __( 'item #%d', 'sitetwine' ), $id );
+			return sprintf( __( 'item #%d', 'hitchmcp' ), $id );
 		}
 		$title = trim( wp_strip_all_tags( (string) $post->post_title ) );
-		return '' === $title ? __( '(no title)', 'sitetwine' ) : $title;
+		return '' === $title ? __( '(no title)', 'hitchmcp' ) : $title;
 	}
 
 	public static function quote( string $text ): string {
 		/* translators: %s: quoted text, keep the curly quotes. */
-		return sprintf( __( '“%s”', 'sitetwine' ), $text );
+		return sprintf( __( '“%s”', 'hitchmcp' ), $text );
 	}
 
 	public static function ability_label( string $name ): string {
@@ -85,8 +85,8 @@ final class Describe {
 			$ability = wp_get_ability( $name );
 			if ( $ability ) {
 				$slug  = (string) $ability->get_category();
-				$packs = \Sitetwine\Packs\Packs::all();
-				$pack  = str_starts_with( $slug, \Sitetwine\Packs\Packs::CATEGORY_PREFIX ) ? substr( $slug, strlen( \Sitetwine\Packs\Packs::CATEGORY_PREFIX ) ) : '';
+				$packs = \HitchMCP\Packs\Packs::all();
+				$pack  = str_starts_with( $slug, \HitchMCP\Packs\Packs::CATEGORY_PREFIX ) ? substr( $slug, strlen( \HitchMCP\Packs\Packs::CATEGORY_PREFIX ) ) : '';
 				if ( isset( $packs[ $pack ] ) ) {
 					return $packs[ $pack ]['label'];
 				}
@@ -116,7 +116,7 @@ final class Describe {
 			return self::readable( $value );
 		}
 		if ( is_bool( $value ) ) {
-			return $value ? __( 'Yes', 'sitetwine' ) : __( 'No', 'sitetwine' );
+			return $value ? __( 'Yes', 'hitchmcp' ) : __( 'No', 'hitchmcp' );
 		}
 		$value = (string) $value;
 		$value = preg_replace( '/<!--.*?-->/s', '', $value ) ?? $value;
@@ -139,12 +139,12 @@ final class Describe {
 		}
 		if ( ! is_array( $value ) ) {
 			if ( null === $value || '' === $value ) {
-				return __( '(empty)', 'sitetwine' );
+				return __( '(empty)', 'hitchmcp' );
 			}
-			return is_bool( $value ) ? ( $value ? __( 'Yes', 'sitetwine' ) : __( 'No', 'sitetwine' ) ) : self::text( $value );
+			return is_bool( $value ) ? ( $value ? __( 'Yes', 'hitchmcp' ) : __( 'No', 'hitchmcp' ) ) : self::text( $value );
 		}
 		if ( ! $value ) {
-			return __( '(empty)', 'sitetwine' );
+			return __( '(empty)', 'hitchmcp' );
 		}
 		$pad   = str_repeat( '  ', $depth );
 		$lines = array();
@@ -169,16 +169,16 @@ final class Describe {
 	/** People's name for a custom field: "Featured image" for _thumbnail_id, "Seo title" style for the rest. */
 	public static function meta_label( string $key ): string {
 		$labels = array(
-			'_thumbnail_id'            => __( 'Featured image', 'sitetwine' ),
-			'_wp_page_template'        => __( 'Page template', 'sitetwine' ),
-			'_wp_attachment_image_alt' => __( 'Alt text', 'sitetwine' ),
-			'_wp_old_slug'             => __( 'Old link (slug)', 'sitetwine' ),
-			'_yoast_wpseo_title'       => __( 'SEO title (Yoast)', 'sitetwine' ),
-			'_yoast_wpseo_metadesc'    => __( 'Meta description (Yoast)', 'sitetwine' ),
-			'_yoast_wpseo_focuskw'     => __( 'Focus keyphrase (Yoast)', 'sitetwine' ),
-			'rank_math_title'          => __( 'SEO title (Rank Math)', 'sitetwine' ),
-			'rank_math_description'    => __( 'Meta description (Rank Math)', 'sitetwine' ),
-			'rank_math_focus_keyword'  => __( 'Focus keyword (Rank Math)', 'sitetwine' ),
+			'_thumbnail_id'            => __( 'Featured image', 'hitchmcp' ),
+			'_wp_page_template'        => __( 'Page template', 'hitchmcp' ),
+			'_wp_attachment_image_alt' => __( 'Alt text', 'hitchmcp' ),
+			'_wp_old_slug'             => __( 'Old link (slug)', 'hitchmcp' ),
+			'_yoast_wpseo_title'       => __( 'SEO title (Yoast)', 'hitchmcp' ),
+			'_yoast_wpseo_metadesc'    => __( 'Meta description (Yoast)', 'hitchmcp' ),
+			'_yoast_wpseo_focuskw'     => __( 'Focus keyphrase (Yoast)', 'hitchmcp' ),
+			'rank_math_title'          => __( 'SEO title (Rank Math)', 'hitchmcp' ),
+			'rank_math_description'    => __( 'Meta description (Rank Math)', 'hitchmcp' ),
+			'rank_math_focus_keyword'  => __( 'Focus keyword (Rank Math)', 'hitchmcp' ),
 		);
 		if ( isset( $labels[ $key ] ) ) {
 			return $labels[ $key ];
@@ -187,45 +187,45 @@ final class Describe {
 		return '' !== $plain ? ucfirst( $plain ) : $key;
 	}
 
-	/** People's name for a site setting Sitetwine can change; the option name for anything else. */
+	/** People's name for a site setting HitchMCP can change; the option name for anything else. */
 	public static function option_label( string $key ): string {
 		$labels = array(
-			'blogname'                     => __( 'Site title', 'sitetwine' ),
-			'blogdescription'              => __( 'Tagline', 'sitetwine' ),
-			'timezone_string'              => __( 'Time zone', 'sitetwine' ),
-			'date_format'                  => __( 'Date format', 'sitetwine' ),
-			'time_format'                  => __( 'Time format', 'sitetwine' ),
-			'start_of_week'                => __( 'Week starts on', 'sitetwine' ),
-			'WPLANG'                       => __( 'Site language', 'sitetwine' ),
-			'posts_per_page'               => __( 'Posts per page', 'sitetwine' ),
-			'posts_per_rss'                => __( 'Posts in the feed', 'sitetwine' ),
-			'rss_use_excerpt'              => __( 'Feed shows excerpts', 'sitetwine' ),
-			'show_on_front'                => __( 'Your homepage shows', 'sitetwine' ),
-			'page_on_front'                => __( 'Homepage', 'sitetwine' ),
-			'page_for_posts'               => __( 'Posts page', 'sitetwine' ),
-			'permalink_structure'          => __( 'Permalinks', 'sitetwine' ),
-			'category_base'                => __( 'Category base', 'sitetwine' ),
-			'tag_base'                     => __( 'Tag base', 'sitetwine' ),
-			'default_comment_status'       => __( 'Allow comments on new posts', 'sitetwine' ),
-			'default_ping_status'          => __( 'Allow pingbacks on new posts', 'sitetwine' ),
-			'comment_moderation'           => __( 'Hold every comment for approval', 'sitetwine' ),
-			'comment_previously_approved'  => __( 'Comment author must have an approved comment', 'sitetwine' ),
-			'require_name_email'           => __( 'Commenters must give name and email', 'sitetwine' ),
-			'comment_registration'         => __( 'Only registered users can comment', 'sitetwine' ),
-			'close_comments_for_old_posts' => __( 'Close comments on old posts', 'sitetwine' ),
-			'close_comments_days_old'      => __( 'Close comments after (days)', 'sitetwine' ),
-			'thread_comments'              => __( 'Threaded comments', 'sitetwine' ),
-			'page_comments'                => __( 'Split comments into pages', 'sitetwine' ),
-			'comments_per_page'            => __( 'Comments per page', 'sitetwine' ),
-			'show_avatars'                 => __( 'Show avatars', 'sitetwine' ),
-			'default_category'             => __( 'Default category', 'sitetwine' ),
-			'site_icon'                    => __( 'Site icon', 'sitetwine' ),
-			'thumbnail_size_w'             => __( 'Thumbnail width', 'sitetwine' ),
-			'thumbnail_size_h'             => __( 'Thumbnail height', 'sitetwine' ),
-			'medium_size_w'                => __( 'Medium image width', 'sitetwine' ),
-			'medium_size_h'                => __( 'Medium image height', 'sitetwine' ),
-			'large_size_w'                 => __( 'Large image width', 'sitetwine' ),
-			'large_size_h'                 => __( 'Large image height', 'sitetwine' ),
+			'blogname'                     => __( 'Site title', 'hitchmcp' ),
+			'blogdescription'              => __( 'Tagline', 'hitchmcp' ),
+			'timezone_string'              => __( 'Time zone', 'hitchmcp' ),
+			'date_format'                  => __( 'Date format', 'hitchmcp' ),
+			'time_format'                  => __( 'Time format', 'hitchmcp' ),
+			'start_of_week'                => __( 'Week starts on', 'hitchmcp' ),
+			'WPLANG'                       => __( 'Site language', 'hitchmcp' ),
+			'posts_per_page'               => __( 'Posts per page', 'hitchmcp' ),
+			'posts_per_rss'                => __( 'Posts in the feed', 'hitchmcp' ),
+			'rss_use_excerpt'              => __( 'Feed shows excerpts', 'hitchmcp' ),
+			'show_on_front'                => __( 'Your homepage shows', 'hitchmcp' ),
+			'page_on_front'                => __( 'Homepage', 'hitchmcp' ),
+			'page_for_posts'               => __( 'Posts page', 'hitchmcp' ),
+			'permalink_structure'          => __( 'Permalinks', 'hitchmcp' ),
+			'category_base'                => __( 'Category base', 'hitchmcp' ),
+			'tag_base'                     => __( 'Tag base', 'hitchmcp' ),
+			'default_comment_status'       => __( 'Allow comments on new posts', 'hitchmcp' ),
+			'default_ping_status'          => __( 'Allow pingbacks on new posts', 'hitchmcp' ),
+			'comment_moderation'           => __( 'Hold every comment for approval', 'hitchmcp' ),
+			'comment_previously_approved'  => __( 'Comment author must have an approved comment', 'hitchmcp' ),
+			'require_name_email'           => __( 'Commenters must give name and email', 'hitchmcp' ),
+			'comment_registration'         => __( 'Only registered users can comment', 'hitchmcp' ),
+			'close_comments_for_old_posts' => __( 'Close comments on old posts', 'hitchmcp' ),
+			'close_comments_days_old'      => __( 'Close comments after (days)', 'hitchmcp' ),
+			'thread_comments'              => __( 'Threaded comments', 'hitchmcp' ),
+			'page_comments'                => __( 'Split comments into pages', 'hitchmcp' ),
+			'comments_per_page'            => __( 'Comments per page', 'hitchmcp' ),
+			'show_avatars'                 => __( 'Show avatars', 'hitchmcp' ),
+			'default_category'             => __( 'Default category', 'hitchmcp' ),
+			'site_icon'                    => __( 'Site icon', 'hitchmcp' ),
+			'thumbnail_size_w'             => __( 'Thumbnail width', 'hitchmcp' ),
+			'thumbnail_size_h'             => __( 'Thumbnail height', 'hitchmcp' ),
+			'medium_size_w'                => __( 'Medium image width', 'hitchmcp' ),
+			'medium_size_h'                => __( 'Medium image height', 'hitchmcp' ),
+			'large_size_w'                 => __( 'Large image width', 'hitchmcp' ),
+			'large_size_h'                 => __( 'Large image height', 'hitchmcp' ),
 		);
 		return $labels[ $key ] ?? $key;
 	}
@@ -242,7 +242,7 @@ final class Describe {
 		}
 		$keep = array( array_shift( $parts ) );
 		foreach ( $parts as $sentence ) {
-			if ( preg_match( '#sitetwine/|^(Call|Tell the user|Do not retry|Try once more|Other tools still work|If the request names)#i', $sentence ) ) {
+			if ( preg_match( '#hitchmcp/|^(Call|Tell the user|Do not retry|Try once more|Other tools still work|If the request names)#i', $sentence ) ) {
 				continue;
 			}
 			$keep[] = $sentence;
@@ -281,7 +281,7 @@ final class Describe {
 			$row  = $posts[0];
 			$id   = (int) $row['object_id'];
 			$post = get_post( $id );
-			$type = $post ? self::type_name( $post->post_type ) : __( 'item', 'sitetwine' );
+			$type = $post ? self::type_name( $post->post_type ) : __( 'item', 'hitchmcp' );
 			// The title right after the change, so an undone rename still reads the way it was done.
 			$after_title = is_array( $row['after'] ?? null ) ? trim( wp_strip_all_tags( (string) ( $row['after']['post_title'] ?? '' ) ) ) : '';
 			$title       = self::quote( '' !== $after_title ? $after_title : self::post_title( $id ) );
@@ -292,9 +292,9 @@ final class Describe {
 				$icon   = $post && 'attachment' === $post->post_type ? 'media' : 'create';
 				return array(
 					/* translators: 1: post type name, 2: quoted title. */
-					'title'  => 'draft' === $status ? sprintf( __( 'Created draft %2$s', 'sitetwine' ), $type, $title ) : sprintf( __( 'Created %1$s %2$s', 'sitetwine' ), $type, $title ),
+					'title'  => 'draft' === $status ? sprintf( __( 'Created draft %2$s', 'hitchmcp' ), $type, $title ) : sprintf( __( 'Created %1$s %2$s', 'hitchmcp' ), $type, $title ),
 					/* translators: %s: post type name. */
-					'detail' => sprintf( __( 'New %s', 'sitetwine' ), $type ),
+					'detail' => sprintf( __( 'New %s', 'hitchmcp' ), $type ),
 					'icon'   => $icon,
 					'object' => $obj,
 				);
@@ -305,20 +305,20 @@ final class Describe {
 			if ( isset( $after['post_status'] ) && 'trash' === $after['post_status']['after'] ) {
 				return array(
 					/* translators: 1: post type name, 2: quoted title. */
-					'title'  => sprintf( __( 'Moved %1$s %2$s to the trash', 'sitetwine' ), $type, $title ),
-					'detail' => __( 'Can be restored from the trash', 'sitetwine' ),
+					'title'  => sprintf( __( 'Moved %1$s %2$s to the trash', 'hitchmcp' ), $type, $title ),
+					'detail' => __( 'Can be restored from the trash', 'hitchmcp' ),
 					'icon'   => 'trash',
 					'object' => $obj,
 				);
 			}
 			$labels = array_map( static fn( $f ) => strtolower( self::field_label( $f ) ), $changed );
 			if ( count( $metas ) ) {
-				$labels[] = _n( 'a custom field', 'custom fields', count( $metas ), 'sitetwine' );
+				$labels[] = _n( 'a custom field', 'custom fields', count( $metas ), 'hitchmcp' );
 			}
 			$detail = $labels ? ucfirst( wp_sprintf( '%l', $labels ) ) : self::ability_label( $ability );
 			return array(
 				/* translators: 1: post type name, 2: quoted title. */
-				'title'  => sprintf( __( 'Edited %1$s %2$s', 'sitetwine' ), $type, $title ),
+				'title'  => sprintf( __( 'Edited %1$s %2$s', 'hitchmcp' ), $type, $title ),
 				'detail' => $detail,
 				'icon'   => $post && 'attachment' === $post->post_type ? 'media' : 'edit',
 				'object' => $obj,
@@ -328,7 +328,7 @@ final class Describe {
 		if ( count( $posts ) > 1 ) {
 			return array(
 				/* translators: %d: number of items. */
-				'title'  => sprintf( _n( 'Changed %d item', 'Changed %d items', count( $posts ), 'sitetwine' ), count( $posts ) ),
+				'title'  => sprintf( _n( 'Changed %d item', 'Changed %d items', count( $posts ), 'hitchmcp' ), count( $posts ) ),
 				'detail' => self::ability_label( $ability ),
 				'icon'   => 'edit',
 				'object' => null,
@@ -339,16 +339,16 @@ final class Describe {
 			$row   = $options[0];
 			$key   = (string) $row['key'];
 			$named = array(
-				'blogdescription' => __( 'Changed the site tagline', 'sitetwine' ),
-				'blogname'        => __( 'Changed the site title', 'sitetwine' ),
-				'page_on_front'   => __( 'Changed the home page', 'sitetwine' ),
-				'show_on_front'   => __( 'Changed what the home page shows', 'sitetwine' ),
+				'blogdescription' => __( 'Changed the site tagline', 'hitchmcp' ),
+				'blogname'        => __( 'Changed the site title', 'hitchmcp' ),
+				'page_on_front'   => __( 'Changed the home page', 'hitchmcp' ),
+				'show_on_front'   => __( 'Changed what the home page shows', 'hitchmcp' ),
 			);
 			/* translators: %s: setting name. */
-			$title  = $named[ $key ] ?? sprintf( __( 'Changed the setting %s', 'sitetwine' ), self::quote( self::option_label( $key ) ) );
+			$title  = $named[ $key ] ?? sprintf( __( 'Changed the setting %s', 'hitchmcp' ), self::quote( self::option_label( $key ) ) );
 			$before = self::value( $row['before'] ?? null );
 			$after  = self::value( $row['after'] ?? null );
-			$detail = empty( $row['existed'] ) ? __( 'New setting', 'sitetwine' ) : self::ability_label( $ability );
+			$detail = empty( $row['existed'] ) ? __( 'New setting', 'hitchmcp' ) : self::ability_label( $ability );
 			if ( is_string( $before ) && is_string( $after ) && empty( $set['undone'] ) ) {
 				$detail = self::quote( self::clip( $before, 40 ) ) . ' → ' . self::quote( self::clip( $after, 40 ) );
 			}
@@ -365,11 +365,11 @@ final class Describe {
 			$id  = (int) $row['object_id'];
 			return array(
 				/* translators: 1: field name, 2: quoted title. */
-				'title'  => sprintf( __( 'Changed %1$s on %2$s', 'sitetwine' ), self::quote( self::meta_label( self::meta_key( (string) $row['key'] ) ) ), self::quote( self::post_title( $id ) ) ),
+				'title'  => sprintf( __( 'Changed %1$s on %2$s', 'hitchmcp' ), self::quote( self::meta_label( self::meta_key( (string) $row['key'] ) ) ), self::quote( self::post_title( $id ) ) ),
 				'detail' => count( $metas ) > 1
 					/* translators: %d: number of custom fields. */
-					? sprintf( _n( '%d custom field', '%d custom fields', count( $metas ), 'sitetwine' ), count( $metas ) )
-					: __( 'Custom field', 'sitetwine' ),
+					? sprintf( _n( '%d custom field', '%d custom fields', count( $metas ), 'hitchmcp' ), count( $metas ) )
+					: __( 'Custom field', 'hitchmcp' ),
 				'icon'   => 'edit',
 				'object' => 'meta:post' === $row['object_type'] ? self::object_links( $id ) : null,
 			);
@@ -382,13 +382,13 @@ final class Describe {
 			$label = function_exists( 'mb_strtolower' ) ? mb_strtolower( mb_substr( $row['label'], 0, 1 ) ) . mb_substr( $row['label'], 1 ) : lcfirst( $row['label'] );
 			if ( empty( $row['existed'] ) ) {
 				/* translators: %s: what was created, e.g. category “Promo”. */
-				$title = sprintf( __( 'Created %s', 'sitetwine' ), $label );
+				$title = sprintf( __( 'Created %s', 'hitchmcp' ), $label );
 			} elseif ( null === ( $row['after'] ?? null ) ) {
 				/* translators: %s: what was deleted, e.g. category “Promo”. */
-				$title = sprintf( __( 'Deleted %s', 'sitetwine' ), $label );
+				$title = sprintf( __( 'Deleted %s', 'hitchmcp' ), $label );
 			} else {
 				/* translators: %s: what was changed, e.g. category “Promo”. */
-				$title = sprintf( __( 'Changed %s', 'sitetwine' ), $label );
+				$title = sprintf( __( 'Changed %s', 'hitchmcp' ), $label );
 			}
 			return array(
 				'title'  => $title,
@@ -401,7 +401,7 @@ final class Describe {
 		return array(
 			'title'  => self::ability_label( $ability ),
 			/* translators: %d: number of things changed. */
-			'detail' => sprintf( _n( '%d thing changed', '%d things changed', max( 1, count( $rows ) ), 'sitetwine' ), max( 1, count( $rows ) ) ),
+			'detail' => sprintf( _n( '%d thing changed', '%d things changed', max( 1, count( $rows ) ), 'hitchmcp' ), max( 1, count( $rows ) ) ),
 			'icon'   => 'setting',
 			'object' => null,
 		);
@@ -440,11 +440,11 @@ final class Describe {
 				return array();
 			}
 			$after = array();
-			foreach ( \Sitetwine\JournalTypes::POST_FIELDS as $f ) {
+			foreach ( \HitchMCP\JournalTypes::POST_FIELDS as $f ) {
 				$after[ $f ] = $post->{$f};
 			}
 		}
-		foreach ( \Sitetwine\JournalTypes::POST_FIELDS as $f ) {
+		foreach ( \HitchMCP\JournalTypes::POST_FIELDS as $f ) {
 			if ( ! array_key_exists( $f, $before ) ) {
 				continue;
 			}
@@ -523,15 +523,15 @@ final class Describe {
 
 		if ( in_array( $status, array( 'error', 'denied' ), true ) ) {
 			if ( 'denied' === $status && '' === $detail ) {
-				$detail = __( 'This was turned off on your site. Nothing changed.', 'sitetwine' );
+				$detail = __( 'This was turned off on your site. Nothing changed.', 'hitchmcp' );
 			} elseif ( '' === $detail ) {
-				$detail = __( 'Something went wrong. Nothing changed.', 'sitetwine' );
+				$detail = __( 'Something went wrong. Nothing changed.', 'hitchmcp' );
 			} elseif ( ! preg_match( '/nothing (was )?changed/i', $detail ) ) {
-				$detail = rtrim( $detail, '. ' ) . '. ' . __( 'Nothing changed.', 'sitetwine' );
+				$detail = rtrim( $detail, '. ' ) . '. ' . __( 'Nothing changed.', 'hitchmcp' );
 			}
 			return array(
 				/* translators: 1: action, e.g. "update post", 2: quoted target (may be empty). */
-				'title'  => trim( sprintf( __( 'Tried to %1$s %2$s', 'sitetwine' ), $lc, $target ) ),
+				'title'  => trim( sprintf( __( 'Tried to %1$s %2$s', 'hitchmcp' ), $lc, $target ) ),
 				'detail' => $detail,
 				'icon'   => 'failed',
 				'kind'   => 'failed',
@@ -544,8 +544,8 @@ final class Describe {
 		if ( 'read' === ( $row['tier'] ?? '' ) ) {
 			return array(
 				/* translators: %s: tool name. */
-				'title'  => trim( sprintf( __( 'Looked at: %s', 'sitetwine' ), $label ) . ( $target ? ' ' . $target : '' ) ),
-				'detail' => __( 'Only read, nothing changed', 'sitetwine' ),
+				'title'  => trim( sprintf( __( 'Looked at: %s', 'hitchmcp' ), $label ) . ( $target ? ' ' . $target : '' ) ),
+				'detail' => __( 'Only read, nothing changed', 'hitchmcp' ),
 				'icon'   => 'read',
 				'kind'   => 'read',
 				'action' => $lc,
@@ -556,8 +556,8 @@ final class Describe {
 
 		return array(
 			/* translators: 1: quoted tool name, 2: plugin name. */
-			'title'  => sprintf( __( 'Ran %1$s from %2$s', 'sitetwine' ), self::quote( $label ), self::provider( $name ) ),
-			'detail' => __( 'Plugin tool, can’t be undone', 'sitetwine' ),
+			'title'  => sprintf( __( 'Ran %1$s from %2$s', 'hitchmcp' ), self::quote( $label ), self::provider( $name ) ),
+			'detail' => __( 'Plugin tool, can’t be undone', 'hitchmcp' ),
 			'icon'   => 'plugin',
 			'kind'   => 'no_undo',
 			'action' => $lc,

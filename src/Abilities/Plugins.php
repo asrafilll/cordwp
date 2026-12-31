@@ -2,17 +2,17 @@
 /**
  * Plugins: a read-only list with status and available updates.
  *
- * Sitetwine never installs, updates, deletes, activates or deactivates plugins:
+ * HitchMCP never installs, updates, deletes, activates or deactivates plugins:
  * that is remote administration, and it stays in wp-admin.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
-use Sitetwine\CoreTypes;
+use HitchMCP\CoreTypes;
 
 /**
  * Plugin abilities (read only).
@@ -22,9 +22,9 @@ final class Plugins {
 	/** Registers the abilities. */
 	public static function register(): void {
 		Registry::add(
-			'sitetwine/list-plugins',
-			__( 'List plugins', 'sitetwine' ),
-			__( 'List installed plugins: name, version, whether each is on, and whether an update is available.', 'sitetwine' ),
+			'hitchmcp/list-plugins',
+			__( 'List plugins', 'hitchmcp' ),
+			__( 'List installed plugins: name, version, whether each is on, and whether an update is available.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'status' => array(

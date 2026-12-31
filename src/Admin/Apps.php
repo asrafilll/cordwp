@@ -1,15 +1,15 @@
 <?php
 /**
- * Connected AI apps for the admin screens, from Sitetwine\OAuth\Connections.
+ * Connected AI apps for the admin screens, from HitchMCP\OAuth\Connections.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
-use Sitetwine\OAuth\Connections;
+use HitchMCP\OAuth\Connections;
 use WP_Error;
 
 /**
@@ -80,7 +80,7 @@ final class Apps {
 		}
 		return array(
 			'key'   => 'other',
-			'name'  => '' !== trim( $client_name ) ? $client_name : __( 'AI app', 'sitetwine' ),
+			'name'  => '' !== trim( $client_name ) ? $client_name : __( 'AI app', 'hitchmcp' ),
 			'color' => '#5B6170',
 		);
 	}
@@ -142,7 +142,7 @@ final class Apps {
 	public static function revoke( string $id ) {
 		$ok = Connections::revoke( $id );
 		self::flush();
-		return $ok ? true : new WP_Error( 'sitetwine_revoke_failed', __( 'Could not disconnect this app. It may already be gone.', 'sitetwine' ), array( 'status' => 404 ) );
+		return $ok ? true : new WP_Error( 'hitchmcp_revoke_failed', __( 'Could not disconnect this app. It may already be gone.', 'hitchmcp' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -154,7 +154,7 @@ final class Apps {
 		$res = Connections::create_key( $user_id, $label );
 		self::flush();
 		if ( ! empty( $res['error'] ) || '' === $res['id'] ) {
-			return new WP_Error( 'sitetwine_key_failed', (string) ( $res['error'] ?? __( 'Could not create the key.', 'sitetwine' ) ), array( 'status' => 400 ) );
+			return new WP_Error( 'hitchmcp_key_failed', (string) ( $res['error'] ?? __( 'Could not create the key.', 'hitchmcp' ) ), array( 'status' => 400 ) );
 		}
 		return array(
 			'password' => $res['password'],

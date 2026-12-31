@@ -2,16 +2,16 @@
 /**
  * Polylang pack.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Packs\PolylangPack;
+use HitchMCP\Packs\PolylangPack;
 
 /**
  * @group packs
- * @covers \Sitetwine\Packs\PolylangPack
+ * @covers \HitchMCP\Packs\PolylangPack
  */
 final class PolylangPackTest extends PackTestCase {
 
@@ -21,7 +21,7 @@ final class PolylangPackTest extends PackTestCase {
 
 	public function set_up(): void {
 		parent::set_up();
-		if ( ! SITETWINE_TESTS_PACK_PLUGINS ) {
+		if ( ! HITCHMCP_TESTS_PACK_PLUGINS ) {
 			return;
 		}
 		// Test setup only: Polylang's model creates the languages, as its settings screen does.
@@ -41,7 +41,7 @@ final class PolylangPackTest extends PackTestCase {
 
 	public function tear_down(): void {
 		parent::tear_down();
-		if ( SITETWINE_TESTS_PACK_PLUGINS ) {
+		if ( HITCHMCP_TESTS_PACK_PLUGINS ) {
 			PLL()->model->clean_languages_cache();
 		}
 	}
@@ -55,7 +55,7 @@ final class PolylangPackTest extends PackTestCase {
 	public function test_list_languages(): void {
 		$this->need_plugin();
 		$this->login( 'editor' );
-		$result = $this->run_ability( 'sitetwine/polylang-list-languages' );
+		$result = $this->run_ability( 'hitchmcp/polylang-list-languages' );
 		$this->assertEqualsCanonicalizing( array( 'en', 'fr', 'de' ), array_column( $result['languages'], 'slug' ) );
 		$this->assertContains( 'post', $result['translated_post_types'] );
 	}
@@ -67,7 +67,7 @@ final class PolylangPackTest extends PackTestCase {
 		wp_delete_object_term_relationships( $post, 'language' );
 
 		$preview = $this->run_ability(
-			'sitetwine/polylang-set-language',
+			'hitchmcp/polylang-set-language',
 			array(
 				'id'       => $post,
 				'language' => 'fr',
@@ -78,7 +78,7 @@ final class PolylangPackTest extends PackTestCase {
 		$this->assertSame( '', PolylangPack::post_language( $post ) );
 
 		$result = $this->run_ability(
-			'sitetwine/polylang-set-language',
+			'hitchmcp/polylang-set-language',
 			array(
 				'id'       => $post,
 				'language' => 'fr',
@@ -88,9 +88,9 @@ final class PolylangPackTest extends PackTestCase {
 		$this->assertSame( 'fr', PolylangPack::post_language( $post ) );
 
 		$this->assertErrorCode(
-			'sitetwine_bad_language',
+			'hitchmcp_bad_language',
 			$this->run_ability(
-				'sitetwine/polylang-set-language',
+				'hitchmcp/polylang-set-language',
 				array(
 					'id'       => $post,
 					'language' => 'xx',
@@ -128,7 +128,7 @@ final class PolylangPackTest extends PackTestCase {
 				'de' => $de,
 			)
 		);
-		$result = $this->run_ability( 'sitetwine/polylang-get-translations', array( 'id' => $en ) );
+		$result = $this->run_ability( 'hitchmcp/polylang-get-translations', array( 'id' => $en ) );
 		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
 		$translations = (array) $result['translations'];
 		$this->assertSame( 'My English post', $translations['en']['title'] );
@@ -152,9 +152,9 @@ final class PolylangPackTest extends PackTestCase {
 		);
 
 		$this->assertErrorCode(
-			'sitetwine_language_mismatch',
+			'hitchmcp_language_mismatch',
 			$this->run_ability(
-				'sitetwine/polylang-link-translations',
+				'hitchmcp/polylang-link-translations',
 				array(
 					'translations' => array(
 						'de' => $en,
@@ -165,7 +165,7 @@ final class PolylangPackTest extends PackTestCase {
 		);
 
 		$preview = $this->run_ability(
-			'sitetwine/polylang-link-translations',
+			'hitchmcp/polylang-link-translations',
 			array(
 				'translations' => array(
 					'en' => $en,
@@ -177,7 +177,7 @@ final class PolylangPackTest extends PackTestCase {
 		$this->assertSame( array( $de ), $preview['unlinked'] );
 
 		$result = $this->run_ability(
-			'sitetwine/polylang-link-translations',
+			'hitchmcp/polylang-link-translations',
 			array(
 				'translations' => array(
 					'en' => $en,
@@ -220,7 +220,7 @@ final class PolylangPackTest extends PackTestCase {
 		);
 
 		$result = $this->run_ability(
-			'sitetwine/polylang-create-translation',
+			'hitchmcp/polylang-create-translation',
 			array(
 				'id'       => $source,
 				'language' => 'fr',
@@ -235,9 +235,9 @@ final class PolylangPackTest extends PackTestCase {
 		$this->assertSame( $copy->ID, PolylangPack::group( $source )['fr'] );
 
 		$this->assertErrorCode(
-			'sitetwine_translation_exists',
+			'hitchmcp_translation_exists',
 			$this->run_ability(
-				'sitetwine/polylang-create-translation',
+				'hitchmcp/polylang-create-translation',
 				array(
 					'id'       => $source,
 					'language' => 'fr',
@@ -260,7 +260,7 @@ final class PolylangPackTest extends PackTestCase {
 		$this->login( 'author' );
 		$this->assertWPError(
 			$this->run_ability(
-				'sitetwine/polylang-link-translations',
+				'hitchmcp/polylang-link-translations',
 				array(
 					'translations' => array(
 						'en' => $a,
@@ -270,11 +270,11 @@ final class PolylangPackTest extends PackTestCase {
 			)
 		);
 		$this->login( 'subscriber' );
-		$this->assertWPError( $this->run_ability( 'sitetwine/polylang-list-languages' ) );
+		$this->assertWPError( $this->run_ability( 'hitchmcp/polylang-list-languages' ) );
 	}
 
 	public function test_undo_refuses_without_polylang(): void {
-		if ( SITETWINE_TESTS_PACK_PLUGINS ) {
+		if ( HITCHMCP_TESTS_PACK_PLUGINS ) {
 			$this->markTestSkipped( 'Runs only without the pack plugins.' );
 		}
 		$this->login( 'administrator' );

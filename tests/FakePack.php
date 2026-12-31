@@ -2,13 +2,13 @@
 /**
  * A third-party pack used by PacksTest.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Packs\BasePack;
-use Sitetwine\Packs\Support;
+use HitchMCP\Packs\BasePack;
+use HitchMCP\Packs\Support;
 
 /**
  * A minimal third-party pack, as documented in docs/architecture.md.

@@ -1,27 +1,27 @@
 <?php
 /**
- * Loads packs: built-in ones plus any added with the `sitetwine_packs` filter.
+ * Loads packs: built-in ones plus any added with the `hitchmcp_packs` filter.
  *
  * A pack's abilities are registered only when its plugin is detected and an
  * administrator has not turned the pack off (Settings::packs_disabled()). Each
- * active pack gets its own ability category, `sitetwine-pack-<id>`, so the
+ * active pack gets its own ability category, `hitchmcp-pack-<id>`, so the
  * admin screen and MCP discovery can group abilities by plugin.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Packs;
+namespace HitchMCP\Packs;
 
-use Sitetwine\Settings;
+use HitchMCP\Settings;
 
 /**
  * Pack registry and loader.
  */
 final class Packs {
 
-	public const CATEGORY_PREFIX = 'sitetwine-pack-';
+	public const CATEGORY_PREFIX = 'hitchmcp-pack-';
 
 	public const STATUS_ACTIVE        = 'active';
 	public const STATUS_NOT_INSTALLED = 'not_installed';
@@ -65,16 +65,16 @@ final class Packs {
 
 		/**
 		 * Filters the list of packs. Add your own with `$packs['my-pack'] = new My_Pack();`.
-		 * Each value must implement Sitetwine\Packs\Pack and its key should be its id.
+		 * Each value must implement HitchMCP\Packs\Pack and its key should be its id.
 		 *
 		 * @param array<string, Pack> $packs Packs by id.
 		 */
-		$list = apply_filters( 'sitetwine_packs', self::builtin() );
+		$list = apply_filters( 'hitchmcp_packs', self::builtin() );
 
 		$packs = array();
 		foreach ( is_array( $list ) ? $list : array() as $key => $pack ) {
 			if ( ! $pack instanceof Pack ) {
-				self::$errors[ (string) $key ] = 'Not a Sitetwine\Packs\Pack.';
+				self::$errors[ (string) $key ] = 'Not a HitchMCP\Packs\Pack.';
 				continue;
 			}
 			try {
@@ -170,7 +170,7 @@ final class Packs {
 				self::category( $id ),
 				array(
 					/* translators: %s: plugin name, like Yoast SEO. */
-					'label'       => sprintf( __( '%s (Sitetwine pack)', 'sitetwine' ), $pack->label() ),
+					'label'       => sprintf( __( '%s (HitchMCP pack)', 'hitchmcp' ), $pack->label() ),
 					'description' => $pack->description(),
 				)
 			);
@@ -216,7 +216,7 @@ final class Packs {
 					'public' => true,
 					'type'   => 'tool',
 				),
-				'sitetwine'    => array( 'pack' => $pack->id() ),
+				'hitchmcp'     => array( 'pack' => $pack->id() ),
 			)
 		);
 		$args['category'] = self::category( $pack->id() );

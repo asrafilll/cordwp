@@ -64,7 +64,7 @@ function Todo( { todo, onAction, onDismiss, busy } ) {
 						className="rounded text-13 font-medium text-ink3 hover:text-ink"
 						onClick={ () => onDismiss( todo ) }
 					>
-						{ __( 'Dismiss', 'sitetwine' ) }
+						{ __( 'Dismiss', 'hitchmcp' ) }
 					</button>
 				) }
 			</div>
@@ -80,7 +80,7 @@ export function LatestRow( { item, onUndo } ) {
 			<a
 				href={ href( `/activity/${ item.id }` ) }
 				className={ cn(
-					'sitetwine-focus-inset min-w-0 flex-1 truncate text-14 font-medium after:absolute after:inset-0 after:content-[""]',
+					'hitchmcp-focus-inset min-w-0 flex-1 truncate text-14 font-medium after:absolute after:inset-0 after:content-[""]',
 					muted ? 'text-ink3 line-through' : 'text-ink'
 				) }
 				title={ item.title }
@@ -103,7 +103,7 @@ function HomeSkeleton() {
 		<div
 			className="flex flex-col gap-7"
 			aria-busy="true"
-			aria-label={ __( 'Loading', 'sitetwine' ) }
+			aria-label={ __( 'Loading', 'hitchmcp' ) }
 		>
 			<Skeleton className="h-6 w-32" />
 			<Card className="flex items-center gap-4 px-5 py-4">
@@ -156,12 +156,12 @@ export default function Home() {
 				  } ).then( () => {
 						setEnabled( true );
 						notify.success(
-							__( 'AI access is back on.', 'sitetwine' )
+							__( 'AI access is back on.', 'hitchmcp' )
 						);
 				  } )
 				: api( `/health/fix/${ a.id }`, { method: 'POST' } ).then( () =>
 						notify.success(
-							__( 'Fixed. AI apps can sign in now.', 'sitetwine' )
+							__( 'Fixed. AI apps can sign in now.', 'hitchmcp' )
 						)
 				  );
 		req.then( () => reload( { quiet: true } ) )
@@ -176,7 +176,7 @@ export default function Home() {
 		} ) );
 		api( `/todos/${ todo.id }/dismiss`, { method: 'POST' } )
 			.then( () =>
-				notify.success( __( 'Hidden from Needs you.', 'sitetwine' ) )
+				notify.success( __( 'Hidden from Needs you.', 'hitchmcp' ) )
 			)
 			.catch( ( e ) => {
 				notify.error( errorMessage( e ) );
@@ -207,14 +207,14 @@ export default function Home() {
 		<div className="flex flex-col gap-7 px-10 py-7 max-md:px-4 max-md:py-5">
 			<section
 				className="flex flex-col gap-7"
-				aria-labelledby="sitetwine-needs-you"
+				aria-labelledby="hitchmcp-needs-you"
 			>
 				<div className="flex items-center gap-2.5">
 					<h2
-						id="sitetwine-needs-you"
+						id="hitchmcp-needs-you"
 						className="font-display text-18 font-bold text-ink"
 					>
-						{ __( 'Needs you', 'sitetwine' ) }
+						{ __( 'Needs you', 'hitchmcp' ) }
 					</h2>
 					{ todos.length > 0 && (
 						<span
@@ -222,7 +222,7 @@ export default function Home() {
 							aria-label={ sprintf(
 								/* translators: %d: count. */ __(
 									'%d things',
-									'sitetwine'
+									'hitchmcp'
 								),
 								todos.length
 							) }
@@ -255,7 +255,7 @@ export default function Home() {
 							/>
 						</span>
 						<p className="text-14 font-medium text-ink2">
-							{ __( 'Nothing needs you right now.', 'sitetwine' ) }
+							{ __( 'Nothing needs you right now.', 'hitchmcp' ) }
 						</p>
 					</Card>
 				) }
@@ -263,21 +263,21 @@ export default function Home() {
 
 			<section
 				className="flex flex-col gap-7"
-				aria-labelledby="sitetwine-latest"
+				aria-labelledby="hitchmcp-latest"
 			>
 				<div className="flex items-center gap-2.5">
 					<h2
-						id="sitetwine-latest"
+						id="hitchmcp-latest"
 						className="flex-1 font-display text-18 font-bold text-ink"
 					>
-						{ __( 'Latest activity', 'sitetwine' ) }
+						{ __( 'Latest activity', 'hitchmcp' ) }
 					</h2>
 					{ latest.length > 0 && (
 						<a
 							href={ href( '/activity' ) }
 							className="inline-flex items-center gap-1 text-13 font-semibold text-accent hover:text-accent-ink"
 						>
-							{ __( 'See all activity', 'sitetwine' ) }
+							{ __( 'See all activity', 'hitchmcp' ) }
 							<ArrowRight
 								className="h-3.5 w-3.5"
 								aria-hidden="true"
@@ -299,21 +299,21 @@ export default function Home() {
 					<div className="">
 						<EmptyState
 							icon={ History }
-							title={ __( 'No changes yet', 'sitetwine' ) }
+							title={ __( 'No changes yet', 'hitchmcp' ) }
 							action={
 								user.canConnect && (
 									<Button
 										variant="primary"
 										onClick={ () => navigate( '/connect' ) }
 									>
-										{ __( 'Connect an AI app', 'sitetwine' ) }
+										{ __( 'Connect an AI app', 'hitchmcp' ) }
 									</Button>
 								)
 							}
 						>
 							{ __(
 								'When an AI app edits a post, uploads an image or changes a setting, you’ll see it here with a button to undo it.',
-								'sitetwine'
+								'hitchmcp'
 							) }
 						</EmptyState>
 					</div>

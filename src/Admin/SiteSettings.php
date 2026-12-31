@@ -2,30 +2,30 @@
 /**
  * Settings screen values, stored as plain options so WP-CLI can manage them too.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Admin;
+namespace HitchMCP\Admin;
 
-use Sitetwine\Install;
-use Sitetwine\Packs\Packs;
-use Sitetwine\Settings;
+use HitchMCP\Install;
+use HitchMCP\Packs\Packs;
+use HitchMCP\Settings;
 use WP_Error;
 
 final class SiteSettings {
 
 	/** Screen field => option name. Values are cleaned by Settings::sanitize() on save. */
 	private const FIELDS = array(
-		'enabled'        => 'sitetwine_enabled',
-		'connect_role'   => 'sitetwine_connect_role',
-		'history_days'   => 'sitetwine_history_days',
-		'show_reads'     => 'sitetwine_show_reads',
-		'weekly_email'   => 'sitetwine_weekly_email',
-		'dev_log'        => 'sitetwine_dev_log',
-		'remove_data'    => 'sitetwine_remove_data',
-		'packs_disabled' => 'sitetwine_packs_disabled',
+		'enabled'        => 'hitchmcp_enabled',
+		'connect_role'   => 'hitchmcp_connect_role',
+		'history_days'   => 'hitchmcp_history_days',
+		'show_reads'     => 'hitchmcp_show_reads',
+		'weekly_email'   => 'hitchmcp_weekly_email',
+		'dev_log'        => 'hitchmcp_dev_log',
+		'remove_data'    => 'hitchmcp_remove_data',
+		'packs_disabled' => 'hitchmcp_packs_disabled',
 	);
 
 	/** History lengths offered on the History tab, in days. */
@@ -55,7 +55,7 @@ final class SiteSettings {
 				'size'  => size_format( max( 0, $storage['bytes'] ), 0 ),
 			),
 			'packs'    => self::packs(),
-			'mcp_url'  => rest_url( 'mcp/sitetwine' ),
+			'mcp_url'  => rest_url( 'mcp/hitchmcp' ),
 		);
 	}
 
@@ -67,10 +67,10 @@ final class SiteSettings {
 	 */
 	public static function update( array $values ) {
 		if ( isset( $values['connect_role'] ) && ! in_array( $values['connect_role'], Settings::CONNECT_ROLES, true ) ) {
-			return new WP_Error( 'sitetwine_bad_value', __( 'Pick Administrators, or Administrators and Editors.', 'sitetwine' ), array( 'status' => 400 ) );
+			return new WP_Error( 'hitchmcp_bad_value', __( 'Pick Administrators, or Administrators and Editors.', 'hitchmcp' ), array( 'status' => 400 ) );
 		}
 		if ( isset( $values['history_days'] ) && ! in_array( (int) $values['history_days'], self::HISTORY_DAYS, true ) ) {
-			return new WP_Error( 'sitetwine_bad_value', __( 'Pick one of the history lengths in the list.', 'sitetwine' ), array( 'status' => 400 ) );
+			return new WP_Error( 'hitchmcp_bad_value', __( 'Pick one of the history lengths in the list.', 'hitchmcp' ), array( 'status' => 400 ) );
 		}
 		foreach ( $values as $field => $value ) {
 			if ( ! isset( self::FIELDS[ $field ] ) ) {
@@ -123,8 +123,8 @@ final class SiteSettings {
 		$settings = self::get();
 		unset( $settings['remove_data'] );
 		return array(
-			'plugin'      => 'sitetwine',
-			'version'     => defined( 'SITETWINE_VERSION' ) ? SITETWINE_VERSION : '',
+			'plugin'      => 'hitchmcp',
+			'version'     => defined( 'HITCHMCP_VERSION' ) ? HITCHMCP_VERSION : '',
 			'exported_at' => gmdate( 'c' ),
 			'settings'    => $settings + array( 'disabled_abilities' => Settings::disabled_abilities() ),
 		);
@@ -135,8 +135,8 @@ final class SiteSettings {
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public static function import( array $data ) {
-		if ( 'sitetwine' !== ( $data['plugin'] ?? '' ) || ! is_array( $data['settings'] ?? null ) ) {
-			return new WP_Error( 'sitetwine_bad_file', __( 'This isn’t a Sitetwine settings file.', 'sitetwine' ), array( 'status' => 400 ) );
+		if ( 'hitchmcp' !== ( $data['plugin'] ?? '' ) || ! is_array( $data['settings'] ?? null ) ) {
+			return new WP_Error( 'hitchmcp_bad_file', __( 'This isn’t a HitchMCP settings file.', 'hitchmcp' ), array( 'status' => 400 ) );
 		}
 		$settings = $data['settings'];
 		unset( $settings['remove_data'] );
@@ -145,7 +145,7 @@ final class SiteSettings {
 			return $result;
 		}
 		if ( isset( $settings['disabled_abilities'] ) && is_array( $settings['disabled_abilities'] ) ) {
-			update_option( 'sitetwine_disabled_abilities', array_values( array_map( 'strval', $settings['disabled_abilities'] ) ) );
+			update_option( 'hitchmcp_disabled_abilities', array_values( array_map( 'strval', $settings['disabled_abilities'] ) ) );
 		}
 		return self::get();
 	}

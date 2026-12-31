@@ -2,17 +2,17 @@
 /**
  * Activity log: statuses, nested calls, denials, redaction, truncation.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Audit;
-use Sitetwine\Journal;
+use HitchMCP\Audit;
+use HitchMCP\Journal;
 
 /**
- * @covers \Sitetwine\Audit
- * @covers \Sitetwine\Gate
+ * @covers \HitchMCP\Audit
+ * @covers \HitchMCP\Gate
  */
 final class AuditTest extends TestCase {
 
@@ -22,16 +22,16 @@ final class AuditTest extends TestCase {
 	}
 
 	public function test_success_is_done(): void {
-		$this->run_ability( 'sitetwine/site-info' );
-		$rows = $this->audit_rows( 'sitetwine/site-info' );
+		$this->run_ability( 'hitchmcp/site-info' );
+		$rows = $this->audit_rows( 'hitchmcp/site-info' );
 		$this->assertCount( 1, $rows );
 		$this->assertSame( 'done', $rows[0]['status'] );
 		$this->assertSame( 'read', $rows[0]['tier'] );
 	}
 
 	public function test_wp_error_result_is_error(): void {
-		$this->assertWPError( $this->run_ability( 'sitetwine-test/fail' ) );
-		$rows = $this->audit_rows( 'sitetwine-test/fail' );
+		$this->assertWPError( $this->run_ability( 'hitchmcp-test/fail' ) );
+		$rows = $this->audit_rows( 'hitchmcp-test/fail' );
 		$this->assertSame( 'error', $rows[0]['status'] );
 		$this->assertSame( 'Inner failure ✓', $rows[0]['detail'] );
 	}
@@ -39,71 +39,71 @@ final class AuditTest extends TestCase {
 	public function test_exception_is_error(): void {
 		// WordPress 6.9 and 7.0 let the exception through; 7.1+ catch it and return a WP_Error.
 		try {
-			$result = $this->run_ability( 'sitetwine-test/throw' );
+			$result = $this->run_ability( 'hitchmcp-test/throw' );
 			$this->assertWPError( $result );
 			$this->assertStringContainsString( 'Boom', $result->get_error_message() );
 		} catch ( \RuntimeException $e ) {
 			$this->assertSame( 'Boom', $e->getMessage() );
 		}
-		$rows = $this->audit_rows( 'sitetwine-test/throw' );
+		$rows = $this->audit_rows( 'hitchmcp-test/throw' );
 		$this->assertSame( 'error', $rows[0]['status'] );
 		$this->assertSame( 'Boom', $rows[0]['detail'] );
 	}
 
 	public function test_nested_calls_keep_the_stack_in_sync(): void {
-		$this->assertSame( array( 'ok' => true ), $this->run_ability( 'sitetwine-test/outer' ) );
-		$this->assertSame( 'done', $this->audit_rows( 'sitetwine-test/outer' )[0]['status'] );
-		$this->assertSame( 'error', $this->audit_rows( 'sitetwine-test/fail' )[0]['status'] );
+		$this->assertSame( array( 'ok' => true ), $this->run_ability( 'hitchmcp-test/outer' ) );
+		$this->assertSame( 'done', $this->audit_rows( 'hitchmcp-test/outer' )[0]['status'] );
+		$this->assertSame( 'error', $this->audit_rows( 'hitchmcp-test/fail' )[0]['status'] );
 
 		// The next call is not mixed up with the earlier ones.
-		$this->run_ability( 'sitetwine/site-info' );
-		$this->assertSame( 'done', $this->audit_rows( 'sitetwine/site-info' )[0]['status'] );
+		$this->run_ability( 'hitchmcp/site-info' );
+		$this->assertSame( 'done', $this->audit_rows( 'hitchmcp/site-info' )[0]['status'] );
 	}
 
 	public function test_denial_logged_once_and_permission_check_has_no_side_effects(): void {
-		update_option( 'sitetwine_disabled_abilities', array( 'sitetwine/site-info' ) );
-		$ability = wp_get_ability( 'sitetwine/site-info' );
+		update_option( 'hitchmcp_disabled_abilities', array( 'hitchmcp/site-info' ) );
+		$ability = wp_get_ability( 'hitchmcp/site-info' );
 
 		$this->assertWPError( $ability->check_permissions() );
 		$this->assertWPError( $ability->check_permissions() );
-		$this->assertSame( array(), $this->audit_rows( 'sitetwine/site-info' ), 'permission callback wrote nothing' );
+		$this->assertSame( array(), $this->audit_rows( 'hitchmcp/site-info' ), 'permission callback wrote nothing' );
 
 		$this->setExpectedIncorrectUsage( 'WP_Ability::execute' );
 		$this->assertWPError( $ability->execute() );
 		Audit::flush_denials();
 		Audit::flush_denials();
-		$rows = $this->audit_rows( 'sitetwine/site-info' );
+		$rows = $this->audit_rows( 'hitchmcp/site-info' );
 		$this->assertCount( 1, $rows );
 		$this->assertSame( 'denied', $rows[0]['status'] );
 	}
 
 	public function test_open_calls_are_closed_by_tool_result_and_shutdown(): void {
 		Audit::tool_start( array() );
-		Audit::before( 'sitetwine/site-info', array() );
+		Audit::before( 'hitchmcp/site-info', array() );
 		Audit::tool_result( new \WP_Error( 'x', 'Tool broke' ) );
-		$rows = $this->audit_rows( 'sitetwine/site-info' );
+		$rows = $this->audit_rows( 'hitchmcp/site-info' );
 		$this->assertSame( 'error', $rows[0]['status'] );
 		$this->assertSame( 'Tool broke', $rows[0]['detail'] );
 
-		Audit::before( 'sitetwine/list-posts', array() );
+		Audit::before( 'hitchmcp/list-posts', array() );
 		Audit::shutdown();
-		$this->assertSame( 'error', $this->audit_rows( 'sitetwine/list-posts' )[0]['status'] );
+		$this->assertSame( 'error', $this->audit_rows( 'hitchmcp/list-posts' )[0]['status'] );
 	}
 
 	public function test_not_logged_for_people_in_wp_admin(): void {
-		remove_filter( 'sitetwine_is_agent_request', '__return_true' );
-		$this->run_ability( 'sitetwine/site-info' );
-		$this->assertSame( array(), $this->audit_rows( 'sitetwine/site-info' ) );
+		remove_filter( 'hitchmcp_is_agent_request', '__return_true' );
+		$this->run_ability( 'hitchmcp/site-info' );
+		$this->assertSame( array(), $this->audit_rows( 'hitchmcp/site-info' ) );
 	}
 
 	public function test_client_name_is_recorded(): void {
 		$client = static fn(): string => 'Claude Desktop';
-		add_filter( 'sitetwine_audit_client', $client );
-		$this->run_ability( 'sitetwine/site-info' );
-		$result = $this->run_ability( 'sitetwine/create-post', array( 'title' => 'From Claude' ) );
-		remove_filter( 'sitetwine_audit_client', $client );
+		add_filter( 'hitchmcp_audit_client', $client );
+		$this->run_ability( 'hitchmcp/site-info' );
+		$result = $this->run_ability( 'hitchmcp/create-post', array( 'title' => 'From Claude' ) );
+		remove_filter( 'hitchmcp_audit_client', $client );
 
-		$this->assertSame( 'Claude Desktop', $this->audit_rows( 'sitetwine/site-info' )[0]['client'] );
+		$this->assertSame( 'Claude Desktop', $this->audit_rows( 'hitchmcp/site-info' )[0]['client'] );
 		$this->assertSame( 'Claude Desktop', Journal::get( $result['change_id'] )['client'] );
 		$this->assertSame( 1, Journal::recent( array( 'client' => 'Claude Desktop' ) )['total'] );
 		$this->assertSame(
@@ -111,25 +111,25 @@ final class AuditTest extends TestCase {
 			Audit::recent(
 				array(
 					'client'  => 'Claude Desktop',
-					'ability' => 'sitetwine/site-info',
+					'ability' => 'hitchmcp/site-info',
 				)
 			)['total']
 		);
 	}
 
 	public function test_recent_and_failures(): void {
-		$this->run_ability( 'sitetwine/site-info' );
-		$this->run_ability( 'sitetwine-test/fail' );
+		$this->run_ability( 'hitchmcp/site-info' );
+		$this->run_ability( 'hitchmcp-test/fail' );
 
 		$errors = Audit::recent( array( 'status' => 'error' ) );
 		$this->assertSame( 1, $errors['total'] );
-		$this->assertSame( 'sitetwine-test/fail', $errors['items'][0]['ability'] );
+		$this->assertSame( 'hitchmcp-test/fail', $errors['items'][0]['ability'] );
 
 		$writes = Audit::recent( array( 'hide_reads' => true ) );
-		$this->assertNotContains( 'sitetwine/site-info', array_column( $writes['items'], 'ability' ) );
+		$this->assertNotContains( 'hitchmcp/site-info', array_column( $writes['items'], 'ability' ) );
 
 		$failures = Audit::failures( time() - HOUR_IN_SECONDS );
-		$this->assertSame( array( 'sitetwine-test/fail' ), array_column( $failures, 'ability' ) );
+		$this->assertSame( array( 'hitchmcp-test/fail' ), array_column( $failures, 'ability' ) );
 		$this->assertSame( array(), Audit::failures( time() + HOUR_IN_SECONDS ) );
 	}
 

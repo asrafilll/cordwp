@@ -1,23 +1,23 @@
 <?php
 /**
- * sitetwine/list-changes and sitetwine/undo.
+ * hitchmcp/list-changes and hitchmcp/undo.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Abilities;
+namespace HitchMCP\Abilities;
 
-use Sitetwine\Journal;
+use HitchMCP\Journal;
 
 final class Changes {
 
 	public static function register(): void {
 		Registry::add(
-			'sitetwine/list-changes',
-			__( 'List changes', 'sitetwine' ),
-			__( 'Recent changes made through Sitetwine, newest first, each with a change_id you can pass to sitetwine/undo.', 'sitetwine' ),
+			'hitchmcp/list-changes',
+			__( 'List changes', 'hitchmcp' ),
+			__( 'Recent changes made through HitchMCP, newest first, each with a change_id you can pass to hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'limit' => array(
@@ -37,9 +37,9 @@ final class Changes {
 		);
 
 		Registry::add(
-			'sitetwine/undo',
-			__( 'Undo change', 'sitetwine' ),
-			__( 'Revert one change by change_id: restores earlier values and moves created posts to the trash. Refuses if things changed since (pass force or only). Returns redo_id; undo that to redo.', 'sitetwine' ),
+			'hitchmcp/undo',
+			__( 'Undo change', 'hitchmcp' ),
+			__( 'Revert one change by change_id: restores earlier values and moves created posts to the trash. Refuses if things changed since (pass force or only). Returns redo_id; undo that to redo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'change_id' => array(

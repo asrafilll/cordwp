@@ -2,21 +2,21 @@
 /**
  * Health check: a site that cannot call itself is "not checked", never a scary failure.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Health\Checks;
+use HitchMCP\Health\Checks;
 
 /**
- * @covers \Sitetwine\Health\Checks
+ * @covers \HitchMCP\Health\Checks
  */
 final class HealthChecksTest extends TestCase {
 
 	public function tear_down(): void {
 		remove_all_filters( 'pre_http_request' );
-		delete_transient( 'sitetwine_health' );
+		delete_transient( 'hitchmcp_health' );
 		parent::tear_down();
 	}
 

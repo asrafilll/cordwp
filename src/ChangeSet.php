@@ -6,12 +6,12 @@
  * *_created() method right after creating one. Recording the same object twice
  * keeps the first (oldest) state.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine;
+namespace HitchMCP;
 
 /**
  * Collects before-states in memory; Journal::write() stores them on commit.

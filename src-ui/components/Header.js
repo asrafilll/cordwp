@@ -37,8 +37,8 @@ export function StatusPill() {
 				aria-hidden="true"
 			/>
 			{ enabled
-				? __( 'AI access on', 'sitetwine' )
-				: __( 'AI access paused', 'sitetwine' ) }
+				? __( 'AI access on', 'hitchmcp' )
+				: __( 'AI access paused', 'hitchmcp' ) }
 		</span>
 	);
 }
@@ -48,19 +48,19 @@ export function Header() {
 	const user = boot().user || {};
 	const current = path.startsWith( '/health' ) ? '/' : section( path );
 	const tabs = [
-		{ to: '/', label: __( 'Home', 'sitetwine' ) },
-		{ to: '/activity', label: __( 'Activity', 'sitetwine' ) },
+		{ to: '/', label: __( 'Home', 'hitchmcp' ) },
+		{ to: '/activity', label: __( 'Activity', 'hitchmcp' ) },
 		user.isAdmin && {
 			to: '/abilities',
-			label: __( 'Abilities', 'sitetwine' ),
+			label: __( 'Abilities', 'hitchmcp' ),
 		},
 		user.isAdmin && {
 			to: '/apps',
-			label: __( 'Connected apps', 'sitetwine' ),
+			label: __( 'Connected apps', 'hitchmcp' ),
 		},
 		user.isAdmin && {
 			to: '/settings',
-			label: __( 'Settings', 'sitetwine' ),
+			label: __( 'Settings', 'hitchmcp' ),
 		},
 	].filter( Boolean );
 
@@ -69,13 +69,13 @@ export function Header() {
 			<div className="flex items-center gap-3">
 				<BrandMark />
 				<span className="font-display text-17 font-bold text-ink">
-					{ __( 'Sitetwine', 'sitetwine' ) }
+					{ __( 'HitchMCP', 'hitchmcp' ) }
 				</span>
 				<span className="flex-1" />
 				<StatusPill />
 			</div>
 			<nav
-				aria-label={ __( 'Sitetwine sections', 'sitetwine' ) }
+				aria-label={ __( 'HitchMCP sections', 'hitchmcp' ) }
 				className="-mb-px flex gap-7 overflow-x-auto"
 			>
 				{ tabs.map( ( t ) => {
@@ -86,7 +86,7 @@ export function Header() {
 							href={ href( t.to ) }
 							aria-current={ active ? 'page' : undefined }
 							className={ cn(
-								'sitetwine-focus-inset whitespace-nowrap border-b-2 pb-2.5 text-14 transition-colors',
+								'hitchmcp-focus-inset whitespace-nowrap border-b-2 pb-2.5 text-14 transition-colors',
 								active
 									? 'border-accent font-semibold text-ink'
 									: 'border-transparent font-medium text-ink2 hover:text-ink'

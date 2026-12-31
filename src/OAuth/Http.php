@@ -2,12 +2,12 @@
 /**
  * HTTP helpers: CORS for browser-based MCP clients, OAuth-shaped JSON responses.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\OAuth;
+namespace HitchMCP\OAuth;
 
 use WP_REST_Response;
 
@@ -65,6 +65,6 @@ final class Http {
 	/** Remote address, used only as a hashed rate-limit key. */
 	public static function client_ip(): string {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		return (string) apply_filters( 'sitetwine_oauth_client_ip', $ip );
+		return (string) apply_filters( 'hitchmcp_oauth_client_ip', $ip );
 	}
 }

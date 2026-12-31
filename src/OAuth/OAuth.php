@@ -6,16 +6,16 @@
  * Spec basis: MCP authorization (2025-06-18), RFC 9728, 8414, 7591, 7636 (S256
  * only), 8707, 7009, and Client ID Metadata Documents.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\OAuth;
+namespace HitchMCP\OAuth;
 
 final class OAuth {
 
-	public const CRON = 'sitetwine_oauth_cleanup';
+	public const CRON = 'hitchmcp_oauth_cleanup';
 
 	public static function register(): void {
 		Schema::maybe_upgrade();
@@ -43,6 +43,6 @@ final class OAuth {
 	/** Plugin deactivation: stop the cleanup job and remove the .htaccess fix. */
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( self::CRON );
-		\Sitetwine\Health\Checks::unfix( 'authorization_header' );
+		\HitchMCP\Health\Checks::unfix( 'authorization_header' );
 	}
 }

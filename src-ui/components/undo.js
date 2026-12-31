@@ -13,11 +13,11 @@ import { Button } from './ui/button';
  * @param supportsRedo
  */
 export function undoSentence( item, supportsRedo ) {
-	const app = item.app?.name || __( 'the AI app', 'sitetwine' );
+	const app = item.app?.name || __( 'the AI app', 'hitchmcp' );
 	if ( item.is_undo ) {
 		return __(
 			'The change that was undone is made again, the way the AI app first made it.',
-			'sitetwine'
+			'hitchmcp'
 		);
 	}
 	const obj = item.object;
@@ -26,7 +26,7 @@ export function undoSentence( item, supportsRedo ) {
 		text = sprintf(
 			/* translators: 1: post type, 2: title. */ __(
 				'The %1$s “%2$s” moves to the trash. You can restore it from the trash later.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			obj.type,
 			obj.title
@@ -35,7 +35,7 @@ export function undoSentence( item, supportsRedo ) {
 		text = sprintf(
 			/* translators: 1: post type, 2: title, 3: app name, 4: time. */ __(
 				'The %1$s “%2$s” goes back to how it was before %3$s edited it at %4$s.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			obj.type,
 			obj.title,
@@ -46,14 +46,14 @@ export function undoSentence( item, supportsRedo ) {
 		text = sprintf(
 			/* translators: 1: app name, 2: time. */ __(
 				'This goes back to how it was before %1$s changed it at %2$s.',
-				'sitetwine'
+				'hitchmcp'
 			),
 			app,
 			item.when
 		);
 	}
 	if ( supportsRedo ) {
-		text += ' ' + __( 'You can redo it later from Activity.', 'sitetwine' );
+		text += ' ' + __( 'You can redo it later from Activity.', 'hitchmcp' );
 	}
 	return text;
 }
@@ -76,7 +76,7 @@ export function useUndo( { onChanged, supportsRedo } ) {
 			data: { redo_id: redoId },
 		} )
 			.then( () => {
-				notify.success( __( 'Change redone.', 'sitetwine' ) );
+				notify.success( __( 'Change redone.', 'hitchmcp' ) );
 				onChanged?.();
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) );
@@ -90,18 +90,18 @@ export function useUndo( { onChanged, supportsRedo } ) {
 			.then( ( res ) => {
 				const title = res?.title || target.object?.title;
 				const message = target.is_undo
-					? __( 'Change redone.', 'sitetwine' )
+					? __( 'Change redone.', 'hitchmcp' )
 					: title
 					? /* translators: %s: title. */ sprintf(
-							__( 'Change undone. “%s” is restored.', 'sitetwine' ),
+							__( 'Change undone. “%s” is restored.', 'hitchmcp' ),
 							title
 					  )
-					: __( 'Change undone.', 'sitetwine' );
+					: __( 'Change undone.', 'hitchmcp' );
 				notify.success(
 					message,
 					res?.redo_id && ! target.is_undo
 						? {
-								label: __( 'Redo', 'sitetwine' ),
+								label: __( 'Redo', 'hitchmcp' ),
 								onClick: () => redo( target.id, res.redo_id ),
 						  }
 						: undefined
@@ -112,11 +112,11 @@ export function useUndo( { onChanged, supportsRedo } ) {
 			} )
 			.catch( ( e ) => {
 				setItem( null );
-				if ( e?.code === 'sitetwine_conflict' ) {
+				if ( e?.code === 'hitchmcp_conflict' ) {
 					notify.error(
 						__(
 							'Someone edited this after the AI app. Check what changed before you undo.',
-							'sitetwine'
+							'hitchmcp'
 						)
 					);
 					navigate( `/activity/${ target.id }` );
@@ -133,13 +133,13 @@ export function useUndo( { onChanged, supportsRedo } ) {
 			onOpenChange={ ( v ) => ! v && setItem( null ) }
 			title={
 				item?.is_undo
-					? __( 'Redo this change?', 'sitetwine' )
-					: __( 'Undo this change?', 'sitetwine' )
+					? __( 'Redo this change?', 'hitchmcp' )
+					: __( 'Undo this change?', 'hitchmcp' )
 			}
 			confirmLabel={
 				item?.is_undo
-					? __( 'Redo change', 'sitetwine' )
-					: __( 'Undo change', 'sitetwine' )
+					? __( 'Redo change', 'hitchmcp' )
+					: __( 'Undo change', 'hitchmcp' )
 			}
 			busy={ busy }
 			onConfirm={ () => run( item ) }
@@ -160,20 +160,20 @@ export function useUndo( { onChanged, supportsRedo } ) {
  */
 export function RowAction( { item, onUndo, failedTone = 'neutral' } ) {
 	if ( item.kind === 'failed' ) {
-		return <Badge tone={ failedTone }>{ __( 'Failed', 'sitetwine' ) }</Badge>;
+		return <Badge tone={ failedTone }>{ __( 'Failed', 'hitchmcp' ) }</Badge>;
 	}
 	if ( item.kind === 'no_undo' ) {
-		return <Badge>{ __( 'No undo', 'sitetwine' ) }</Badge>;
+		return <Badge>{ __( 'No undo', 'hitchmcp' ) }</Badge>;
 	}
 	if ( item.kind === 'read' ) {
-		return <Badge>{ __( 'Read', 'sitetwine' ) }</Badge>;
+		return <Badge>{ __( 'Read', 'hitchmcp' ) }</Badge>;
 	}
 	if ( item.undone ) {
 		return (
 			<Badge>
 				{ item.is_undo
-					? __( 'Redone', 'sitetwine' )
-					: __( 'Undone', 'sitetwine' ) }
+					? __( 'Redone', 'hitchmcp' )
+					: __( 'Undone', 'hitchmcp' ) }
 			</Badge>
 		);
 	}
@@ -194,20 +194,20 @@ export function RowAction( { item, onUndo, failedTone = 'neutral' } ) {
 					? sprintf(
 							/* translators: %s: change title. */ __(
 								'Redo: %s',
-								'sitetwine'
+								'hitchmcp'
 							),
 							item.title
 					  )
 					: sprintf(
 							/* translators: %s: change title. */ __(
 								'Undo: %s',
-								'sitetwine'
+								'hitchmcp'
 							),
 							item.title
 					  )
 			}
 		>
-			{ item.is_undo ? __( 'Redo', 'sitetwine' ) : __( 'Undo', 'sitetwine' ) }
+			{ item.is_undo ? __( 'Redo', 'hitchmcp' ) : __( 'Undo', 'hitchmcp' ) }
 		</Button>
 	);
 }

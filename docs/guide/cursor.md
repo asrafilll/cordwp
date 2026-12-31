@@ -2,15 +2,15 @@
 
 ## Connect with your site address
 
-1. In WordPress, go to **Sitetwine → Connect an AI → Cursor** and copy your site's MCP address.
+1. In WordPress, go to **HitchMCP → Connect an AI → Cursor** and copy your site's MCP address.
 2. In Cursor, open **Cursor Settings** and go to the MCP section. Choose to add a new MCP server. Cursor opens its `mcp.json` file.
 3. Add your site:
 
    ```json
    {
      "mcpServers": {
-       "sitetwine": {
-         "url": "https://example.com/wp-json/mcp/sitetwine"
+       "hitchmcp": {
+         "url": "https://example.com/wp-json/mcp/hitchmcp"
        }
      }
    }
@@ -31,11 +31,11 @@ Create an application password first, see [Connect with a key](getting-started.m
 ```json
 {
   "mcpServers": {
-    "sitetwine": {
+    "hitchmcp": {
       "command": "npx",
       "args": ["-y", "@automattic/mcp-wordpress-remote@0.5"],
       "env": {
-        "WP_API_URL": "https://example.com/wp-json/mcp/sitetwine",
+        "WP_API_URL": "https://example.com/wp-json/mcp/hitchmcp",
         "WP_API_USERNAME": "your-username",
         "WP_API_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx"
       }

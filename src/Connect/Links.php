@@ -5,12 +5,12 @@
  * One-click links are only offered where the app documents a handler for them.
  * Everything else gets a config snippet and short steps.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Connect;
+namespace HitchMCP\Connect;
 
 final class Links {
 
@@ -37,9 +37,9 @@ final class Links {
 				'url'    => 'https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=' . rawurlencode( $name ) . '&connectorUrl=' . rawurlencode( $mcp_url ),
 				'config' => $mcp_url,
 				'steps'  => array(
-					__( 'Press Add to Claude. Claude opens with your site’s name and link filled in.', 'sitetwine' ),
-					__( 'Check it and press Add.', 'sitetwine' ),
-					__( 'Your site opens. Check it shows your name, then press Allow.', 'sitetwine' ),
+					__( 'Press Add to Claude. Claude opens with your site’s name and link filled in.', 'hitchmcp' ),
+					__( 'Check it and press Add.', 'hitchmcp' ),
+					__( 'Your site opens. Check it shows your name, then press Allow.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => true,
@@ -49,9 +49,9 @@ final class Links {
 				'url'    => null,
 				'config' => $mcp_url,
 				'steps'  => array(
-					__( 'In ChatGPT, open Settings › Apps & Connectors › Advanced and turn on Developer mode.', 'sitetwine' ),
-					__( 'Press Create, give it your site’s name and paste the link.', 'sitetwine' ),
-					__( 'Choose OAuth, save, then press Allow on your site.', 'sitetwine' ),
+					__( 'In ChatGPT, open Settings › Apps & Connectors › Advanced and turn on Developer mode.', 'hitchmcp' ),
+					__( 'Press Create, give it your site’s name and paste the link.', 'hitchmcp' ),
+					__( 'Choose OAuth, save, then press Allow on your site.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => true,
@@ -61,9 +61,9 @@ final class Links {
 				'url'    => 'cursor://anysphere.cursor-deeplink/mcp/install?name=' . rawurlencode( $slug ) . '&config=' . rawurlencode( base64_encode( (string) wp_json_encode( array( 'url' => $mcp_url ), JSON_UNESCAPED_SLASHES ) ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 				'config' => (string) wp_json_encode( array( 'mcpServers' => array( $slug => array( 'url' => $mcp_url ) ) ), $json ),
 				'steps'  => array(
-					__( 'Press Add to Cursor and confirm in Cursor.', 'sitetwine' ),
-					__( 'In Cursor’s MCP settings, press Connect next to your site.', 'sitetwine' ),
-					__( 'Your site opens. Press Allow.', 'sitetwine' ),
+					__( 'Press Add to Cursor and confirm in Cursor.', 'hitchmcp' ),
+					__( 'In Cursor’s MCP settings, press Connect next to your site.', 'hitchmcp' ),
+					__( 'Your site opens. Press Allow.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => false,
@@ -92,9 +92,9 @@ final class Links {
 					$json
 				),
 				'steps'  => array(
-					__( 'Press Add to VS Code and press Install.', 'sitetwine' ),
-					__( 'When VS Code asks to sign in, allow it.', 'sitetwine' ),
-					__( 'Your site opens. Press Allow.', 'sitetwine' ),
+					__( 'Press Add to VS Code and press Install.', 'hitchmcp' ),
+					__( 'When VS Code asks to sign in, allow it.', 'hitchmcp' ),
+					__( 'Your site opens. Press Allow.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => false,
@@ -104,8 +104,8 @@ final class Links {
 				'url'    => null,
 				'config' => 'codex mcp add ' . $slug . ' --url ' . $mcp_url . "\ncodex mcp login " . $slug,
 				'steps'  => array(
-					__( 'Run the two commands in a terminal.', 'sitetwine' ),
-					__( 'Your site opens in the browser. Press Allow.', 'sitetwine' ),
+					__( 'Run the two commands in a terminal.', 'hitchmcp' ),
+					__( 'Your site opens in the browser. Press Allow.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => false,
@@ -115,9 +115,9 @@ final class Links {
 				'url'    => null,
 				'config' => (string) wp_json_encode( array( 'mcpServers' => array( $slug => array( 'httpUrl' => $mcp_url ) ) ), $json ),
 				'steps'  => array(
-					__( 'Add this to ~/.gemini/settings.json.', 'sitetwine' ),
-					__( 'Start Gemini CLI and run /mcp auth with your site’s name.', 'sitetwine' ),
-					__( 'Your site opens. Press Allow.', 'sitetwine' ),
+					__( 'Add this to ~/.gemini/settings.json.', 'hitchmcp' ),
+					__( 'Start Gemini CLI and run /mcp auth with your site’s name.', 'hitchmcp' ),
+					__( 'Your site opens. Press Allow.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => false,
@@ -127,20 +127,20 @@ final class Links {
 				'url'    => null,
 				'config' => 'claude mcp add --transport http ' . $slug . ' ' . $mcp_url,
 				'steps'  => array(
-					__( 'Run the command in a terminal.', 'sitetwine' ),
-					__( 'In Claude Code, type /mcp and pick your site to sign in.', 'sitetwine' ),
-					__( 'Your site opens. Press Allow.', 'sitetwine' ),
+					__( 'Run the command in a terminal.', 'hitchmcp' ),
+					__( 'In Claude Code, type /mcp and pick your site to sign in.', 'hitchmcp' ),
+					__( 'Your site opens. Press Allow.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => false,
 			),
 			'other'       => array(
-				'name'   => __( 'Another app', 'sitetwine' ),
+				'name'   => __( 'Another app', 'hitchmcp' ),
 				'url'    => null,
 				'config' => $mcp_url,
 				'steps'  => array(
-					__( 'If the app can add a remote MCP server by link, paste this link and press Allow when your site opens.', 'sitetwine' ),
-					__( 'If it can’t sign in, create an app key in Sitetwine and use the app-key setup instead.', 'sitetwine' ),
+					__( 'If the app can add a remote MCP server by link, paste this link and press Allow when your site opens.', 'hitchmcp' ),
+					__( 'If it can’t sign in, create an app key in HitchMCP and use the app-key setup instead.', 'hitchmcp' ),
 				),
 				'auth'   => 'oauth',
 				'cloud'  => false,
@@ -152,7 +152,7 @@ final class Links {
 			$links[ $id ]['reachable']  = ! ( $local && $link['cloud'] );
 		}
 
-		return (array) apply_filters( 'sitetwine_connect_links', $links, $mcp_url, $site_name );
+		return (array) apply_filters( 'hitchmcp_connect_links', $links, $mcp_url, $site_name );
 	}
 
 	/** App-key fallback through the mcp-wordpress-remote proxy. */

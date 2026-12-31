@@ -2,18 +2,18 @@
 /**
  * Activity never shows raw JSON or option and field names to people.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Admin\ChangeLog;
-use Sitetwine\Admin\Describe;
-use Sitetwine\Journal;
+use HitchMCP\Admin\ChangeLog;
+use HitchMCP\Admin\Describe;
+use HitchMCP\Journal;
 
 /**
- * @covers \Sitetwine\Admin\Describe
- * @covers \Sitetwine\Admin\ChangeLog
+ * @covers \HitchMCP\Admin\Describe
+ * @covers \HitchMCP\Admin\ChangeLog
  */
 final class DescribeTest extends TestCase {
 
@@ -40,12 +40,12 @@ final class DescribeTest extends TestCase {
 
 	public function test_change_detail_of_an_array_setting_has_no_json(): void {
 		$this->login( 'administrator' );
-		update_option( 'sitetwine_test_sizes', array( 'w' => 100 ) );
+		update_option( 'hitchmcp_test_sizes', array( 'w' => 100 ) );
 		$res = Journal::write(
-			'sitetwine/update-options',
+			'hitchmcp/update-options',
 			static function ( $cs ) {
-				$cs->option_before( 'sitetwine_test_sizes' );
-				update_option( 'sitetwine_test_sizes', array( 'w' => 200 ) );
+				$cs->option_before( 'hitchmcp_test_sizes' );
+				update_option( 'hitchmcp_test_sizes', array( 'w' => 200 ) );
 				return array( 'ok' => true );
 			}
 		);
@@ -61,7 +61,7 @@ final class DescribeTest extends TestCase {
 		$this->assertStringContainsString(
 			'“Posts per page”',
 			Describe::change(
-				array( 'ability' => 'sitetwine/update-options' ),
+				array( 'ability' => 'hitchmcp/update-options' ),
 				array(
 					array(
 						'object_type' => 'option',

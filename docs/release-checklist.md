@@ -1,6 +1,6 @@
 # Release checklist
 
-How to cut a Sitetwine release. `development` is staging, `main` is production. Releases go from `development` to `main` with a merge commit.
+How to cut a HitchMCP release. `development` is staging, `main` is production. Releases go from `development` to `main` with a merge commit.
 
 ## 1. Prepare on development
 
@@ -12,7 +12,7 @@ How to cut a Sitetwine release. `development` is staging, `main` is production. 
    bin/bump-version.sh 1.2.0
    ```
 
-   This updates the plugin header, `SITETWINE_VERSION`, the readme.txt Stable tag, `_doing_it_wrong()` version strings in `src/`, `package.json` (if present), and turns `## [Unreleased]` in `CHANGELOG.md` into `## [1.2.0] - <date>`. It prints any other place that still mentions the old version; fix those by hand (for example the status line in README.md).
+   This updates the plugin header, `HITCHMCP_VERSION`, the readme.txt Stable tag, `_doing_it_wrong()` version strings in `src/`, `package.json` (if present), and turns `## [Unreleased]` in `CHANGELOG.md` into `## [1.2.0] - <date>`. It prints any other place that still mentions the old version; fix those by hand (for example the status line in README.md).
 4. Edit `CHANGELOG.md`: check the 1.2.0 section reads well and lists every user-facing change.
 5. Edit `readme.txt`:
    - add a `= 1.2.0 =` entry under `== Changelog ==` in plain words for site owners;
@@ -50,11 +50,11 @@ How to cut a Sitetwine release. `development` is staging, `main` is production. 
 
    ```sh
    git checkout main && git pull
-   git tag -a v1.2.0 -m "Sitetwine 1.2.0"
+   git tag -a v1.2.0 -m "HitchMCP 1.2.0"
    git push origin v1.2.0
    ```
 
-4. The **Release** workflow runs on the tag. It checks that the tag matches the plugin version and is on `main`, builds the zip, installs it into a throwaway WordPress, and creates the GitHub Release with `sitetwine-1.2.0.zip` attached and notes from `CHANGELOG.md`.
+4. The **Release** workflow runs on the tag. It checks that the tag matches the plugin version and is on `main`, builds the zip, installs it into a throwaway WordPress, and creates the GitHub Release with `hitchmcp-1.2.0.zip` attached and notes from `CHANGELOG.md`.
 5. Check the release page: the zip is attached, and the notes read well. Download the zip and install it on a test site once.
 
 ## 3. Hotfixes
@@ -65,18 +65,18 @@ Branch from `main`, fix, bump the patch version, and merge back into `main` with
 
 The owner submits the plugin for review by hand at [wordpress.org/plugins/developers/add](https://wordpress.org/plugins/developers/add/), using a zip built by `bin/build-zip.sh`. Before submitting:
 
-- Replace the `Contributors: sitetwine` placeholder in readme.txt with the real WordPress.org username(s).
+- Replace the `Contributors: hitchmcp` placeholder in readme.txt with the real WordPress.org username(s).
 - Run the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin against the built zip and fix what it reports.
 
 Once the plugin is approved, WordPress.org gives you an SVN repository. For each release:
 
 ```sh
-svn checkout https://plugins.svn.wordpress.org/sitetwine sitetwine-svn
-cd sitetwine-svn
+svn checkout https://plugins.svn.wordpress.org/hitchmcp hitchmcp-svn
+cd hitchmcp-svn
 
 # Replace trunk with the contents of the release zip.
 rm -rf trunk/*
-unzip -q ../sitetwine-1.2.0.zip -d /tmp/tp && cp -R /tmp/tp/sitetwine/. trunk/
+unzip -q ../hitchmcp-1.2.0.zip -d /tmp/tp && cp -R /tmp/tp/hitchmcp/. trunk/
 
 # Screenshots and banners live in assets/ (not in the plugin zip).
 # Screenshots are named screenshot-1.png ... in the order listed in readme.txt.
@@ -86,7 +86,7 @@ unzip -q ../sitetwine-1.2.0.zip -d /tmp/tp && cp -R /tmp/tp/sitetwine/. trunk/
 svn add --force trunk assets
 svn status | grep '^!' | awk '{print $2}' | xargs -r svn rm   # removed files
 svn cp trunk tags/1.2.0
-svn commit -m "Sitetwine 1.2.0"
+svn commit -m "HitchMCP 1.2.0"
 ```
 
 The `Stable tag` in `trunk/readme.txt` decides which tag WordPress.org serves, so commit the tag in the same release.

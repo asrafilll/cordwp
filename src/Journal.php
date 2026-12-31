@@ -14,12 +14,12 @@
  * throws, or the journal cannot be stored, the transaction is rolled back and a
  * WP_Error is returned: a change_id is only ever returned for a stored set.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine;
+namespace HitchMCP;
 
 use WP_Error;
 
@@ -124,33 +124,33 @@ final class Journal {
 		global $wpdb;
 		$cs        = new ChangeSet( wp_generate_uuid4(), $ability );
 		$depth     = count( self::$stack );
-		$savepoint = 'sitetwine_sp_' . $depth;
+		$savepoint = 'hitchmcp_sp_' . $depth;
 
 		/**
 		 * Filters whether writes already run inside someone else's transaction (a test suite,
-		 * a migration script). Then Sitetwine uses savepoints and never commits that transaction.
+		 * a migration script). Then HitchMCP uses savepoints and never commits that transaction.
 		 *
 		 * @param bool $in_transaction Default false.
 		 */
-		$own = 0 === $depth && ! apply_filters( 'sitetwine_journal_in_transaction', false );
+		$own = 0 === $depth && ! apply_filters( 'hitchmcp_journal_in_transaction', false );
 
 		$begun = $own ? $wpdb->query( 'START TRANSACTION' ) : $wpdb->query( "SAVEPOINT {$savepoint}" );
 		if ( false === $begun ) {
-			return new WP_Error( 'sitetwine_journal_failed', __( 'Could not start a database transaction, so nothing was changed.', 'sitetwine' ) );
+			return new WP_Error( 'hitchmcp_journal_failed', __( 'Could not start a database transaction, so nothing was changed.', 'hitchmcp' ) );
 		}
 		self::$stack[] = $cs;
 
 		try {
 			$result = $mutate( $cs );
 		} catch ( \Throwable $e ) {
-			$result = new WP_Error( 'sitetwine_write_failed', $e->getMessage() );
+			$result = new WP_Error( 'hitchmcp_write_failed', $e->getMessage() );
 		}
 
 		if ( ! is_wp_error( $result ) && ! is_array( $result ) ) {
-			$result = new WP_Error( 'sitetwine_write_failed', __( 'The write returned no result, so it was rolled back.', 'sitetwine' ) );
+			$result = new WP_Error( 'hitchmcp_write_failed', __( 'The write returned no result, so it was rolled back.', 'hitchmcp' ) );
 		}
 		if ( ! is_wp_error( $result ) && ! $cs->rows() ) {
-			$result = new WP_Error( 'sitetwine_not_journaled', __( 'The write did not record anything in the change history, so it was rolled back.', 'sitetwine' ) );
+			$result = new WP_Error( 'hitchmcp_not_journaled', __( 'The write did not record anything in the change history, so it was rolled back.', 'hitchmcp' ) );
 		}
 		if ( ! is_wp_error( $result ) ) {
 			$stored = self::store( $cs );
@@ -161,7 +161,7 @@ final class Journal {
 		if ( ! is_wp_error( $result ) ) {
 			$done = $own ? $wpdb->query( 'COMMIT' ) : $wpdb->query( "RELEASE SAVEPOINT {$savepoint}" );
 			if ( false === $done ) {
-				$result = new WP_Error( 'sitetwine_journal_failed', __( 'The database did not confirm the change, so it was rolled back.', 'sitetwine' ) );
+				$result = new WP_Error( 'hitchmcp_journal_failed', __( 'The database did not confirm the change, so it was rolled back.', 'hitchmcp' ) );
 			}
 		}
 
@@ -212,7 +212,7 @@ final class Journal {
 				$row['after'] = ( $adapter['current'] )( $row['key'] );
 				$row['label'] = (string) ( $adapter['label'] )( $row['key'] );
 			} catch ( \Throwable $e ) {
-				return new WP_Error( 'sitetwine_journal_failed', $e->getMessage() );
+				return new WP_Error( 'hitchmcp_journal_failed', $e->getMessage() );
 			}
 			$rows[] = $row;
 		}
@@ -227,7 +227,7 @@ final class Journal {
 			$before = self::encode( $row['before'] );
 			$after  = self::encode( $row['after'], true );
 			if ( false === $before || false === $after ) {
-				return new WP_Error( 'sitetwine_journal_failed', __( 'Could not store the earlier state, so nothing was changed.', 'sitetwine' ) );
+				return new WP_Error( 'hitchmcp_journal_failed', __( 'Could not store the earlier state, so nothing was changed.', 'hitchmcp' ) );
 			}
 			list( $object_id, $object_key ) = self::storage_key( $row['type'], $row['key'] );
 
@@ -251,13 +251,13 @@ final class Journal {
 				array( '%s', '%s', '%d', '%s', '%s', '%d', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
 			);
 			if ( 1 !== $ok ) {
-				return new WP_Error( 'sitetwine_journal_failed', __( 'Could not save the change history, so nothing was changed.', 'sitetwine' ) );
+				return new WP_Error( 'hitchmcp_journal_failed', __( 'Could not save the change history, so nothing was changed.', 'hitchmcp' ) );
 			}
 		}//end foreach
 
 		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE change_set = %s', $table, $cs->id() ) );
 		if ( count( $rows ) !== $count ) {
-			return new WP_Error( 'sitetwine_journal_failed', __( 'The change history is incomplete, so nothing was changed.', 'sitetwine' ) );
+			return new WP_Error( 'hitchmcp_journal_failed', __( 'The change history is incomplete, so nothing was changed.', 'hitchmcp' ) );
 		}
 		return true;
 	}
@@ -695,7 +695,7 @@ final class Journal {
 		if ( is_array( $later ) ) {
 			return array(
 				'changed_by' => array(
-					'source'    => 'sitetwine',
+					'source'    => 'hitchmcp',
 					'change_id' => $later['change_set'],
 					'user_id'   => (int) $later['user_id'],
 					'name'      => self::user_name( (int) $later['user_id'] ),
@@ -777,13 +777,13 @@ final class Journal {
 
 		$rows = self::rows( $change_id );
 		if ( ! $rows ) {
-			return new WP_Error( 'sitetwine_unknown_change', __( 'No change with that id. Call sitetwine/list-changes to see recent changes and their ids.', 'sitetwine' ), array( 'status' => 404 ) );
+			return new WP_Error( 'hitchmcp_unknown_change', __( 'No change with that id. Call hitchmcp/list-changes to see recent changes and their ids.', 'hitchmcp' ), array( 'status' => 404 ) );
 		}
 		if ( null !== $rows[0]['undone_at'] ) {
-			return new WP_Error( 'sitetwine_already_undone', __( 'That change was already undone. sitetwine/list-changes shows it with its redo id, if you want it back.', 'sitetwine' ), array( 'status' => 409 ) );
+			return new WP_Error( 'hitchmcp_already_undone', __( 'That change was already undone. hitchmcp/list-changes shows it with its redo id, if you want it back.', 'hitchmcp' ), array( 'status' => 409 ) );
 		}
 		if ( get_current_user_id() !== (int) $rows[0]['user_id'] && ! current_user_can( 'manage_options' ) ) {
-			return new WP_Error( 'sitetwine_forbidden', __( 'Only an administrator can undo another user\'s changes.', 'sitetwine' ), array( 'status' => 403 ) );
+			return new WP_Error( 'hitchmcp_forbidden', __( 'Only an administrator can undo another user\'s changes.', 'hitchmcp' ), array( 'status' => 403 ) );
 		}
 
 		$plan = self::plan( $rows, $only );
@@ -796,17 +796,17 @@ final class Journal {
 			try {
 				$adapter = self::adapter( $step['type'] );
 			} catch ( \InvalidArgumentException $e ) {
-				return new WP_Error( 'sitetwine_unknown_type', $e->getMessage() );
+				return new WP_Error( 'hitchmcp_unknown_type', $e->getMessage() );
 			}
 			if ( isset( $adapter['can'] ) ) {
 				// Undo must never let a user do what they could not do directly, so the adapter
 				// also sees the state it would restore and, for a partial undo, which fields.
 				$can = ( $adapter['can'] )( $step['key'], $step['remove'] ? 'remove' : 'restore', $step['before'], $step['fields'] );
 				if ( true !== $can ) {
-					return is_wp_error( $can ) ? $can : new WP_Error( 'sitetwine_forbidden', __( 'You cannot undo this change. Ask an administrator to do it.', 'sitetwine' ), array( 'status' => 403 ) );
+					return is_wp_error( $can ) ? $can : new WP_Error( 'hitchmcp_forbidden', __( 'You cannot undo this change. Ask an administrator to do it.', 'hitchmcp' ), array( 'status' => 403 ) );
 				}
 			} elseif ( ! current_user_can( 'manage_options' ) ) {
-				return new WP_Error( 'sitetwine_forbidden', __( 'Only an administrator can undo this kind of change. Ask one to undo it.', 'sitetwine' ), array( 'status' => 403 ) );
+				return new WP_Error( 'hitchmcp_forbidden', __( 'Only an administrator can undo this kind of change. Ask one to undo it.', 'hitchmcp' ), array( 'status' => 403 ) );
 			}
 			$conflict = self::row_conflict( $step['row'], $step['fields'] );
 			if ( null !== $conflict ) {
@@ -819,9 +819,9 @@ final class Journal {
 		if ( $conflicts && ! $force ) {
 			$labels = implode( ', ', array_unique( array_column( $conflicts, 'label' ) ) );
 			return new WP_Error(
-				'sitetwine_conflict',
+				'hitchmcp_conflict',
 				/* translators: %s: list of changed objects. */
-				sprintf( __( 'Changed since: %s. Undo would overwrite those later edits. Pass force=true to undo anyway, or only=[...] to undo just the parts that did not change.', 'sitetwine' ), $labels ),
+				sprintf( __( 'Changed since: %s. Undo would overwrite those later edits. Pass force=true to undo anyway, or only=[...] to undo just the parts that did not change.', 'hitchmcp' ), $labels ),
 				array(
 					'status'    => 409,
 					'conflicts' => $conflicts,
@@ -843,18 +843,18 @@ final class Journal {
 		 *
 		 * @param string $change_id Change id.
 		 */
-		do_action( 'sitetwine_before_undo_claim', $change_id );
+		do_action( 'hitchmcp_before_undo_claim', $change_id );
 
 		// Atomic claim: only one request can flip undone_at from NULL.
 		$claimed_at = current_time( 'mysql', true );
 		$user       = get_current_user_id();
 		$claimed    = $wpdb->query( $wpdb->prepare( 'UPDATE %i SET undone_at = %s, undone_by = %d WHERE change_set = %s AND undone_at IS NULL', $table, $claimed_at, $user, $change_id ) );
 		if ( ! $claimed ) {
-			return new WP_Error( 'sitetwine_already_undone', __( 'That change was already undone, or is being undone right now. Call sitetwine/list-changes to check.', 'sitetwine' ), array( 'status' => 409 ) );
+			return new WP_Error( 'hitchmcp_already_undone', __( 'That change was already undone, or is being undone right now. Call hitchmcp/list-changes to check.', 'hitchmcp' ), array( 'status' => 409 ) );
 		}
 
 		$result = self::write(
-			'sitetwine/undo',
+			'hitchmcp/undo',
 			static function ( ChangeSet $cs ) use ( $plan, $change_id, $described ) {
 				$cs->set_undo_of( $change_id );
 				$targets = array();
@@ -879,7 +879,7 @@ final class Journal {
 							$current = ( $adapter['current'] )( $step['key'] );
 							if ( ! is_array( $current ) ) {
 								/* translators: %s: object label. */
-								return new WP_Error( 'sitetwine_restore_failed', sprintf( __( '%s no longer exists.', 'sitetwine' ), $step['row']['label'] ) );
+								return new WP_Error( 'hitchmcp_restore_failed', sprintf( __( '%s no longer exists.', 'hitchmcp' ), $step['row']['label'] ) );
 							}
 							$target = array_merge( $current, array_intersect_key( (array) $step['before'], array_flip( $step['fields'] ) ) );
 						}
@@ -888,7 +888,7 @@ final class Journal {
 					}
 					if ( true !== $done ) {
 						/* translators: %s: object label. */
-						return is_wp_error( $done ) ? $done : new WP_Error( 'sitetwine_restore_failed', sprintf( __( 'Could not restore %s.', 'sitetwine' ), $step['row']['label'] ) );
+						return is_wp_error( $done ) ? $done : new WP_Error( 'hitchmcp_restore_failed', sprintf( __( 'Could not restore %s.', 'hitchmcp' ), $step['row']['label'] ) );
 					}
 					if ( isset( $adapter['flush'] ) ) {
 						( $adapter['flush'] )( $step['key'] );
@@ -905,9 +905,9 @@ final class Journal {
 					}
 					if ( ! $ok ) {
 						return new WP_Error(
-							'sitetwine_restore_mismatch',
+							'hitchmcp_restore_mismatch',
 							/* translators: %s: object label. */
-							sprintf( __( '%s did not go back to its earlier state (WordPress or another plugin changed it on save), so nothing was undone.', 'sitetwine' ), $step['row']['label'] )
+							sprintf( __( '%s did not go back to its earlier state (WordPress or another plugin changed it on save), so nothing was undone.', 'hitchmcp' ), $step['row']['label'] )
 						);
 					}
 				}
@@ -998,10 +998,10 @@ final class Journal {
 		$unknown = array_diff( $keys_only, $matched );
 		if ( $unknown ) {
 			/* translators: %s: list of names. */
-			return new WP_Error( 'sitetwine_bad_only', sprintf( __( 'Not part of this change: %s. Use post field names (like title) or row ids from the change details.', 'sitetwine' ), implode( ', ', $unknown ) ), array( 'status' => 400 ) );
+			return new WP_Error( 'hitchmcp_bad_only', sprintf( __( 'Not part of this change: %s. Use post field names (like title) or row ids from the change details.', 'hitchmcp' ), implode( ', ', $unknown ) ), array( 'status' => 400 ) );
 		}
 		if ( ! $plan ) {
-			return new WP_Error( 'sitetwine_nothing_selected', __( 'Nothing in this change matches what you asked to undo.', 'sitetwine' ), array( 'status' => 400 ) );
+			return new WP_Error( 'hitchmcp_nothing_selected', __( 'Nothing in this change matches what you asked to undo.', 'hitchmcp' ), array( 'status' => 400 ) );
 		}
 		return $plan;
 	}
@@ -1063,7 +1063,7 @@ final class Journal {
 		$text  = implode( ', ', $shown );
 		if ( $count > count( $shown ) ) {
 			/* translators: %d: number of other objects. */
-			$text .= ' ' . sprintf( _n( 'and %d more', 'and %d more', $count - count( $shown ), 'sitetwine' ), $count - count( $shown ) );
+			$text .= ' ' . sprintf( _n( 'and %d more', 'and %d more', $count - count( $shown ), 'hitchmcp' ), $count - count( $shown ) );
 		}
 		return $text;
 	}

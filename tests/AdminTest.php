@@ -2,26 +2,26 @@
 /**
  * The admin REST API: who may use it, the activity list, undo/redo, settings and abilities.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
-namespace Sitetwine\Tests;
+namespace HitchMCP\Tests;
 
-use Sitetwine\Admin\Apps;
-use Sitetwine\Admin\ChangeLog;
-use Sitetwine\Admin\Describe;
-use Sitetwine\Admin\RestController;
-use Sitetwine\Install;
-use Sitetwine\Journal;
+use HitchMCP\Admin\Apps;
+use HitchMCP\Admin\ChangeLog;
+use HitchMCP\Admin\Describe;
+use HitchMCP\Admin\RestController;
+use HitchMCP\Install;
+use HitchMCP\Journal;
 use WP_REST_Request;
 
 /**
- * @covers \Sitetwine\Admin\RestController
- * @covers \Sitetwine\Admin\ChangeLog
- * @covers \Sitetwine\Admin\Describe
- * @covers \Sitetwine\Admin\Apps
- * @covers \Sitetwine\Admin\SiteSettings
- * @covers \Sitetwine\Admin\AbilityList
+ * @covers \HitchMCP\Admin\RestController
+ * @covers \HitchMCP\Admin\ChangeLog
+ * @covers \HitchMCP\Admin\Describe
+ * @covers \HitchMCP\Admin\Apps
+ * @covers \HitchMCP\Admin\SiteSettings
+ * @covers \HitchMCP\Admin\AbilityList
  */
 final class AdminTest extends TestCase {
 
@@ -36,8 +36,8 @@ final class AdminTest extends TestCase {
 
 	/** Runs an admin route as a person in wp-admin (not an agent). */
 	private function call( string $method, string $path, array $body = array() ): \WP_REST_Response {
-		remove_filter( 'sitetwine_is_agent_request', '__return_true' );
-		$req = new WP_REST_Request( $method, '/sitetwine/v1/admin' . $path );
+		remove_filter( 'hitchmcp_is_agent_request', '__return_true' );
+		$req = new WP_REST_Request( $method, '/hitchmcp/v1/admin' . $path );
 		if ( 'GET' === $method ) {
 			$req->set_query_params( $body );
 		} else {
@@ -45,14 +45,14 @@ final class AdminTest extends TestCase {
 			$req->set_body( (string) wp_json_encode( $body ) );
 		}
 		$res = rest_do_request( $req );
-		add_filter( 'sitetwine_is_agent_request', '__return_true' );
+		add_filter( 'hitchmcp_is_agent_request', '__return_true' );
 		return $res;
 	}
 
-	/** An agent edit of a post, journaled like sitetwine/update-post does. */
+	/** An agent edit of a post, journaled like hitchmcp/update-post does. */
 	private function agent_edit( int $post_id, string $title ): string {
 		$res = Journal::write(
-			'sitetwine/update-post',
+			'hitchmcp/update-post',
 			static function ( $cs ) use ( $post_id, $title ) {
 				$cs->post_before( $post_id );
 				wp_update_post(
@@ -70,12 +70,12 @@ final class AdminTest extends TestCase {
 
 	public function test_agents_are_refused(): void {
 		$this->login( 'administrator' );
-		$req = new WP_REST_Request( 'POST', '/sitetwine/v1/admin/settings' );
+		$req = new WP_REST_Request( 'POST', '/hitchmcp/v1/admin/settings' );
 		$req->set_header( 'Content-Type', 'application/json' );
 		$req->set_body( '{"enabled":false}' );
 		$res = rest_do_request( $req );
 		$this->assertSame( 403, $res->get_status() );
-		$this->assertSame( '1', get_option( 'sitetwine_enabled' ) );
+		$this->assertSame( '1', get_option( 'hitchmcp_enabled' ) );
 	}
 
 	public function test_capabilities(): void {
@@ -195,9 +195,9 @@ final class AdminTest extends TestCase {
 			)
 		);
 		$this->assertSame( 200, $res->get_status() );
-		$this->assertSame( '0', get_option( 'sitetwine_enabled' ) );
-		$this->assertSame( 'administrator', get_option( 'sitetwine_connect_role' ) );
-		$this->assertSame( 30, (int) get_option( 'sitetwine_history_days' ) );
+		$this->assertSame( '0', get_option( 'hitchmcp_enabled' ) );
+		$this->assertSame( 'administrator', get_option( 'hitchmcp_connect_role' ) );
+		$this->assertSame( 30, (int) get_option( 'hitchmcp_history_days' ) );
 	}
 
 	public function test_abilities_switch_one_group_and_all(): void {
@@ -206,21 +206,21 @@ final class AdminTest extends TestCase {
 			'POST',
 			'/abilities',
 			array(
-				'name'    => 'sitetwine/update-post',
+				'name'    => 'hitchmcp/update-post',
 				'enabled' => false,
 			)
 		);
-		$this->assertSame( array( 'sitetwine/update-post' ), get_option( 'sitetwine_disabled_abilities' ) );
+		$this->assertSame( array( 'hitchmcp/update-post' ), get_option( 'hitchmcp_disabled_abilities' ) );
 
 		$this->call(
 			'POST',
 			'/abilities',
 			array(
-				'group'   => 'sitetwine:posts',
+				'group'   => 'hitchmcp:posts',
 				'enabled' => true,
 			)
 		);
-		$this->assertSame( array(), get_option( 'sitetwine_disabled_abilities' ) );
+		$this->assertSame( array(), get_option( 'hitchmcp_disabled_abilities' ) );
 
 		$data = $this->call(
 			'POST',
@@ -231,7 +231,7 @@ final class AdminTest extends TestCase {
 			)
 		)->get_data();
 		$this->assertSame( 0, $data['on'] );
-		$this->assertNotContains( 'mcp-adapter/execute-ability', get_option( 'sitetwine_disabled_abilities' ) );
+		$this->assertNotContains( 'mcp-adapter/execute-ability', get_option( 'hitchmcp_disabled_abilities' ) );
 	}
 
 	public function test_connections_list_and_disconnect(): void {

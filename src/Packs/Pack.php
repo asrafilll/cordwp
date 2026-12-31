@@ -2,17 +2,17 @@
 /**
  * A pack: abilities for one third-party plugin, loaded only when that plugin is active.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Packs;
+namespace HitchMCP\Packs;
 
 /**
  * What every pack provides. Built-in packs extend BasePack; other plugins may
  * implement this interface directly and add their pack with the
- * `sitetwine_packs` filter.
+ * `hitchmcp_packs` filter.
  */
 interface Pack {
 

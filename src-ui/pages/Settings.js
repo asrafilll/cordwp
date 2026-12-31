@@ -74,15 +74,15 @@ function SettingSwitch( { id, checked, onChange } ) {
 function historyLabel( days ) {
 	switch ( days ) {
 		case 30:
-			return __( '30 days', 'sitetwine' );
+			return __( '30 days', 'hitchmcp' );
 		case 90:
-			return __( '90 days', 'sitetwine' );
+			return __( '90 days', 'hitchmcp' );
 		case 180:
-			return __( '6 months', 'sitetwine' );
+			return __( '6 months', 'hitchmcp' );
 		case 365:
-			return __( '1 year', 'sitetwine' );
+			return __( '1 year', 'hitchmcp' );
 		default:
-			return __( '10 years', 'sitetwine' );
+			return __( '10 years', 'hitchmcp' );
 	}
 }
 
@@ -113,8 +113,8 @@ export default function Settings( { tab = 'general' } ) {
 
 	const head = (
 		<PageHead
-			title={ __( 'Settings', 'sitetwine' ) }
-			subtitle={ __( 'Saved as you go.', 'sitetwine' ) }
+			title={ __( 'Settings', 'hitchmcp' ) }
+			subtitle={ __( 'Saved as you go.', 'hitchmcp' ) }
 		/>
 	);
 
@@ -150,16 +150,16 @@ export default function Settings( { tab = 'general' } ) {
 	const tabs = [
 		{
 			id: 'general',
-			label: __( 'General', 'sitetwine' ),
+			label: __( 'General', 'hitchmcp' ),
 			Icon: SlidersHorizontal,
 		},
-		{ id: 'history', label: __( 'History', 'sitetwine' ), Icon: History },
+		{ id: 'history', label: __( 'History', 'hitchmcp' ), Icon: History },
 		{
 			id: 'plugins',
-			label: __( 'Plugin support', 'sitetwine' ),
+			label: __( 'Plugin support', 'hitchmcp' ),
 			Icon: Puzzle,
 		},
-		{ id: 'advanced', label: __( 'Advanced', 'sitetwine' ), Icon: Code },
+		{ id: 'advanced', label: __( 'Advanced', 'hitchmcp' ), Icon: Code },
 	];
 	const current = tabs.some( ( t ) => t.id === tab ) ? tab : 'general';
 
@@ -171,12 +171,12 @@ export default function Settings( { tab = 'general' } ) {
 				} );
 				const a = document.createElement( 'a' );
 				a.href = URL.createObjectURL( blob );
-				a.download = 'sitetwine-settings.json';
+				a.download = 'hitchmcp-settings.json';
 				document.body.appendChild( a );
 				a.click();
 				a.remove();
 				setTimeout( () => URL.revokeObjectURL( a.href ), 1000 );
-				notify.success( __( 'Settings downloaded.', 'sitetwine' ) );
+				notify.success( __( 'Settings downloaded.', 'hitchmcp' ) );
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) );
 
@@ -192,8 +192,8 @@ export default function Settings( { tab = 'general' } ) {
 				} catch {
 					throw {
 						message: __(
-							'This file isn’t a Sitetwine settings file.',
-							'sitetwine'
+							'This file isn’t a HitchMCP settings file.',
+							'hitchmcp'
 						),
 					};
 				}
@@ -206,7 +206,7 @@ export default function Settings( { tab = 'general' } ) {
 				setData( next );
 				setEnabled( next.settings.enabled );
 				notify.success(
-					__( 'Settings loaded from the file.', 'sitetwine' )
+					__( 'Settings loaded from the file.', 'hitchmcp' )
 				);
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) )
@@ -228,7 +228,7 @@ export default function Settings( { tab = 'general' } ) {
 							'Deleted %s saved change.',
 							'Deleted %s saved changes.',
 							next.deleted,
-							'sitetwine'
+							'hitchmcp'
 						),
 						num( next.deleted )
 					)
@@ -257,7 +257,7 @@ export default function Settings( { tab = 'general' } ) {
 				className="flex items-start gap-8 max-md:flex-col max-md:gap-4"
 			>
 				<TabsList
-					aria-label={ __( 'Settings sections', 'sitetwine' ) }
+					aria-label={ __( 'Settings sections', 'hitchmcp' ) }
 					className="w-[200px] shrink-0 flex-col gap-0.5 max-md:w-full max-md:flex-row max-md:overflow-x-auto"
 				>
 					{ tabs.map( ( { id, label, Icon } ) => (
@@ -280,17 +280,17 @@ export default function Settings( { tab = 'general' } ) {
 						value="general"
 						className="flex flex-col gap-5"
 					>
-						<Section title={ __( 'Access', 'sitetwine' ) }>
+						<Section title={ __( 'Access', 'hitchmcp' ) }>
 							<Row
-								id="sitetwine-enabled"
-								title={ __( 'AI access', 'sitetwine' ) }
+								id="hitchmcp-enabled"
+								title={ __( 'AI access', 'hitchmcp' ) }
 								help={ __(
 									'Pause every AI app at once. Connections stay saved.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<SettingSwitch
-										id="sitetwine-enabled"
+										id="hitchmcp-enabled"
 										checked={ s.enabled }
 										onChange={ ( v ) =>
 											save(
@@ -298,11 +298,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'AI access is on.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 													: __(
 															'AI access is paused. AI apps can’t do anything until you turn it back on.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 											)
 										}
@@ -310,21 +310,21 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="sitetwine-role"
+								id="hitchmcp-role"
 								title={ __(
 									'Who can connect AI apps',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								help={ __(
 									'An app gets the same rights as the person who connects it.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<SelectBox
 										className="w-[300px] max-sm:w-full"
 										label={ __(
 											'Who can connect AI apps',
-											'sitetwine'
+											'hitchmcp'
 										) }
 										value={ s.connect_role }
 										onValueChange={ ( v ) =>
@@ -333,11 +333,11 @@ export default function Settings( { tab = 'general' } ) {
 												v === 'editor'
 													? __(
 															'Saved. Editors can now connect AI apps.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 													: __(
 															'Saved. Only administrators can connect AI apps now.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 											)
 										}
@@ -346,14 +346,14 @@ export default function Settings( { tab = 'general' } ) {
 												value: 'administrator',
 												label: __(
 													'Administrators only',
-													'sitetwine'
+													'hitchmcp'
 												),
 											},
 											{
 												value: 'editor',
 												label: __(
 													'Administrators and Editors',
-													'sitetwine'
+													'hitchmcp'
 												),
 											},
 										] }
@@ -369,12 +369,12 @@ export default function Settings( { tab = 'general' } ) {
 					>
 						<Section>
 							<Row
-								id="sitetwine-days"
-								title={ __( 'Keep history for', 'sitetwine' ) }
+								id="hitchmcp-days"
+								title={ __( 'Keep history for', 'hitchmcp' ) }
 								help={ sprintf(
 									/* translators: %s: size like "14 MB". */ __(
 										'Older changes can’t be undone after this. History uses %s now.',
-										'sitetwine'
+										'hitchmcp'
 									),
 									data.history.size
 								) }
@@ -383,7 +383,7 @@ export default function Settings( { tab = 'general' } ) {
 										className="w-[300px] max-sm:w-full"
 										label={ __(
 											'Keep history for',
-											'sitetwine'
+											'hitchmcp'
 										) }
 										value={ String( s.history_days ) }
 										onValueChange={ ( v ) =>
@@ -392,7 +392,7 @@ export default function Settings( { tab = 'general' } ) {
 												sprintf(
 													/* translators: %s: length like "90 days". */ __(
 														'Saved. History is kept for %s.',
-														'sitetwine'
+														'hitchmcp'
 													),
 													historyLabel( Number( v ) )
 												)
@@ -408,18 +408,18 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="sitetwine-reads"
+								id="hitchmcp-reads"
 								title={ __(
 									'Show what AI apps only looked at',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								help={ __(
 									'Adds reads to Activity, like “Claude read 20 posts”. Useful for checking, but makes the list long.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<SettingSwitch
-										id="sitetwine-reads"
+										id="hitchmcp-reads"
 										checked={ s.show_reads }
 										onChange={ ( v ) =>
 											save(
@@ -427,11 +427,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Saved. Activity now shows reads too.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 													: __(
 															'Saved. Activity shows only changes.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 											)
 										}
@@ -439,18 +439,18 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="sitetwine-weekly"
+								id="hitchmcp-weekly"
 								title={ __(
 									'Email me a weekly summary',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								help={ __(
 									'A short email to every administrator on Monday morning: what each app changed, anything that failed, and what needs you. No email in a quiet week.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<SettingSwitch
-										id="sitetwine-weekly"
+										id="hitchmcp-weekly"
 										checked={ s.weekly_email }
 										onChange={ ( v ) =>
 											save(
@@ -458,11 +458,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Saved. Administrators get a summary every Monday when AI apps were busy.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 													: __(
 															'Saved. No more weekly emails.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 											)
 										}
@@ -476,7 +476,7 @@ export default function Settings( { tab = 'general' } ) {
 						>
 							<div className="flex min-w-[220px] flex-1 flex-col gap-1">
 								<h2 className="text-14 font-semibold text-ink">
-									{ __( 'Delete all history', 'sitetwine' ) }
+									{ __( 'Delete all history', 'hitchmcp' ) }
 								</h2>
 								<p className="text-13 leading-[1.5] text-ink3">
 									{ sprintf(
@@ -484,7 +484,7 @@ export default function Settings( { tab = 'general' } ) {
 											'Removes %s saved change. Nothing on your site changes, but you can’t undo it anymore.',
 											'Removes %s saved changes. Nothing on your site changes, but you can’t undo those changes anymore.',
 											data.history.count,
-											'sitetwine'
+											'hitchmcp'
 										),
 										num( data.history.count )
 									) }
@@ -495,7 +495,7 @@ export default function Settings( { tab = 'general' } ) {
 								disabled={ ! data.history.count }
 								onClick={ () => setConfirmDelete( true ) }
 							>
-								{ __( 'Delete history', 'sitetwine' ) }
+								{ __( 'Delete history', 'hitchmcp' ) }
 							</Button>
 						</Card>
 					</TabsContent>
@@ -506,8 +506,8 @@ export default function Settings( { tab = 'general' } ) {
 					>
 						<p className="text-14 leading-[1.5] text-ink2">
 							{ __(
-								'Sitetwine adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves.',
-								'sitetwine'
+								'HitchMCP adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves.',
+								'hitchmcp'
 							) }
 						</p>
 						{ data.packs.length ? (
@@ -533,7 +533,7 @@ export default function Settings( { tab = 'general' } ) {
 										<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 											<div className="flex flex-wrap items-center gap-2">
 												<span
-													id={ `sitetwine-pack-${ p.id }` }
+													id={ `hitchmcp-pack-${ p.id }` }
 													className={ cn(
 														'text-14 font-semibold',
 														p.plugin_active
@@ -547,7 +547,7 @@ export default function Settings( { tab = 'general' } ) {
 													<Badge tone="ok">
 														{ __(
 															'Found on your site',
-															'sitetwine'
+															'hitchmcp'
 														) }
 													</Badge>
 												) }
@@ -557,14 +557,14 @@ export default function Settings( { tab = 'general' } ) {
 													? p.description
 													: __(
 															'Not installed',
-															'sitetwine'
+															'hitchmcp'
 													  ) }
 											</span>
 										</div>
 										{ p.plugin_active && (
 											<Switch
 												checked={ p.enabled }
-												aria-labelledby={ `sitetwine-pack-${ p.id }` }
+												aria-labelledby={ `hitchmcp-pack-${ p.id }` }
 												onCheckedChange={ ( v ) => {
 													const list = v
 														? s.packs_disabled.filter(
@@ -597,14 +597,14 @@ export default function Settings( { tab = 'general' } ) {
 															? sprintf(
 																	/* translators: %s: plugin. */ __(
 																		'%s support is on.',
-																		'sitetwine'
+																		'hitchmcp'
 																	),
 																	p.name
 															  )
 															: sprintf(
 																	/* translators: %s: plugin. */ __(
 																		'%s support is off.',
-																		'sitetwine'
+																		'hitchmcp'
 																	),
 																	p.name
 															  )
@@ -624,13 +624,13 @@ export default function Settings( { tab = 'general' } ) {
 								<h2 className="font-display text-17 font-bold text-ink">
 									{ __(
 										'No extra plugin support yet',
-										'sitetwine'
+										'hitchmcp'
 									) }
 								</h2>
 								<p className="max-w-[460px] text-14 leading-[1.5] text-ink2">
 									{ __(
-										'AI apps can still use any tools your plugins add. When Sitetwine has extra support for one of your plugins, it shows up here.',
-										'sitetwine'
+										'AI apps can still use any tools your plugins add. When HitchMCP has extra support for one of your plugins, it shows up here.',
+										'hitchmcp'
 									) }
 								</p>
 							</Card>
@@ -643,14 +643,14 @@ export default function Settings( { tab = 'general' } ) {
 					>
 						<Section>
 							<Row
-								id="sitetwine-link"
+								id="hitchmcp-link"
 								title={ __(
 									'Site link for AI apps',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								help={ __(
 									'Paste this into any app that supports MCP.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<div className="flex min-w-0 max-w-full items-center gap-2">
@@ -670,34 +670,34 @@ export default function Settings( { tab = 'general' } ) {
 															notify.success(
 																__(
 																	'Link copied.',
-																	'sitetwine'
+																	'hitchmcp'
 																)
 															),
 														() =>
 															notify.error(
 																__(
 																	'Couldn’t copy. Select the link and copy it yourself.',
-																	'sitetwine'
+																	'hitchmcp'
 																)
 															)
 													)
 											}
 										>
-											{ __( 'Copy', 'sitetwine' ) }
+											{ __( 'Copy', 'hitchmcp' ) }
 										</Button>
 									</div>
 								}
 							/>
 							<Row
-								id="sitetwine-devlog"
-								title={ __( 'Developer log', 'sitetwine' ) }
+								id="hitchmcp-devlog"
+								title={ __( 'Developer log', 'hitchmcp' ) }
 								help={ __(
 									'Writes one line to the PHP error log for every failed call (wp-content/debug.log when WP_DEBUG_LOG is on). Turn on only when someone is fixing a problem.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<SettingSwitch
-										id="sitetwine-devlog"
+										id="hitchmcp-devlog"
 										checked={ s.dev_log }
 										onChange={ ( v ) =>
 											save(
@@ -705,11 +705,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Developer log is on. Turn it off when you’re done.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 													: __(
 															'Developer log is off.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 											)
 										}
@@ -717,18 +717,18 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="sitetwine-remove"
+								id="hitchmcp-remove"
 								title={ __(
-									'Remove all Sitetwine data when I delete the plugin',
-									'sitetwine'
+									'Remove all HitchMCP data when I delete the plugin',
+									'hitchmcp'
 								) }
 								help={ __(
 									'History and settings are deleted with the plugin. Off means they stay, so reinstalling picks up where you left off. Sign-in connections always end when the plugin is deleted.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<SettingSwitch
-										id="sitetwine-remove"
+										id="hitchmcp-remove"
 										checked={ s.remove_data }
 										onChange={ ( v ) =>
 											save(
@@ -736,11 +736,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Saved. Deleting the plugin will remove all its data.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 													: __(
 															'Saved. Your data stays if you delete the plugin.',
-															'sitetwine'
+															'hitchmcp'
 													  )
 											)
 										}
@@ -748,19 +748,19 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="sitetwine-move"
+								id="hitchmcp-move"
 								title={ __(
 									'Move settings to another site',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								help={ __(
 									'Download your settings as a file, or load a file from another site.',
-									'sitetwine'
+									'hitchmcp'
 								) }
 								control={
 									<div className="flex gap-2">
 										<Button size="sm" onClick={ download }>
-											{ __( 'Download', 'sitetwine' ) }
+											{ __( 'Download', 'hitchmcp' ) }
 										</Button>
 										<Button
 											size="sm"
@@ -768,7 +768,7 @@ export default function Settings( { tab = 'general' } ) {
 												fileRef.current?.click()
 											}
 										>
-											{ __( 'Load file', 'sitetwine' ) }
+											{ __( 'Load file', 'hitchmcp' ) }
 										</Button>
 										<input
 											ref={ fileRef }
@@ -792,8 +792,8 @@ export default function Settings( { tab = 'general' } ) {
 			<ConfirmDialog
 				open={ confirmDelete }
 				onOpenChange={ setConfirmDelete }
-				title={ __( 'Delete all history?', 'sitetwine' ) }
-				confirmLabel={ __( 'Delete history', 'sitetwine' ) }
+				title={ __( 'Delete all history?', 'hitchmcp' ) }
+				confirmLabel={ __( 'Delete history', 'hitchmcp' ) }
 				tone="danger"
 				busy={ deleting }
 				onConfirm={ deleteHistory }
@@ -803,7 +803,7 @@ export default function Settings( { tab = 'general' } ) {
 						'This removes %s saved change. Nothing on your site changes, but you won’t be able to undo it.',
 						'This removes %s saved changes. Nothing on your site changes, but you won’t be able to undo any of them.',
 						data.history.count,
-						'sitetwine'
+						'hitchmcp'
 					),
 					num( data.history.count )
 				) }

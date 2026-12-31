@@ -5,15 +5,15 @@
  * Uses only Polylang's public API functions (pll_*). Undo works through two
  * journal types: the language of a post and the translation group of a post.
  *
- * @package Sitetwine
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace Sitetwine\Packs;
+namespace HitchMCP\Packs;
 
-use Sitetwine\ChangeSet;
-use Sitetwine\Journal;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
 use WP_Error;
 use WP_Post;
 
@@ -22,8 +22,8 @@ use WP_Post;
  */
 final class PolylangPack extends BasePack {
 
-	public const TYPE_LANGUAGE = 'sitetwine-pll-language';
-	public const TYPE_GROUP    = 'sitetwine-pll-group';
+	public const TYPE_LANGUAGE = 'hitchmcp-pll-language';
+	public const TYPE_GROUP    = 'hitchmcp-pll-group';
 
 	/** Public API functions this pack needs. */
 	private const API = array( 'pll_languages_list', 'pll_default_language', 'pll_get_post_language', 'pll_set_post_language', 'pll_get_post_translations', 'pll_save_post_translations', 'pll_is_translated_post_type' );
@@ -37,7 +37,7 @@ final class PolylangPack extends BasePack {
 	}
 
 	public function description(): string {
-		return __( 'See the site\'s languages, set the language of a post, link translations and start a translation as a draft.', 'sitetwine' );
+		return __( 'See the site\'s languages, set the language of a post, link translations and start a translation as a draft.', 'hitchmcp' );
 	}
 
 	public function detect(): bool {
@@ -57,12 +57,12 @@ final class PolylangPack extends BasePack {
 	protected function definitions(): array {
 		$language = array(
 			'type'        => 'string',
-			'description' => 'Language code (slug) from sitetwine/polylang-list-languages, like en or fr.',
+			'description' => 'Language code (slug) from hitchmcp/polylang-list-languages, like en or fr.',
 		);
 		return array(
 			'list-languages'     => array(
-				'label'       => __( 'List languages', 'sitetwine' ),
-				'description' => __( 'Languages set up in Polylang, the default language, and which content types are translated.', 'sitetwine' ),
+				'label'       => __( 'List languages', 'hitchmcp' ),
+				'description' => __( 'Languages set up in Polylang, the default language, and which content types are translated.', 'hitchmcp' ),
 				'input'       => Support::schema( array() ),
 				'execute'     => array( $this, 'list_languages' ),
 				'permission'  => static fn(): bool => current_user_can( 'edit_posts' ),
@@ -72,8 +72,8 @@ final class PolylangPack extends BasePack {
 				),
 			),
 			'get-translations'   => array(
-				'label'       => __( 'Get translations', 'sitetwine' ),
-				'description' => __( 'The language of a post, its translations (one post per language) and the languages it is still missing.', 'sitetwine' ),
+				'label'       => __( 'Get translations', 'hitchmcp' ),
+				'description' => __( 'The language of a post, its translations (one post per language) and the languages it is still missing.', 'hitchmcp' ),
 				'input'       => Support::schema( array( 'id' => Support::id_property() ), array( 'id' ) ),
 				'execute'     => array( $this, 'get_translations' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
@@ -83,8 +83,8 @@ final class PolylangPack extends BasePack {
 				),
 			),
 			'set-language'       => array(
-				'label'       => __( 'Set post language', 'sitetwine' ),
-				'description' => __( 'Set the language of a post. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Set post language', 'hitchmcp' ),
+				'description' => __( 'Set the language of a post. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'id'       => Support::id_property(),
@@ -98,8 +98,8 @@ final class PolylangPack extends BasePack {
 				'annotations' => array( 'idempotent' => true ),
 			),
 			'link-translations'  => array(
-				'label'       => __( 'Link translations', 'sitetwine' ),
-				'description' => __( 'Make posts translations of each other. Pass the whole group as {"en": 12, "fr": 34}; each post must already have that language. Posts that were in these groups but are not listed get unlinked. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Link translations', 'hitchmcp' ),
+				'description' => __( 'Make posts translations of each other. Pass the whole group as {"en": 12, "fr": 34}; each post must already have that language. Posts that were in these groups but are not listed get unlinked. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'translations' => array(
@@ -130,8 +130,8 @@ final class PolylangPack extends BasePack {
 				'annotations' => array( 'idempotent' => true ),
 			),
 			'create-translation' => array(
-				'label'       => __( 'Create translation draft', 'sitetwine' ),
-				'description' => __( 'Copy a post into a new draft in another language and link it as its translation. The copy keeps the original text: translate it next with sitetwine/update-post. Returns the new id and a change_id for sitetwine/undo.', 'sitetwine' ),
+				'label'       => __( 'Create translation draft', 'hitchmcp' ),
+				'description' => __( 'Copy a post into a new draft in another language and link it as its translation. The copy keeps the original text: translate it next with hitchmcp/update-post. Returns the new id and a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema(
 					array(
 						'id'       => Support::id_property( 'Post to translate.' ),
@@ -210,7 +210,7 @@ final class PolylangPack extends BasePack {
 			);
 		}
 		$types = array();
-		foreach ( \Sitetwine\Abilities\Posts::post_types() as $name => $type ) {
+		foreach ( \HitchMCP\Abilities\Posts::post_types() as $name => $type ) {
 			if ( pll_is_translated_post_type( $name ) ) {
 				$types[] = $name;
 			}
@@ -270,7 +270,7 @@ final class PolylangPack extends BasePack {
 			return true;
 		}
 		/* translators: 1: language code. 2: list of codes. */
-		return Support::error( 'sitetwine_bad_language', sprintf( __( 'Unknown language "%1$s". Languages on this site: %2$s.', 'sitetwine' ), $slug, implode( ', ', array_keys( self::languages() ) ) ) );
+		return Support::error( 'hitchmcp_bad_language', sprintf( __( 'Unknown language "%1$s". Languages on this site: %2$s.', 'hitchmcp' ), $slug, implode( ', ', array_keys( self::languages() ) ) ) );
 	}
 
 	/** @return true|WP_Error */
@@ -279,7 +279,7 @@ final class PolylangPack extends BasePack {
 			return true;
 		}
 		/* translators: %s: content type. */
-		return Support::error( 'sitetwine_not_translated', sprintf( __( 'Polylang does not translate the content type "%s" on this site.', 'sitetwine' ), $post->post_type ) );
+		return Support::error( 'hitchmcp_not_translated', sprintf( __( 'Polylang does not translate the content type "%s" on this site.', 'hitchmcp' ), $post->post_type ) );
 	}
 
 	/**
@@ -331,7 +331,7 @@ final class PolylangPack extends BasePack {
 		$group = self::group( $post->ID );
 		if ( isset( $group[ $lang ] ) && $group[ $lang ] !== $post->ID ) {
 			/* translators: 1: post id. 2: language code. */
-			return Support::error( 'sitetwine_language_taken', sprintf( __( 'Post %1$d is already the "%2$s" translation in this group. Link the translations differently first (sitetwine/polylang-link-translations).', 'sitetwine' ), $group[ $lang ], $lang ), 409 );
+			return Support::error( 'hitchmcp_language_taken', sprintf( __( 'Post %1$d is already the "%2$s" translation in this group. Link the translations differently first (hitchmcp/polylang-link-translations).', 'hitchmcp' ), $group[ $lang ], $lang ), 409 );
 		}
 		$diff = array(
 			'language' => array(
@@ -356,7 +356,7 @@ final class PolylangPack extends BasePack {
 				pll_set_post_language( $id, $lang );
 				clean_object_term_cache( $id, $post->post_type );
 				if ( self::post_language( $id ) !== $lang ) {
-					return Support::error( 'sitetwine_write_failed', __( 'Polylang did not save the language.', 'sitetwine' ), 500 );
+					return Support::error( 'hitchmcp_write_failed', __( 'Polylang did not save the language.', 'hitchmcp' ), 500 );
 				}
 				return array(
 					'dry_run' => false,
@@ -379,10 +379,10 @@ final class PolylangPack extends BasePack {
 			$map[ (string) $lang ] = (int) $id;
 		}
 		if ( count( $map ) < 2 ) {
-			return Support::error( 'sitetwine_bad_value', __( 'Pass at least two posts, one per language.', 'sitetwine' ) );
+			return Support::error( 'hitchmcp_bad_value', __( 'Pass at least two posts, one per language.', 'hitchmcp' ) );
 		}
 		if ( count( array_unique( $map ) ) !== count( $map ) ) {
-			return Support::error( 'sitetwine_bad_value', __( 'Each post can appear only once.', 'sitetwine' ) );
+			return Support::error( 'hitchmcp_bad_value', __( 'Each post can appear only once.', 'hitchmcp' ) );
 		}
 		$type = null;
 		foreach ( $map as $lang => $id ) {
@@ -401,10 +401,10 @@ final class PolylangPack extends BasePack {
 			$has = self::post_language( $id );
 			if ( $has !== $lang ) {
 				/* translators: 1: post id. 2: its language. 3: requested language. */
-				return Support::error( 'sitetwine_language_mismatch', sprintf( __( 'Post %1$d has the language "%2$s", not "%3$s". Set its language first with sitetwine/polylang-set-language.', 'sitetwine' ), $id, '' === $has ? 'none' : $has, $lang ), 409 );
+				return Support::error( 'hitchmcp_language_mismatch', sprintf( __( 'Post %1$d has the language "%2$s", not "%3$s". Set its language first with hitchmcp/polylang-set-language.', 'hitchmcp' ), $id, '' === $has ? 'none' : $has, $lang ), 409 );
 			}
 			if ( null !== $type && $type !== $post->post_type ) {
-				return Support::error( 'sitetwine_bad_value', __( 'Translations must all be the same content type.', 'sitetwine' ) );
+				return Support::error( 'hitchmcp_bad_value', __( 'Translations must all be the same content type.', 'hitchmcp' ) );
 			}
 			$type = $post->post_type;
 		}//end foreach
@@ -460,7 +460,7 @@ final class PolylangPack extends BasePack {
 				}
 				$saved = self::group( (int) reset( $map ) );
 				if ( $saved !== $map ) {
-					return Support::error( 'sitetwine_write_failed', __( 'Polylang did not link the translations as asked.', 'sitetwine' ), 500 );
+					return Support::error( 'hitchmcp_write_failed', __( 'Polylang did not link the translations as asked.', 'hitchmcp' ), 500 );
 				}
 				return array(
 					'dry_run'      => false,
@@ -494,16 +494,16 @@ final class PolylangPack extends BasePack {
 		}
 		$type = get_post_type_object( $source->post_type );
 		if ( ! $type || ! current_user_can( $type->cap->create_posts ) ) {
-			return Support::forbidden( __( 'You cannot create this content type. Tell the user that someone with more rights in WordPress, like an administrator, has to do this.', 'sitetwine' ) );
+			return Support::forbidden( __( 'You cannot create this content type. Tell the user that someone with more rights in WordPress, like an administrator, has to do this.', 'hitchmcp' ) );
 		}
 		$from = self::post_language( $source->ID );
 		if ( '' === $from ) {
-			return Support::error( 'sitetwine_no_language', __( 'The post has no language yet. Set it first with sitetwine/polylang-set-language.', 'sitetwine' ), 409 );
+			return Support::error( 'hitchmcp_no_language', __( 'The post has no language yet. Set it first with hitchmcp/polylang-set-language.', 'hitchmcp' ), 409 );
 		}
 		$group = self::group( $source->ID );
 		if ( isset( $group[ $lang ] ) ) {
 			/* translators: 1: language code. 2: post id. */
-			return Support::error( 'sitetwine_translation_exists', sprintf( __( 'This post already has a "%1$s" translation: post %2$d.', 'sitetwine' ), $lang, $group[ $lang ] ), 409 );
+			return Support::error( 'hitchmcp_translation_exists', sprintf( __( 'This post already has a "%1$s" translation: post %2$d.', 'hitchmcp' ), $lang, $group[ $lang ] ), 409 );
 		}
 		$status = (string) ( $input['status'] ?? 'draft' );
 		$plan   = array(
@@ -546,7 +546,7 @@ final class PolylangPack extends BasePack {
 				}
 				$id = (int) $id;
 				if ( ! $id ) {
-					return Support::error( 'sitetwine_write_failed', __( 'WordPress did not create the post. Nothing was changed. Try once more; if it fails again, tell the user.', 'sitetwine' ), 500 );
+					return Support::error( 'hitchmcp_write_failed', __( 'WordPress did not create the post. Nothing was changed. Try once more; if it fails again, tell the user.', 'hitchmcp' ), 500 );
 				}
 				$cs->post_created( $id );
 				if ( self::post_language( $id ) !== $lang ) {
@@ -573,7 +573,7 @@ final class PolylangPack extends BasePack {
 					'status'       => $saved ? $saved->post_status : $status,
 					'translations' => (object) self::group( $id ),
 					'edit_url'     => get_edit_post_link( $id, 'raw' ),
-					'next'         => 'The draft still has the original text. Translate the title, content and excerpt with sitetwine/update-post.',
+					'next'         => 'The draft still has the original text. Translate the title, content and excerpt with hitchmcp/update-post.',
 				);
 			}
 		);
@@ -618,7 +618,7 @@ final class PolylangPack extends BasePack {
 			$id = (int) $key;
 			if ( ! get_post( $id ) ) {
 				/* translators: %d: post id. */
-				return Support::error( 'sitetwine_missing_post', sprintf( __( 'Post %d no longer exists, so this change cannot be undone.', 'sitetwine' ), $id ) );
+				return Support::error( 'hitchmcp_missing_post', sprintf( __( 'Post %d no longer exists, so this change cannot be undone.', 'hitchmcp' ), $id ) );
 			}
 			return current_user_can( 'edit_post', $id ) ? true : Support::forbidden();
 		};
@@ -653,7 +653,7 @@ final class PolylangPack extends BasePack {
 					return true;
 				},
 				/* translators: %s: post label. */
-				'label'   => static fn( string $key ): string => sprintf( __( 'Language of %s', 'sitetwine' ), \Sitetwine\JournalTypes::post_label( $key ) ),
+				'label'   => static fn( string $key ): string => sprintf( __( 'Language of %s', 'hitchmcp' ), \HitchMCP\JournalTypes::post_label( $key ) ),
 				'can'     => $can,
 				'flush'   => $flush,
 			)
@@ -688,7 +688,7 @@ final class PolylangPack extends BasePack {
 				},
 				'remove'  => static fn(): bool => true,
 				/* translators: %s: post label. */
-				'label'   => static fn( string $key ): string => sprintf( __( 'Translations of %s', 'sitetwine' ), \Sitetwine\JournalTypes::post_label( $key ) ),
+				'label'   => static fn( string $key ): string => sprintf( __( 'Translations of %s', 'hitchmcp' ), \HitchMCP\JournalTypes::post_label( $key ) ),
 				'can'     => $can,
 				'flush'   => $flush,
 			)
