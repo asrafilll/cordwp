@@ -2,12 +2,12 @@
 /**
  * Base class for the built-in packs: abilities are declared once in definitions().
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Packs;
+namespace Sitetwine\Packs;
 
 /**
  * Declares abilities as data so abilities() and register() never drift apart.
@@ -16,7 +16,7 @@ abstract class BasePack implements Pack {
 
 	/**
 	 * Ability definitions, keyed by "<verb>-<noun>". The full name becomes
-	 * cordwp/<pack id>-<verb>-<noun>. Building the list must not call the plugin.
+	 * sitetwine/<pack id>-<verb>-<noun>. Building the list must not call the plugin.
 	 *
 	 * @return array<string, array{label: string, description: string, input: array<string, mixed>, execute: callable, permission: callable, annotations?: array<string, bool>}>
 	 */
@@ -24,7 +24,7 @@ abstract class BasePack implements Pack {
 
 	/** Full ability name for a "<verb>-<noun>" suffix. */
 	public function name( string $suffix ): string {
-		return 'cordwp/' . $this->id() . '-' . $suffix;
+		return 'sitetwine/' . $this->id() . '-' . $suffix;
 	}
 
 	/** @return string[] */

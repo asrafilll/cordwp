@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name: CordWP demo data (local only)
+ * Plugin Name: Sitetwine demo data (local only)
  * Description: Sample abilities from other "plugins" and sample packs, so the admin
  * screens can be checked with realistic data. Load it as an mu-plugin in wp-env only.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -72,9 +72,9 @@ add_action(
 			'Change site settings',
 			'wordpress',
 			$w,
-			static fn( $input ) => \CordWP\Journal::write(
+			static fn( $input ) => \Sitetwine\Journal::write(
 				'wordpress/update-tagline',
-				static function ( \CordWP\ChangeSet $cs ) use ( $input ) {
+				static function ( \Sitetwine\ChangeSet $cs ) use ( $input ) {
 					$cs->option_before( 'blogdescription' );
 					update_option( 'blogdescription', (string) ( $input['tagline'] ?? 'Kopi sangrai segar dari Bandung' ) );
 					return array( 'ok' => true );
@@ -87,17 +87,17 @@ add_action(
 // Screenshots without installing every plugin: show some real packs as found. Their
 // abilities are not registered (register() does nothing), only the Settings tab changes.
 add_filter(
-	'cordwp_packs',
+	'sitetwine_packs',
 	static function ( $packs ) {
-		if ( ! interface_exists( '\CordWP\Packs\Pack' ) ) {
+		if ( ! interface_exists( '\Sitetwine\Packs\Pack' ) ) {
 			return $packs;
 		}
 		foreach ( array( 'kadence', 'yoast', 'polylang', 'woocommerce', 'acf' ) as $id ) {
 			if ( ! isset( $packs[ $id ] ) || $packs[ $id ]->detect() ) {
 				continue;
 			}
-			$packs[ $id ] = new class( $packs[ $id ] ) implements \CordWP\Packs\Pack {
-				public function __construct( private \CordWP\Packs\Pack $real ) {}
+			$packs[ $id ] = new class( $packs[ $id ] ) implements \Sitetwine\Packs\Pack {
+				public function __construct( private \Sitetwine\Packs\Pack $real ) {}
 				public function id(): string { return $this->real->id(); }
 				public function label(): string { return $this->real->label(); }
 				public function description(): string { return $this->real->description(); }
@@ -110,11 +110,11 @@ add_filter(
 	}
 );
 
-// Keep screenshots comparable with the design: no core update nag on CordWP screens.
+// Keep screenshots comparable with the design: no core update nag on Sitetwine screens.
 add_action(
 	'admin_init',
 	static function () {
-		if ( isset( $_GET['page'] ) && str_starts_with( sanitize_key( wp_unslash( $_GET['page'] ) ), 'cordwp' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		if ( isset( $_GET['page'] ) && str_starts_with( sanitize_key( wp_unslash( $_GET['page'] ) ), 'sitetwine' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			remove_action( 'admin_notices', 'update_nag', 3 );
 			remove_action( 'network_admin_notices', 'update_nag', 3 );
 		}

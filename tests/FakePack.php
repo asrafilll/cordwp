@@ -2,13 +2,13 @@
 /**
  * A third-party pack used by PacksTest.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
-namespace CordWP\Tests;
+namespace Sitetwine\Tests;
 
-use CordWP\Packs\BasePack;
-use CordWP\Packs\Support;
+use Sitetwine\Packs\BasePack;
+use Sitetwine\Packs\Support;
 
 /**
  * A minimal third-party pack, as documented in docs/architecture.md.

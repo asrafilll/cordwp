@@ -1,30 +1,30 @@
 <?php
 /**
- * Registers the CordWP ability category and core abilities.
+ * Registers the Sitetwine ability category and core abilities.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace Sitetwine\Abilities;
 
 final class Registry {
 
-	public const CATEGORY = 'cordwp';
+	public const CATEGORY = 'sitetwine';
 
 	/** Our abilities, exposed directly as MCP tools so small models do not need discovery first. */
 	public const CORE = array(
-		'cordwp/site-info',
-		'cordwp/list-posts',
-		'cordwp/get-post',
-		'cordwp/create-post',
-		'cordwp/update-post',
-		'cordwp/get-blocks',
-		'cordwp/update-block',
-		'cordwp/upload-media',
-		'cordwp/list-changes',
-		'cordwp/undo',
+		'sitetwine/site-info',
+		'sitetwine/list-posts',
+		'sitetwine/get-post',
+		'sitetwine/create-post',
+		'sitetwine/update-post',
+		'sitetwine/get-blocks',
+		'sitetwine/update-block',
+		'sitetwine/upload-media',
+		'sitetwine/list-changes',
+		'sitetwine/undo',
 	);
 
 	public static function register(): void {
@@ -36,8 +36,8 @@ final class Registry {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'CordWP', 'cordwp' ),
-				'description' => __( 'Site content and change history, with undo.', 'cordwp' ),
+				'label'       => __( 'Sitetwine', 'sitetwine' ),
+				'description' => __( 'Site content and change history, with undo.', 'sitetwine' ),
 			)
 		);
 	}

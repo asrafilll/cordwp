@@ -5,15 +5,15 @@
  * Uses Yoast's documented post meta keys (prefix `_yoast_wpseo_`) and the
  * `wpseo_titles` option through WPSEO_Options when it is available.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Packs;
+namespace Sitetwine\Packs;
 
-use CordWP\ChangeSet;
-use CordWP\Journal;
+use Sitetwine\ChangeSet;
+use Sitetwine\Journal;
 use WP_Error;
 
 /**
@@ -32,7 +32,7 @@ final class YoastPack extends BasePack {
 	}
 
 	public function description(): string {
-		return __( 'Read and change Yoast SEO titles, descriptions, focus keyphrases, social previews and robots settings.', 'cordwp' );
+		return __( 'Read and change Yoast SEO titles, descriptions, focus keyphrases, social previews and robots settings.', 'sitetwine' );
 	}
 
 	public function detect(): bool {
@@ -86,8 +86,8 @@ final class YoastPack extends BasePack {
 
 		return array(
 			'get-seo'              => array(
-				'label'       => __( 'Get Yoast SEO fields', 'cordwp' ),
-				'description' => __( 'Yoast SEO fields of one post (title, description, focus keyphrase, robots, canonical, social, primary category) with its SEO and readability scores.', 'cordwp' ),
+				'label'       => __( 'Get Yoast SEO fields', 'sitetwine' ),
+				'description' => __( 'Yoast SEO fields of one post (title, description, focus keyphrase, robots, canonical, social, primary category) with its SEO and readability scores.', 'sitetwine' ),
 				'input'       => Support::schema( array( 'id' => Support::id_property() ), array( 'id' ) ),
 				'execute'     => array( $this, 'get' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
@@ -97,16 +97,16 @@ final class YoastPack extends BasePack {
 				),
 			),
 			'update-seo'           => array(
-				'label'       => __( 'Update Yoast SEO fields', 'cordwp' ),
-				'description' => __( 'Change Yoast SEO fields of one post. Only fields you pass change. Returns a diff and a change_id for cordwp/undo.', 'cordwp' ),
+				'label'       => __( 'Update Yoast SEO fields', 'sitetwine' ),
+				'description' => __( 'Change Yoast SEO fields of one post. Only fields you pass change. Returns a diff and a change_id for sitetwine/undo.', 'sitetwine' ),
 				'input'       => Support::schema( $fields, array( 'id' ) ),
 				'execute'     => array( $this, 'update' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
 				'annotations' => array( 'idempotent' => true ),
 			),
 			'get-site-settings'    => array(
-				'label'       => __( 'Get Yoast SEO site settings', 'cordwp' ),
-				'description' => __( 'The title separator Yoast uses in SEO titles, and the separators you can choose.', 'cordwp' ),
+				'label'       => __( 'Get Yoast SEO site settings', 'sitetwine' ),
+				'description' => __( 'The title separator Yoast uses in SEO titles, and the separators you can choose.', 'sitetwine' ),
 				'input'       => Support::schema( array() ),
 				'execute'     => array( $this, 'get_site' ),
 				'permission'  => static fn(): bool => current_user_can( 'manage_options' ),
@@ -116,13 +116,13 @@ final class YoastPack extends BasePack {
 				),
 			),
 			'update-site-settings' => array(
-				'label'       => __( 'Update Yoast SEO site settings', 'cordwp' ),
-				'description' => __( 'Change the title separator (%%sep%%) used in SEO titles across the site. Returns a change_id for cordwp/undo.', 'cordwp' ),
+				'label'       => __( 'Update Yoast SEO site settings', 'sitetwine' ),
+				'description' => __( 'Change the title separator (%%sep%%) used in SEO titles across the site. Returns a change_id for sitetwine/undo.', 'sitetwine' ),
 				'input'       => Support::schema(
 					array(
 						'separator' => array(
 							'type'        => 'string',
-							'description' => 'Separator id from cordwp/yoast-get-site-settings, like sc-dash or sc-pipe.',
+							'description' => 'Separator id from sitetwine/yoast-get-site-settings, like sc-dash or sc-pipe.',
 						),
 						'dry_run'   => Support::dry_run_property(),
 					),
@@ -295,7 +295,7 @@ final class YoastPack extends BasePack {
 		$new = (string) $input['separator'];
 		if ( ! isset( $choices[ $new ] ) ) {
 			/* translators: %s: list of separator ids. */
-			return Support::error( 'cordwp_bad_value', sprintf( __( 'Unknown separator. Choose one of: %s.', 'cordwp' ), implode( ', ', array_keys( $choices ) ) ) );
+			return Support::error( 'sitetwine_bad_value', sprintf( __( 'Unknown separator. Choose one of: %s.', 'sitetwine' ), implode( ', ', array_keys( $choices ) ) ) );
 		}
 		$old  = self::current_separator();
 		$diff = array(
@@ -324,7 +324,7 @@ final class YoastPack extends BasePack {
 				\WPSEO_Options::set( 'separator', $new );
 				$saved = self::current_separator();
 				if ( $saved !== $new ) {
-					return Support::error( 'cordwp_write_failed', __( 'Yoast did not save the separator.', 'cordwp' ), 500 );
+					return Support::error( 'sitetwine_write_failed', __( 'Yoast did not save the separator.', 'sitetwine' ), 500 );
 				}
 				return array(
 					'dry_run'   => false,

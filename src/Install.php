@@ -2,15 +2,15 @@
 /**
  * Database tables, activation and deactivation.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP;
+namespace Sitetwine;
 
 /**
- * Creates and upgrades the CordWP tables.
+ * Creates and upgrades the Sitetwine tables.
  */
 final class Install {
 
@@ -35,7 +35,7 @@ final class Install {
 
 	/** Creates or upgrades tables when the stored schema version is older. */
 	public static function maybe_upgrade(): void {
-		if ( get_option( 'cordwp_db_version' ) !== self::DB_VERSION ) {
+		if ( get_option( 'sitetwine_db_version' ) !== self::DB_VERSION ) {
 			self::create_tables();
 		}
 	}
@@ -43,7 +43,7 @@ final class Install {
 	/** Full table name with the site prefix. */
 	public static function table( string $name ): string {
 		global $wpdb;
-		return $wpdb->prefix . 'cordwp_' . $name;
+		return $wpdb->prefix . 'sitetwine_' . $name;
 	}
 
 	/** Creates or alters the tables with dbDelta. */
@@ -102,6 +102,6 @@ final class Install {
 			) {$charset};"
 		);
 
-		update_option( 'cordwp_db_version', self::DB_VERSION, false );
+		update_option( 'sitetwine_db_version', self::DB_VERSION, false );
 	}
 }

@@ -10,12 +10,12 @@
  * working, and presenting a rotated one again revokes the whole sign-in (grant),
  * because it means the token leaked. Only sha256 hashes are stored.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\OAuth;
+namespace Sitetwine\OAuth;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin tables named from $wpdb->prefix; values are always prepared.
 
@@ -51,7 +51,7 @@ final class Tokens {
 	 */
 	public static function create_code( array $data ): string {
 		global $wpdb;
-		$code = self::random( 'cordwp_c_' );
+		$code = self::random( 'sitetwine_c_' );
 		$wpdb->insert(
 			Schema::codes(),
 			array(
@@ -99,7 +99,7 @@ final class Tokens {
 		if ( '' !== $grant_id ) {
 			self::revoke_grant( $grant_id );
 		}
-		return new WP_Error( 'invalid_grant', __( 'This sign-in code was already used, so the connection made with it was ended for safety. Start the connection again.', 'cordwp' ) );
+		return new WP_Error( 'invalid_grant', __( 'This sign-in code was already used, so the connection made with it was ended for safety. Start the connection again.', 'sitetwine' ) );
 	}
 
 	/**
@@ -109,7 +109,7 @@ final class Tokens {
 	 */
 	public static function exchange_code( string $code, string $client_id, string $redirect_uri, string $verifier, string $resource_url ) {
 		global $wpdb;
-		$invalid = new WP_Error( 'invalid_grant', __( 'The sign-in code is invalid or expired. Start the connection again.', 'cordwp' ) );
+		$invalid = new WP_Error( 'invalid_grant', __( 'The sign-in code is invalid or expired. Start the connection again.', 'sitetwine' ) );
 		if ( '' === $code || strlen( $code ) > 100 ) {
 			return $invalid;
 		}
@@ -126,20 +126,20 @@ final class Tokens {
 			return $invalid;
 		}
 		if ( ! hash_equals( (string) $data['client_id'], $client_id ) ) {
-			return new WP_Error( 'invalid_grant', __( 'The code was issued to another app.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The code was issued to another app.', 'sitetwine' ) );
 		}
 		if ( ! empty( $data['redirect_uri_given'] ) && ! hash_equals( (string) $data['redirect_uri'], $redirect_uri ) ) {
-			return new WP_Error( 'invalid_grant', __( 'redirect_uri does not match the sign-in request.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'redirect_uri does not match the sign-in request.', 'sitetwine' ) );
 		}
 		if ( ! self::pkce_ok( $verifier, (string) $data['code_challenge'] ) ) {
-			return new WP_Error( 'invalid_grant', __( 'PKCE check failed: code_verifier does not match.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'PKCE check failed: code_verifier does not match.', 'sitetwine' ) );
 		}
 		if ( '' !== $resource_url && ! Discovery::is_our_resource( $resource_url ) ) {
-			return new WP_Error( 'invalid_target', __( 'Tokens are only issued for this site\'s MCP endpoint.', 'cordwp' ) );
+			return new WP_Error( 'invalid_target', __( 'Tokens are only issued for this site\'s MCP endpoint.', 'sitetwine' ) );
 		}
 		$user = get_userdata( (int) $data['user_id'] );
 		if ( ! $user ) {
-			return new WP_Error( 'invalid_grant', __( 'The user who approved this app no longer exists.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The user who approved this app no longer exists.', 'sitetwine' ) );
 		}
 
 		// Single use, decided by the database: of two concurrent exchanges only one claims the row.
@@ -156,7 +156,7 @@ final class Tokens {
 		$state = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT used FROM %i WHERE code_hash = %s', Schema::codes(), $code_hash ) );
 		if ( self::CODE_USED !== $state ) {
 			self::revoke_grant( $grant_id );
-			return new WP_Error( 'invalid_grant', __( 'This sign-in code was already used, so the connection made with it was ended for safety. Start the connection again.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'This sign-in code was already used, so the connection made with it was ended for safety. Start the connection again.', 'sitetwine' ) );
 		}
 		return $tokens;
 	}
@@ -172,8 +172,8 @@ final class Tokens {
 	/** @return array<string, mixed> */
 	private static function issue( string $grant_id, string $client_id, int $user_id, string $scope, string $resource_url ): array {
 		global $wpdb;
-		$access  = self::random( 'cordwp_a_' );
-		$refresh = self::random( 'cordwp_r_' );
+		$access  = self::random( 'sitetwine_a_' );
+		$refresh = self::random( 'sitetwine_r_' );
 		$now     = time();
 
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -211,29 +211,29 @@ final class Tokens {
 	public static function refresh( string $refresh, string $client_id, string $resource_url ) {
 		global $wpdb;
 		if ( '' === $refresh ) {
-			return new WP_Error( 'invalid_request', __( 'refresh_token is missing.', 'cordwp' ) );
+			return new WP_Error( 'invalid_request', __( 'refresh_token is missing.', 'sitetwine' ) );
 		}
 		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE refresh_hash = %s', Schema::tokens(), self::hash( $refresh ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( ! $row ) {
-			return new WP_Error( 'invalid_grant', __( 'The refresh token is not valid. Connect the app again.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The refresh token is not valid. Connect the app again.', 'sitetwine' ) );
 		}
 		if ( self::ROTATED === (int) $row['revoked'] ) {
 			// Someone presented an old refresh token: assume it leaked and end the whole sign-in.
 			self::revoke_grant( (string) $row['grant_id'] );
-			return new WP_Error( 'invalid_grant', __( 'This refresh token was already used, so the connection was ended for safety. Connect the app again.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'This refresh token was already used, so the connection was ended for safety. Connect the app again.', 'sitetwine' ) );
 		}
 		if ( self::ACTIVE !== (int) $row['revoked'] || strtotime( (string) $row['refresh_expires'] . ' UTC' ) < time() ) {
-			return new WP_Error( 'invalid_grant', __( 'The connection ended. Connect the app again.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The connection ended. Connect the app again.', 'sitetwine' ) );
 		}
 		if ( ! hash_equals( (string) $row['client_id'], $client_id ) ) {
-			return new WP_Error( 'invalid_grant', __( 'The refresh token was issued to another app.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The refresh token was issued to another app.', 'sitetwine' ) );
 		}
 		if ( '' !== $resource_url && ! Discovery::is_our_resource( $resource_url ) ) {
-			return new WP_Error( 'invalid_target', __( 'Tokens are only issued for this site\'s MCP endpoint.', 'cordwp' ) );
+			return new WP_Error( 'invalid_target', __( 'Tokens are only issued for this site\'s MCP endpoint.', 'sitetwine' ) );
 		}
 		if ( ! get_userdata( (int) $row['user_id'] ) ) {
 			self::revoke_grant( (string) $row['grant_id'] );
-			return new WP_Error( 'invalid_grant', __( 'The user who approved this app no longer exists.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The user who approved this app no longer exists.', 'sitetwine' ) );
 		}
 
 		// Rotate: only one request can flip ACTIVE -> ROTATED, so a race cannot mint two token pairs.
@@ -246,7 +246,7 @@ final class Tokens {
 			)
 		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( 1 !== $flipped ) {
-			return new WP_Error( 'invalid_grant', __( 'The refresh token was just used. Try again.', 'cordwp' ) );
+			return new WP_Error( 'invalid_grant', __( 'The refresh token was just used. Try again.', 'sitetwine' ) );
 		}
 
 		return self::issue( (string) $row['grant_id'], (string) $row['client_id'], (int) $row['user_id'], (string) $row['scope'], (string) $row['resource'] );
@@ -258,7 +258,7 @@ final class Tokens {
 	 * @return array<string, mixed>|null Token row.
 	 */
 	public static function validate_access( string $token ): ?array {
-		if ( ! str_starts_with( $token, 'cordwp_a_' ) || strlen( $token ) > 100 ) {
+		if ( ! str_starts_with( $token, 'sitetwine_a_' ) || strlen( $token ) > 100 ) {
 			return null;
 		}
 		global $wpdb;
@@ -289,7 +289,7 @@ final class Tokens {
 	public static function revoke_token( string $token, string $client_id ): void {
 		global $wpdb;
 		$hash = self::hash( $token );
-		$col  = str_starts_with( $token, 'cordwp_r_' ) ? 'refresh_hash' : 'access_hash';
+		$col  = str_starts_with( $token, 'sitetwine_r_' ) ? 'refresh_hash' : 'access_hash';
 		$row  = $wpdb->get_row( $wpdb->prepare( 'SELECT id, grant_id, client_id FROM %i WHERE %i = %s', Schema::tokens(), $col, $hash ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( ! $row || ( '' !== $client_id && ! hash_equals( (string) $row['client_id'], $client_id ) ) ) {
 			return;

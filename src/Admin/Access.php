@@ -2,14 +2,14 @@
 /**
  * Who may see and do what in the admin screens.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace Sitetwine\Admin;
 
-use CordWP\Settings;
+use Sitetwine\Settings;
 
 /**
  * Capability checks for the admin screens.

@@ -6,15 +6,15 @@
  * formatted) and written with update_field( $key, $value, $post_id ). Undo records
  * the field's meta row and its `_name` reference row.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Packs;
+namespace Sitetwine\Packs;
 
-use CordWP\ChangeSet;
-use CordWP\Journal;
+use Sitetwine\ChangeSet;
+use Sitetwine\Journal;
 use WP_Error;
 
 /**
@@ -39,7 +39,7 @@ final class AcfPack extends BasePack {
 	}
 
 	public function description(): string {
-		return __( 'See which custom fields a post has, read their values and change them with type checks.', 'cordwp' );
+		return __( 'See which custom fields a post has, read their values and change them with type checks.', 'sitetwine' );
 	}
 
 	public function detect(): bool {
@@ -59,8 +59,8 @@ final class AcfPack extends BasePack {
 		$id = Support::id_property();
 		return array(
 			'list-fields'   => array(
-				'label'       => __( 'List custom fields', 'cordwp' ),
-				'description' => __( 'ACF field groups and fields (key, name, label, type, choices) for a post, or for a content type.', 'cordwp' ),
+				'label'       => __( 'List custom fields', 'sitetwine' ),
+				'description' => __( 'ACF field groups and fields (key, name, label, type, choices) for a post, or for a content type.', 'sitetwine' ),
 				'input'       => Support::schema(
 					array(
 						'id'        => $id,
@@ -81,8 +81,8 @@ final class AcfPack extends BasePack {
 				),
 			),
 			'get-fields'    => array(
-				'label'       => __( 'Get custom field values', 'cordwp' ),
-				'description' => __( 'Stored ACF values of a post (images as ids, dates as Ymd). Repeater, group and flexible content come back with sub field names.', 'cordwp' ),
+				'label'       => __( 'Get custom field values', 'sitetwine' ),
+				'description' => __( 'Stored ACF values of a post (images as ids, dates as Ymd). Repeater, group and flexible content come back with sub field names.', 'sitetwine' ),
 				'input'       => Support::schema(
 					array(
 						'id'     => $id,
@@ -102,8 +102,8 @@ final class AcfPack extends BasePack {
 				),
 			),
 			'update-fields' => array(
-				'label'       => __( 'Update custom field values', 'cordwp' ),
-				'description' => __( 'Change ACF values of a post: {"values": {"field_name": value}}. Checks types (text, number, select, true/false, image id, url, email, date YYYY-MM-DD and more). Returns a diff and a change_id for cordwp/undo.', 'cordwp' ),
+				'label'       => __( 'Update custom field values', 'sitetwine' ),
+				'description' => __( 'Change ACF values of a post: {"values": {"field_name": value}}. Checks types (text, number, select, true/false, image id, url, email, date YYYY-MM-DD and more). Returns a diff and a change_id for sitetwine/undo.', 'sitetwine' ),
 				'input'       => Support::schema(
 					array(
 						'id'      => $id,
@@ -310,11 +310,11 @@ final class AcfPack extends BasePack {
 		} elseif ( ! empty( $input['post_type'] ) ) {
 			$type = get_post_type_object( (string) $input['post_type'] );
 			if ( ! $type || ! current_user_can( $type->cap->edit_posts ) ) {
-				return Support::error( 'cordwp_bad_type', __( 'Unknown content type, or you cannot edit it.', 'cordwp' ) );
+				return Support::error( 'sitetwine_bad_type', __( 'Unknown content type, or you cannot edit it.', 'sitetwine' ) );
 			}
 			$filter = array( 'post_type' => $type->name );
 		} else {
-			return Support::error( 'cordwp_bad_value', __( 'Pass a post id or a post_type.', 'cordwp' ) );
+			return Support::error( 'sitetwine_bad_value', __( 'Pass a post id or a post_type.', 'sitetwine' ) );
 		}
 		$groups = array();
 		foreach ( self::groups( $filter ) as $group ) {
@@ -347,7 +347,7 @@ final class AcfPack extends BasePack {
 				$field = self::find( $fields, $name );
 				if ( null === $field ) {
 					/* translators: %s: field name. */
-					return Support::error( 'cordwp_unknown_field', sprintf( __( 'This post has no custom field "%s". cordwp/acf-list-fields lists them.', 'cordwp' ), $name ), 404 );
+					return Support::error( 'sitetwine_unknown_field', sprintf( __( 'This post has no custom field "%s". sitetwine/acf-list-fields lists them.', 'sitetwine' ), $name ), 404 );
 				}
 				$pick[ (string) $field['name'] ] = $field;
 			}
@@ -398,14 +398,14 @@ final class AcfPack extends BasePack {
 		$type  = (string) ( $field['type'] ?? '' );
 		$name  = (string) ( $field['name'] ?? '' );
 		$empty = null === $value || '' === $value || array() === $value;
-		$bad   = static fn( string $message ): WP_Error => Support::error( 'cordwp_bad_value', $name . ': ' . $message );
+		$bad   = static fn( string $message ): WP_Error => Support::error( 'sitetwine_bad_value', $name . ': ' . $message );
 
 		if ( ! in_array( $type, self::WRITABLE, true ) ) {
 			/* translators: 1: field name. 2: field type. */
-			return Support::error( 'cordwp_not_supported', sprintf( __( '%1$s is a %2$s field; writing that type is not supported yet. Edit it in wp-admin.', 'cordwp' ), $name, $type ), 501 );
+			return Support::error( 'sitetwine_not_supported', sprintf( __( '%1$s is a %2$s field; writing that type is not supported yet. Edit it in wp-admin.', 'sitetwine' ), $name, $type ), 501 );
 		}
 		if ( $empty && ! empty( $field['required'] ) && 'true_false' !== $type ) {
-			return $bad( __( 'this field is required.', 'cordwp' ) );
+			return $bad( __( 'this field is required.', 'sitetwine' ) );
 		}
 
 		switch ( $type ) {
@@ -413,12 +413,12 @@ final class AcfPack extends BasePack {
 			case 'textarea':
 			case 'wysiwyg':
 				if ( ! is_scalar( $value ) && null !== $value ) {
-					return $bad( __( 'expected text.', 'cordwp' ) );
+					return $bad( __( 'expected text.', 'sitetwine' ) );
 				}
 				$value = (string) $value;
 				if ( ! empty( $field['maxlength'] ) && mb_strlen( $value ) > (int) $field['maxlength'] ) {
 					/* translators: %d: number of characters. */
-					return $bad( sprintf( __( 'at most %d characters.', 'cordwp' ), (int) $field['maxlength'] ) );
+					return $bad( sprintf( __( 'at most %d characters.', 'sitetwine' ), (int) $field['maxlength'] ) );
 				}
 				return $value;
 
@@ -428,15 +428,15 @@ final class AcfPack extends BasePack {
 					return '';
 				}
 				if ( ! is_numeric( $value ) ) {
-					return $bad( __( 'expected a number.', 'cordwp' ) );
+					return $bad( __( 'expected a number.', 'sitetwine' ) );
 				}
 				if ( isset( $field['min'] ) && '' !== $field['min'] && (float) $value < (float) $field['min'] ) {
 					/* translators: %s: minimum. */
-					return $bad( sprintf( __( 'must be at least %s.', 'cordwp' ), (string) $field['min'] ) );
+					return $bad( sprintf( __( 'must be at least %s.', 'sitetwine' ), (string) $field['min'] ) );
 				}
 				if ( isset( $field['max'] ) && '' !== $field['max'] && (float) $value > (float) $field['max'] ) {
 					/* translators: %s: maximum. */
-					return $bad( sprintf( __( 'must be at most %s.', 'cordwp' ), (string) $field['max'] ) );
+					return $bad( sprintf( __( 'must be at most %s.', 'sitetwine' ), (string) $field['max'] ) );
 				}
 				return (string) $value;
 
@@ -445,14 +445,14 @@ final class AcfPack extends BasePack {
 					return '';
 				}
 				$email = sanitize_email( (string) $value );
-				return is_email( $email ) ? $email : $bad( __( 'expected an email address.', 'cordwp' ) );
+				return is_email( $email ) ? $email : $bad( __( 'expected an email address.', 'sitetwine' ) );
 
 			case 'url':
 				return Support::url( $value, $name );
 
 			case 'true_false':
 				if ( ! is_bool( $value ) && ! in_array( $value, array( 0, 1, '0', '1' ), true ) ) {
-					return $bad( __( 'expected true or false.', 'cordwp' ) );
+					return $bad( __( 'expected true or false.', 'sitetwine' ) );
 				}
 				return $value ? 1 : 0;
 
@@ -469,7 +469,7 @@ final class AcfPack extends BasePack {
 				}
 				$raw = (string) $value;
 				if ( ! preg_match( '/^(\d{4})-?(\d{2})-?(\d{2})$/', $raw, $m ) || ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
-					return $bad( __( 'expected a date like 2026-12-31.', 'cordwp' ) );
+					return $bad( __( 'expected a date like 2026-12-31.', 'sitetwine' ) );
 				}
 				return $m[1] . $m[2] . $m[3];
 
@@ -482,7 +482,7 @@ final class AcfPack extends BasePack {
 				}
 				$list = is_array( $value ) ? $value : array( $value );
 				if ( ! $multiple && count( $list ) > 1 ) {
-					return $bad( __( 'pick one choice.', 'cordwp' ) );
+					return $bad( __( 'pick one choice.', 'sitetwine' ) );
 				}
 				$out = array();
 				foreach ( $list as $item ) {
@@ -494,7 +494,7 @@ final class AcfPack extends BasePack {
 					$by_label = array_search( $item, array_map( 'strval', $choices ), true );
 					if ( false === $by_label ) {
 						/* translators: %s: list of choices. */
-						return $bad( sprintf( __( 'not one of the choices: %s.', 'cordwp' ), implode( ', ', array_map( 'strval', array_keys( $choices ) ) ) ) );
+						return $bad( sprintf( __( 'not one of the choices: %s.', 'sitetwine' ), implode( ', ', array_map( 'strval', array_keys( $choices ) ) ) ) );
 					}
 					$out[] = (string) $by_label;
 				}
@@ -516,7 +516,7 @@ final class AcfPack extends BasePack {
 		}
 		$values = is_array( $input['values'] ?? null ) ? $input['values'] : array();
 		if ( ! $values ) {
-			return Support::error( 'cordwp_nothing_to_change', __( 'Pass at least one field in values.', 'cordwp' ) );
+			return Support::error( 'sitetwine_nothing_to_change', __( 'Pass at least one field in values.', 'sitetwine' ) );
 		}
 		$fields = self::post_fields( $post->ID );
 		$plan   = array();
@@ -525,7 +525,7 @@ final class AcfPack extends BasePack {
 			$field = self::find( $fields, (string) $name_or_key );
 			if ( null === $field ) {
 				/* translators: %s: field name. */
-				return Support::error( 'cordwp_unknown_field', sprintf( __( 'This post has no custom field "%s". cordwp/acf-list-fields lists them.', 'cordwp' ), (string) $name_or_key ), 404 );
+				return Support::error( 'sitetwine_unknown_field', sprintf( __( 'This post has no custom field "%s". sitetwine/acf-list-fields lists them.', 'sitetwine' ), (string) $name_or_key ), 404 );
 			}
 			$store = self::validate( $field, $value );
 			if ( is_wp_error( $store ) ) {

@@ -74,15 +74,15 @@ function SettingSwitch( { id, checked, onChange } ) {
 function historyLabel( days ) {
 	switch ( days ) {
 		case 30:
-			return __( '30 days', 'cordwp' );
+			return __( '30 days', 'sitetwine' );
 		case 90:
-			return __( '90 days', 'cordwp' );
+			return __( '90 days', 'sitetwine' );
 		case 180:
-			return __( '6 months', 'cordwp' );
+			return __( '6 months', 'sitetwine' );
 		case 365:
-			return __( '1 year', 'cordwp' );
+			return __( '1 year', 'sitetwine' );
 		default:
-			return __( '10 years', 'cordwp' );
+			return __( '10 years', 'sitetwine' );
 	}
 }
 
@@ -113,8 +113,8 @@ export default function Settings( { tab = 'general' } ) {
 
 	const head = (
 		<PageHead
-			title={ __( 'Settings', 'cordwp' ) }
-			subtitle={ __( 'Saved as you go.', 'cordwp' ) }
+			title={ __( 'Settings', 'sitetwine' ) }
+			subtitle={ __( 'Saved as you go.', 'sitetwine' ) }
 		/>
 	);
 
@@ -150,16 +150,16 @@ export default function Settings( { tab = 'general' } ) {
 	const tabs = [
 		{
 			id: 'general',
-			label: __( 'General', 'cordwp' ),
+			label: __( 'General', 'sitetwine' ),
 			Icon: SlidersHorizontal,
 		},
-		{ id: 'history', label: __( 'History', 'cordwp' ), Icon: History },
+		{ id: 'history', label: __( 'History', 'sitetwine' ), Icon: History },
 		{
 			id: 'plugins',
-			label: __( 'Plugin support', 'cordwp' ),
+			label: __( 'Plugin support', 'sitetwine' ),
 			Icon: Puzzle,
 		},
-		{ id: 'advanced', label: __( 'Advanced', 'cordwp' ), Icon: Code },
+		{ id: 'advanced', label: __( 'Advanced', 'sitetwine' ), Icon: Code },
 	];
 	const current = tabs.some( ( t ) => t.id === tab ) ? tab : 'general';
 
@@ -171,12 +171,12 @@ export default function Settings( { tab = 'general' } ) {
 				} );
 				const a = document.createElement( 'a' );
 				a.href = URL.createObjectURL( blob );
-				a.download = 'cordwp-settings.json';
+				a.download = 'sitetwine-settings.json';
 				document.body.appendChild( a );
 				a.click();
 				a.remove();
 				setTimeout( () => URL.revokeObjectURL( a.href ), 1000 );
-				notify.success( __( 'Settings downloaded.', 'cordwp' ) );
+				notify.success( __( 'Settings downloaded.', 'sitetwine' ) );
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) );
 
@@ -192,8 +192,8 @@ export default function Settings( { tab = 'general' } ) {
 				} catch {
 					throw {
 						message: __(
-							'This file isn’t a CordWP settings file.',
-							'cordwp'
+							'This file isn’t a Sitetwine settings file.',
+							'sitetwine'
 						),
 					};
 				}
@@ -206,7 +206,7 @@ export default function Settings( { tab = 'general' } ) {
 				setData( next );
 				setEnabled( next.settings.enabled );
 				notify.success(
-					__( 'Settings loaded from the file.', 'cordwp' )
+					__( 'Settings loaded from the file.', 'sitetwine' )
 				);
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) )
@@ -228,7 +228,7 @@ export default function Settings( { tab = 'general' } ) {
 							'Deleted %s saved change.',
 							'Deleted %s saved changes.',
 							next.deleted,
-							'cordwp'
+							'sitetwine'
 						),
 						num( next.deleted )
 					)
@@ -257,7 +257,7 @@ export default function Settings( { tab = 'general' } ) {
 				className="flex items-start gap-8 max-md:flex-col max-md:gap-4"
 			>
 				<TabsList
-					aria-label={ __( 'Settings sections', 'cordwp' ) }
+					aria-label={ __( 'Settings sections', 'sitetwine' ) }
 					className="w-[200px] shrink-0 flex-col gap-0.5 max-md:w-full max-md:flex-row max-md:overflow-x-auto"
 				>
 					{ tabs.map( ( { id, label, Icon } ) => (
@@ -280,17 +280,17 @@ export default function Settings( { tab = 'general' } ) {
 						value="general"
 						className="flex flex-col gap-5"
 					>
-						<Section title={ __( 'Access', 'cordwp' ) }>
+						<Section title={ __( 'Access', 'sitetwine' ) }>
 							<Row
-								id="cordwp-enabled"
-								title={ __( 'AI access', 'cordwp' ) }
+								id="sitetwine-enabled"
+								title={ __( 'AI access', 'sitetwine' ) }
 								help={ __(
 									'Pause every AI app at once. Connections stay saved.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<SettingSwitch
-										id="cordwp-enabled"
+										id="sitetwine-enabled"
 										checked={ s.enabled }
 										onChange={ ( v ) =>
 											save(
@@ -298,11 +298,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'AI access is on.',
-															'cordwp'
+															'sitetwine'
 													  )
 													: __(
 															'AI access is paused. AI apps can’t do anything until you turn it back on.',
-															'cordwp'
+															'sitetwine'
 													  )
 											)
 										}
@@ -310,21 +310,21 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="cordwp-role"
+								id="sitetwine-role"
 								title={ __(
 									'Who can connect AI apps',
-									'cordwp'
+									'sitetwine'
 								) }
 								help={ __(
 									'An app gets the same rights as the person who connects it.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<SelectBox
 										className="w-[300px] max-sm:w-full"
 										label={ __(
 											'Who can connect AI apps',
-											'cordwp'
+											'sitetwine'
 										) }
 										value={ s.connect_role }
 										onValueChange={ ( v ) =>
@@ -333,11 +333,11 @@ export default function Settings( { tab = 'general' } ) {
 												v === 'editor'
 													? __(
 															'Saved. Editors can now connect AI apps.',
-															'cordwp'
+															'sitetwine'
 													  )
 													: __(
 															'Saved. Only administrators can connect AI apps now.',
-															'cordwp'
+															'sitetwine'
 													  )
 											)
 										}
@@ -346,14 +346,14 @@ export default function Settings( { tab = 'general' } ) {
 												value: 'administrator',
 												label: __(
 													'Administrators only',
-													'cordwp'
+													'sitetwine'
 												),
 											},
 											{
 												value: 'editor',
 												label: __(
 													'Administrators and Editors',
-													'cordwp'
+													'sitetwine'
 												),
 											},
 										] }
@@ -369,12 +369,12 @@ export default function Settings( { tab = 'general' } ) {
 					>
 						<Section>
 							<Row
-								id="cordwp-days"
-								title={ __( 'Keep history for', 'cordwp' ) }
+								id="sitetwine-days"
+								title={ __( 'Keep history for', 'sitetwine' ) }
 								help={ sprintf(
 									/* translators: %s: size like "14 MB". */ __(
 										'Older changes can’t be undone after this. History uses %s now.',
-										'cordwp'
+										'sitetwine'
 									),
 									data.history.size
 								) }
@@ -383,7 +383,7 @@ export default function Settings( { tab = 'general' } ) {
 										className="w-[300px] max-sm:w-full"
 										label={ __(
 											'Keep history for',
-											'cordwp'
+											'sitetwine'
 										) }
 										value={ String( s.history_days ) }
 										onValueChange={ ( v ) =>
@@ -392,7 +392,7 @@ export default function Settings( { tab = 'general' } ) {
 												sprintf(
 													/* translators: %s: length like "90 days". */ __(
 														'Saved. History is kept for %s.',
-														'cordwp'
+														'sitetwine'
 													),
 													historyLabel( Number( v ) )
 												)
@@ -408,18 +408,18 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="cordwp-reads"
+								id="sitetwine-reads"
 								title={ __(
 									'Show what AI apps only looked at',
-									'cordwp'
+									'sitetwine'
 								) }
 								help={ __(
 									'Adds reads to Activity, like “Claude read 20 posts”. Useful for checking, but makes the list long.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<SettingSwitch
-										id="cordwp-reads"
+										id="sitetwine-reads"
 										checked={ s.show_reads }
 										onChange={ ( v ) =>
 											save(
@@ -427,11 +427,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Saved. Activity now shows reads too.',
-															'cordwp'
+															'sitetwine'
 													  )
 													: __(
 															'Saved. Activity shows only changes.',
-															'cordwp'
+															'sitetwine'
 													  )
 											)
 										}
@@ -439,18 +439,18 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="cordwp-weekly"
+								id="sitetwine-weekly"
 								title={ __(
 									'Email me a weekly summary',
-									'cordwp'
+									'sitetwine'
 								) }
 								help={ __(
 									'A short email to every administrator on Monday morning: what each app changed, anything that failed, and what needs you. No email in a quiet week.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<SettingSwitch
-										id="cordwp-weekly"
+										id="sitetwine-weekly"
 										checked={ s.weekly_email }
 										onChange={ ( v ) =>
 											save(
@@ -458,11 +458,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Saved. Administrators get a summary every Monday when AI apps were busy.',
-															'cordwp'
+															'sitetwine'
 													  )
 													: __(
 															'Saved. No more weekly emails.',
-															'cordwp'
+															'sitetwine'
 													  )
 											)
 										}
@@ -476,7 +476,7 @@ export default function Settings( { tab = 'general' } ) {
 						>
 							<div className="flex min-w-[220px] flex-1 flex-col gap-1">
 								<h2 className="text-14 font-semibold text-ink">
-									{ __( 'Delete all history', 'cordwp' ) }
+									{ __( 'Delete all history', 'sitetwine' ) }
 								</h2>
 								<p className="text-13 leading-[1.5] text-ink3">
 									{ sprintf(
@@ -484,7 +484,7 @@ export default function Settings( { tab = 'general' } ) {
 											'Removes %s saved change. Nothing on your site changes, but you can’t undo it anymore.',
 											'Removes %s saved changes. Nothing on your site changes, but you can’t undo those changes anymore.',
 											data.history.count,
-											'cordwp'
+											'sitetwine'
 										),
 										num( data.history.count )
 									) }
@@ -495,7 +495,7 @@ export default function Settings( { tab = 'general' } ) {
 								disabled={ ! data.history.count }
 								onClick={ () => setConfirmDelete( true ) }
 							>
-								{ __( 'Delete history', 'cordwp' ) }
+								{ __( 'Delete history', 'sitetwine' ) }
 							</Button>
 						</Card>
 					</TabsContent>
@@ -506,8 +506,8 @@ export default function Settings( { tab = 'general' } ) {
 					>
 						<p className="text-14 leading-[1.5] text-ink2">
 							{ __(
-								'CordWP adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves.',
-								'cordwp'
+								'Sitetwine adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves.',
+								'sitetwine'
 							) }
 						</p>
 						{ data.packs.length ? (
@@ -533,7 +533,7 @@ export default function Settings( { tab = 'general' } ) {
 										<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 											<div className="flex flex-wrap items-center gap-2">
 												<span
-													id={ `cordwp-pack-${ p.id }` }
+													id={ `sitetwine-pack-${ p.id }` }
 													className={ cn(
 														'text-14 font-semibold',
 														p.plugin_active
@@ -547,7 +547,7 @@ export default function Settings( { tab = 'general' } ) {
 													<Badge tone="ok">
 														{ __(
 															'Found on your site',
-															'cordwp'
+															'sitetwine'
 														) }
 													</Badge>
 												) }
@@ -557,14 +557,14 @@ export default function Settings( { tab = 'general' } ) {
 													? p.description
 													: __(
 															'Not installed',
-															'cordwp'
+															'sitetwine'
 													  ) }
 											</span>
 										</div>
 										{ p.plugin_active && (
 											<Switch
 												checked={ p.enabled }
-												aria-labelledby={ `cordwp-pack-${ p.id }` }
+												aria-labelledby={ `sitetwine-pack-${ p.id }` }
 												onCheckedChange={ ( v ) => {
 													const list = v
 														? s.packs_disabled.filter(
@@ -597,14 +597,14 @@ export default function Settings( { tab = 'general' } ) {
 															? sprintf(
 																	/* translators: %s: plugin. */ __(
 																		'%s support is on.',
-																		'cordwp'
+																		'sitetwine'
 																	),
 																	p.name
 															  )
 															: sprintf(
 																	/* translators: %s: plugin. */ __(
 																		'%s support is off.',
-																		'cordwp'
+																		'sitetwine'
 																	),
 																	p.name
 															  )
@@ -624,13 +624,13 @@ export default function Settings( { tab = 'general' } ) {
 								<h2 className="font-display text-17 font-bold text-ink">
 									{ __(
 										'No extra plugin support yet',
-										'cordwp'
+										'sitetwine'
 									) }
 								</h2>
 								<p className="max-w-[460px] text-14 leading-[1.5] text-ink2">
 									{ __(
-										'AI apps can still use any tools your plugins add. When CordWP has extra support for one of your plugins, it shows up here.',
-										'cordwp'
+										'AI apps can still use any tools your plugins add. When Sitetwine has extra support for one of your plugins, it shows up here.',
+										'sitetwine'
 									) }
 								</p>
 							</Card>
@@ -643,14 +643,14 @@ export default function Settings( { tab = 'general' } ) {
 					>
 						<Section>
 							<Row
-								id="cordwp-link"
+								id="sitetwine-link"
 								title={ __(
 									'Site link for AI apps',
-									'cordwp'
+									'sitetwine'
 								) }
 								help={ __(
 									'Paste this into any app that supports MCP.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<div className="flex min-w-0 max-w-full items-center gap-2">
@@ -670,34 +670,34 @@ export default function Settings( { tab = 'general' } ) {
 															notify.success(
 																__(
 																	'Link copied.',
-																	'cordwp'
+																	'sitetwine'
 																)
 															),
 														() =>
 															notify.error(
 																__(
 																	'Couldn’t copy. Select the link and copy it yourself.',
-																	'cordwp'
+																	'sitetwine'
 																)
 															)
 													)
 											}
 										>
-											{ __( 'Copy', 'cordwp' ) }
+											{ __( 'Copy', 'sitetwine' ) }
 										</Button>
 									</div>
 								}
 							/>
 							<Row
-								id="cordwp-devlog"
-								title={ __( 'Developer log', 'cordwp' ) }
+								id="sitetwine-devlog"
+								title={ __( 'Developer log', 'sitetwine' ) }
 								help={ __(
 									'Writes one line to the PHP error log for every failed call (wp-content/debug.log when WP_DEBUG_LOG is on). Turn on only when someone is fixing a problem.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<SettingSwitch
-										id="cordwp-devlog"
+										id="sitetwine-devlog"
 										checked={ s.dev_log }
 										onChange={ ( v ) =>
 											save(
@@ -705,11 +705,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Developer log is on. Turn it off when you’re done.',
-															'cordwp'
+															'sitetwine'
 													  )
 													: __(
 															'Developer log is off.',
-															'cordwp'
+															'sitetwine'
 													  )
 											)
 										}
@@ -717,18 +717,18 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="cordwp-remove"
+								id="sitetwine-remove"
 								title={ __(
-									'Remove all CordWP data when I delete the plugin',
-									'cordwp'
+									'Remove all Sitetwine data when I delete the plugin',
+									'sitetwine'
 								) }
 								help={ __(
 									'History and settings are deleted with the plugin. Off means they stay, so reinstalling picks up where you left off. Sign-in connections always end when the plugin is deleted.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<SettingSwitch
-										id="cordwp-remove"
+										id="sitetwine-remove"
 										checked={ s.remove_data }
 										onChange={ ( v ) =>
 											save(
@@ -736,11 +736,11 @@ export default function Settings( { tab = 'general' } ) {
 												v
 													? __(
 															'Saved. Deleting the plugin will remove all its data.',
-															'cordwp'
+															'sitetwine'
 													  )
 													: __(
 															'Saved. Your data stays if you delete the plugin.',
-															'cordwp'
+															'sitetwine'
 													  )
 											)
 										}
@@ -748,19 +748,19 @@ export default function Settings( { tab = 'general' } ) {
 								}
 							/>
 							<Row
-								id="cordwp-move"
+								id="sitetwine-move"
 								title={ __(
 									'Move settings to another site',
-									'cordwp'
+									'sitetwine'
 								) }
 								help={ __(
 									'Download your settings as a file, or load a file from another site.',
-									'cordwp'
+									'sitetwine'
 								) }
 								control={
 									<div className="flex gap-2">
 										<Button size="sm" onClick={ download }>
-											{ __( 'Download', 'cordwp' ) }
+											{ __( 'Download', 'sitetwine' ) }
 										</Button>
 										<Button
 											size="sm"
@@ -768,7 +768,7 @@ export default function Settings( { tab = 'general' } ) {
 												fileRef.current?.click()
 											}
 										>
-											{ __( 'Load file', 'cordwp' ) }
+											{ __( 'Load file', 'sitetwine' ) }
 										</Button>
 										<input
 											ref={ fileRef }
@@ -792,8 +792,8 @@ export default function Settings( { tab = 'general' } ) {
 			<ConfirmDialog
 				open={ confirmDelete }
 				onOpenChange={ setConfirmDelete }
-				title={ __( 'Delete all history?', 'cordwp' ) }
-				confirmLabel={ __( 'Delete history', 'cordwp' ) }
+				title={ __( 'Delete all history?', 'sitetwine' ) }
+				confirmLabel={ __( 'Delete history', 'sitetwine' ) }
 				tone="danger"
 				busy={ deleting }
 				onConfirm={ deleteHistory }
@@ -803,7 +803,7 @@ export default function Settings( { tab = 'general' } ) {
 						'This removes %s saved change. Nothing on your site changes, but you won’t be able to undo it.',
 						'This removes %s saved changes. Nothing on your site changes, but you won’t be able to undo any of them.',
 						data.history.count,
-						'cordwp'
+						'sitetwine'
 					),
 					num( data.history.count )
 				) }

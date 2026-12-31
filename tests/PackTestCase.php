@@ -2,16 +2,16 @@
 /**
  * Shared helpers for pack tests.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
-namespace CordWP\Tests;
+namespace Sitetwine\Tests;
 
-use CordWP\Journal;
-use CordWP\Packs\Packs;
+use Sitetwine\Journal;
+use Sitetwine\Packs\Packs;
 
 /**
- * Base for pack tests. With CORDWP_TESTS_NO_PACK_PLUGINS=1 the third-party
+ * Base for pack tests. With SITETWINE_TESTS_NO_PACK_PLUGINS=1 the third-party
  * plugins are not loaded: tests that need them skip, and test_inactive runs.
  */
 abstract class PackTestCase extends TestCase {
@@ -21,7 +21,7 @@ abstract class PackTestCase extends TestCase {
 
 	/** Skips when the pack's plugin is not loaded in this run. */
 	protected function need_plugin(): void {
-		if ( ! CORDWP_TESTS_PACK_PLUGINS ) {
+		if ( ! SITETWINE_TESTS_PACK_PLUGINS ) {
 			$this->markTestSkipped( 'Pack plugins are not loaded in this run.' );
 		}
 		$this->assertSame( Packs::STATUS_ACTIVE, Packs::all()[ $this->pack_id() ]['status'], 'The plugin is loaded, so the pack is active.' );
@@ -31,21 +31,21 @@ abstract class PackTestCase extends TestCase {
 		$pack = Packs::all()[ $this->pack_id() ];
 		$this->assertNotEmpty( $pack['abilities'] );
 		foreach ( $pack['abilities'] as $name ) {
-			$this->assertStringStartsWith( 'cordwp/' . $this->pack_id() . '-', $name );
+			$this->assertStringStartsWith( 'sitetwine/' . $this->pack_id() . '-', $name );
 		}
-		if ( CORDWP_TESTS_PACK_PLUGINS ) {
+		if ( SITETWINE_TESTS_PACK_PLUGINS ) {
 			$this->assertSame( Packs::STATUS_ACTIVE, $pack['status'] );
 			foreach ( $pack['abilities'] as $name ) {
 				$this->assertTrue( wp_has_ability( $name ), "{$name} is registered" );
 				$this->assertSame( Packs::category( $this->pack_id() ), wp_get_ability( $name )->get_category() );
 			}
 		} else {
-			// Plugin missing: the pack reports it and registers nothing; the rest of CordWP works.
+			// Plugin missing: the pack reports it and registers nothing; the rest of Sitetwine works.
 			$this->assertSame( Packs::STATUS_NOT_INSTALLED, $pack['status'] );
 			foreach ( $pack['abilities'] as $name ) {
 				$this->assertFalse( wp_has_ability( $name ), "{$name} is not registered" );
 			}
-			$this->assertTrue( wp_has_ability( 'cordwp/site-info' ) );
+			$this->assertTrue( wp_has_ability( 'sitetwine/site-info' ) );
 		}
 	}
 
@@ -56,7 +56,7 @@ abstract class PackTestCase extends TestCase {
 	 * @return mixed
 	 */
 	protected function undo( string $change_id, array $extra = array() ) {
-		return $this->run_ability( 'cordwp/undo', array( 'change_id' => $change_id ) + $extra );
+		return $this->run_ability( 'sitetwine/undo', array( 'change_id' => $change_id ) + $extra );
 	}
 
 	/** Asserts the result is a WP_Error with that code. */
@@ -70,7 +70,7 @@ abstract class PackTestCase extends TestCase {
 		$adapter = Journal::adapter( $type );
 		$this->assertArrayHasKey( 'can', $adapter );
 		$result = ( $adapter['can'] )( $key, 'restore', null );
-		$this->assertErrorCode( 'cordwp_pack_unavailable', $result );
+		$this->assertErrorCode( 'sitetwine_pack_unavailable', $result );
 	}
 
 	/** Runs a callback as if the action were firing (registration functions check doing_action()). */

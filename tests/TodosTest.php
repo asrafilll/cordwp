@@ -2,28 +2,28 @@
 /**
  * Home "Needs you": repeated failures share one card; refusals the admin caused stay out.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
-namespace CordWP\Tests;
+namespace Sitetwine\Tests;
 
-use CordWP\Admin\Todos;
-use CordWP\Gate;
-use CordWP\Install;
+use Sitetwine\Admin\Todos;
+use Sitetwine\Gate;
+use Sitetwine\Install;
 
 /**
- * @covers \CordWP\Admin\Todos
+ * @covers \Sitetwine\Admin\Todos
  */
 final class TodosTest extends TestCase {
 
 	public function set_up(): void {
 		parent::set_up();
 		$this->login( 'administrator' );
-		set_transient( 'cordwp_health', array(), 600 );
+		set_transient( 'sitetwine_health', array(), 600 );
 	}
 
 	public function tear_down(): void {
-		delete_transient( 'cordwp_health' );
+		delete_transient( 'sitetwine_health' );
 		parent::tear_down();
 	}
 
@@ -51,12 +51,12 @@ final class TodosTest extends TestCase {
 	}
 
 	public function test_repeated_failures_share_one_card_and_admin_choices_stay_out(): void {
-		$this->add_failure( 'cordwp/get-post', 'error', 'No post with that id.' );
-		$this->add_failure( 'cordwp/get-post', 'error', 'No post with that id.' );
-		$last = $this->add_failure( 'cordwp/get-post', 'error', 'No post with that id.' );
-		$this->add_failure( 'cordwp/update-post', 'error', 'The title is too long.' );
-		$this->add_failure( 'cordwp/site-info', 'denied', Gate::reason_paused() );
-		$this->add_failure( 'cordwp/delete-post', 'denied', Gate::reason_turned_off() );
+		$this->add_failure( 'sitetwine/get-post', 'error', 'No post with that id.' );
+		$this->add_failure( 'sitetwine/get-post', 'error', 'No post with that id.' );
+		$last = $this->add_failure( 'sitetwine/get-post', 'error', 'No post with that id.' );
+		$this->add_failure( 'sitetwine/update-post', 'error', 'The title is too long.' );
+		$this->add_failure( 'sitetwine/site-info', 'denied', Gate::reason_paused() );
+		$this->add_failure( 'sitetwine/delete-post', 'denied', Gate::reason_turned_off() );
 
 		$cards = $this->failure_cards();
 		$this->assertCount( 2, $cards );
@@ -66,13 +66,13 @@ final class TodosTest extends TestCase {
 	}
 
 	public function test_dismissing_hides_the_group_until_it_happens_again(): void {
-		$this->add_failure( 'cordwp/get-post', 'error', 'No post with that id.' );
-		$this->add_failure( 'cordwp/get-post', 'error', 'No post with that id.' );
+		$this->add_failure( 'sitetwine/get-post', 'error', 'No post with that id.' );
+		$this->add_failure( 'sitetwine/get-post', 'error', 'No post with that id.' );
 		$card = $this->failure_cards()[0];
 		Todos::dismiss( $card['id'] );
 		$this->assertCount( 0, $this->failure_cards() );
 
-		$this->add_failure( 'cordwp/get-post', 'error', 'No post with that id.' );
+		$this->add_failure( 'sitetwine/get-post', 'error', 'No post with that id.' );
 		$cards = $this->failure_cards();
 		$this->assertCount( 1, $cards );
 		$this->assertStringNotContainsString( 'times)', $cards[0]['title'] );

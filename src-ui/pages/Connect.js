@@ -37,7 +37,7 @@ import { notify } from '../components/ui/toast';
 const ucfirst = ( text ) => text.charAt( 0 ).toUpperCase() + text.slice( 1 );
 
 function copy( text, message ) {
-	const done = () => notify.success( message || __( 'Copied.', 'cordwp' ) );
+	const done = () => notify.success( message || __( 'Copied.', 'sitetwine' ) );
 	if ( navigator.clipboard?.writeText ) {
 		return navigator.clipboard
 			.writeText( text )
@@ -45,7 +45,7 @@ function copy( text, message ) {
 				notify.error(
 					__(
 						'Couldn’t copy. Select the text and copy it yourself.',
-						'cordwp'
+						'sitetwine'
 					)
 				)
 			);
@@ -62,14 +62,14 @@ function copy( text, message ) {
 
 function Stepper( { step } ) {
 	const steps = [
-		__( 'Choose your app', 'cordwp' ),
-		__( 'Add your site', 'cordwp' ),
-		__( 'Allow access', 'cordwp' ),
+		__( 'Choose your app', 'sitetwine' ),
+		__( 'Add your site', 'sitetwine' ),
+		__( 'Allow access', 'sitetwine' ),
 	];
 	return (
 		<ol
 			className="flex flex-wrap items-center gap-3"
-			aria-label={ __( 'Steps', 'cordwp' ) }
+			aria-label={ __( 'Steps', 'sitetwine' ) }
 		>
 			{ steps.map( ( label, i ) => {
 				const n = i + 1;
@@ -131,17 +131,17 @@ function ChooseApp( { clients } ) {
 	return (
 		<Page className="gap-6">
 			<PageHead
-				title={ __( 'Connect an AI app', 'cordwp' ) }
+				title={ __( 'Connect an AI app', 'sitetwine' ) }
 				subtitle={ __(
 					'Your AI app gets its own access. You can disconnect it any time.',
-					'cordwp'
+					'sitetwine'
 				) }
 			/>
 			<Stepper step={ 1 } />
 			<RadioGroup
 				value={ choice }
 				onValueChange={ setChoice }
-				aria-label={ __( 'AI app', 'cordwp' ) }
+				aria-label={ __( 'AI app', 'sitetwine' ) }
 				className="grid-cols-[repeat(auto-fill,minmax(240px,1fr))]"
 			>
 				{ clients.map( ( c ) => (
@@ -155,7 +155,7 @@ function ChooseApp( { clients } ) {
 						<span className="flex w-full items-center">
 							{ c.key === 'other' ? (
 								<span
-									className="flex h-9 w-9 items-center justify-center rounded-lg bg-cordwp-bg text-muted"
+									className="flex h-9 w-9 items-center justify-center rounded-lg bg-sitetwine-bg text-muted"
 									aria-hidden="true"
 								>
 									<Plug className="h-[18px] w-[18px]" />
@@ -174,7 +174,7 @@ function ChooseApp( { clients } ) {
 							<span className="flex-1" />
 							{ c.key === 'claude' && (
 								<Badge tone="ok">
-									{ __( 'Easiest', 'cordwp' ) }
+									{ __( 'Easiest', 'sitetwine' ) }
 								</Badge>
 							) }
 						</span>
@@ -191,7 +191,7 @@ function ChooseApp( { clients } ) {
 				<p className="flex-1 text-13 text-subtle">
 					{ __(
 						'Not sure? Pick the app you already chat with every day.',
-						'cordwp'
+						'sitetwine'
 					) }
 				</p>
 				<Button
@@ -200,7 +200,7 @@ function ChooseApp( { clients } ) {
 				>
 					{
 						/* translators: %s: app name. */ sprintf(
-							__( 'Continue with %s', 'cordwp' ),
+							__( 'Continue with %s', 'sitetwine' ),
 							chosen?.name || ''
 						)
 					}
@@ -277,7 +277,7 @@ function Connected( { client } ) {
 				{ ucfirst(
 					sprintf(
 						/* translators: %s: app name. */
-						__( '%s is connected', 'cordwp' ),
+						__( '%s is connected', 'sitetwine' ),
 						client.name
 					)
 				) }
@@ -286,7 +286,7 @@ function Connected( { client } ) {
 				{ sprintf(
 					/* translators: %1$s: app name. */ __(
 						'Try asking %1$s: “Show me my last 5 blog posts” or “Fix the typos on my About page”. Every change %1$s makes appears in Activity, with an Undo button.',
-						'cordwp'
+						'sitetwine'
 					),
 					client.name
 				) }
@@ -296,10 +296,10 @@ function Connected( { client } ) {
 					variant="primary"
 					onClick={ () => navigate( '/activity' ) }
 				>
-					{ __( 'Go to Activity', 'cordwp' ) }
+					{ __( 'Go to Activity', 'sitetwine' ) }
 				</Button>
 				<Button onClick={ () => navigate( '/connect' ) }>
-					{ __( 'Connect another app', 'cordwp' ) }
+					{ __( 'Connect another app', 'sitetwine' ) }
 				</Button>
 			</div>
 		</Card>
@@ -328,11 +328,11 @@ function ClientHead( { client } ) {
 			<div className="flex min-w-0 flex-1 flex-col gap-1">
 				<h1 className="font-display text-26 font-bold text-ink max-sm:text-22">
 					{ client.key === 'other'
-						? __( 'Connect another app', 'cordwp' )
+						? __( 'Connect another app', 'sitetwine' )
 						: sprintf(
 								/* translators: %s: app name. */ __(
 									'Connect %s',
-									'cordwp'
+									'sitetwine'
 								),
 								client.name
 						  ) }
@@ -354,21 +354,21 @@ function Tips( { client } ) {
 						className="h-4 w-4 text-accent"
 						aria-hidden="true"
 					/>
-					{ __( 'On your phone?', 'cordwp' ) }
+					{ __( 'On your phone?', 'sitetwine' ) }
 				</h2>
 				<p className="text-13 leading-[1.5] text-ink2">
 					{ host
 						? sprintf(
 								/* translators: 1: website, 2: app name. */ __(
 									'Add it once on %1$s in a browser. The %2$s app picks it up by itself.',
-									'cordwp'
+									'sitetwine'
 								),
 								host,
 								client.name
 						  )
 						: __(
 								'Add it once in a browser on your computer. The phone app picks it up by itself.',
-								'cordwp'
+								'sitetwine'
 						  ) }
 				</p>
 			</Card>
@@ -378,7 +378,7 @@ function Tips( { client } ) {
 						className="h-4 w-4 text-accent"
 						aria-hidden="true"
 					/>
-					{ __( 'Not working?', 'cordwp' ) }
+					{ __( 'Not working?', 'sitetwine' ) }
 				</h2>
 				<p className="text-13 leading-[1.5] text-ink2">
 					{ isAdmin ? (
@@ -387,17 +387,17 @@ function Tips( { client } ) {
 								href={ href( '/health' ) }
 								className="font-semibold text-accent hover:underline"
 							>
-								{ __( 'Run the health check.', 'cordwp' ) }
+								{ __( 'Run the health check.', 'sitetwine' ) }
 							</a>{ ' ' }
 							{ __(
 								'It finds host settings that block AI apps and can fix most of them.',
-								'cordwp'
+								'sitetwine'
 							) }
 						</>
 					) : (
 						__(
-							'Ask your site administrator to run the CordWP health check.',
-							'cordwp'
+							'Ask your site administrator to run the Sitetwine health check.',
+							'sitetwine'
 						)
 					) }
 				</p>
@@ -425,7 +425,7 @@ function SignIn( { client, onUseKey } ) {
 					sprintf(
 						/* translators: %s: app name. */ __(
 							'%s is connected.',
-							'cordwp'
+							'sitetwine'
 						),
 						client.name
 					)
@@ -451,7 +451,7 @@ function SignIn( { client, onUseKey } ) {
 						<h2 className="font-display text-17 font-bold text-ink">
 							{
 								/* translators: %s: app name. */ sprintf(
-									__( 'Add your site to %s', 'cordwp' ),
+									__( 'Add your site to %s', 'sitetwine' ),
 									client.name
 								)
 							}
@@ -463,14 +463,14 @@ function SignIn( { client, onUseKey } ) {
 										? sprintf(
 												/* translators: %s: app name. */ __(
 													'%s opens with your site’s name and link already filled in. Check it and press Add.',
-													'cordwp'
+													'sitetwine'
 												),
 												client.name
 										  )
 										: sprintf(
 												/* translators: %s: app name. */ __(
 													'%s opens and asks to add your site. Press Install or Add.',
-													'cordwp'
+													'sitetwine'
 												),
 												client.name
 										  ) }
@@ -488,7 +488,7 @@ function SignIn( { client, onUseKey } ) {
 										>
 											{
 												/* translators: %s: app name. */ sprintf(
-													__( 'Add to %s', 'cordwp' ),
+													__( 'Add to %s', 'sitetwine' ),
 													client.name
 												)
 											}
@@ -503,14 +503,14 @@ function SignIn( { client, onUseKey } ) {
 											? sprintf(
 													/* translators: %s: website. */ __(
 														'Opens %s in a new tab',
-														'cordwp'
+														'sitetwine'
 													),
 													info.host
 											  )
 											: sprintf(
 													/* translators: %s: app name. */ __(
 														'Opens the %s app on this computer',
-														'cordwp'
+														'sitetwine'
 													),
 													client.name
 											  ) }
@@ -525,14 +525,14 @@ function SignIn( { client, onUseKey } ) {
 							</ol>
 						) }
 						{ oneLine ? (
-							<div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-line bg-cordwp-bg py-2 pl-3.5 pr-2">
+							<div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-line bg-sitetwine-bg py-2 pl-3.5 pr-2">
 								<span className="text-13 text-ink3">
 									{ client.url
 										? __(
 												'Or paste this link yourself:',
-												'cordwp'
+												'sitetwine'
 										  )
-										: __( 'Your site’s link:', 'cordwp' ) }
+										: __( 'Your site’s link:', 'sitetwine' ) }
 								</span>
 								<code
 									className="min-w-0 flex-1 truncate font-mono text-13 text-ink"
@@ -545,11 +545,11 @@ function SignIn( { client, onUseKey } ) {
 									onClick={ () =>
 										copy(
 											client.config,
-											__( 'Copied.', 'cordwp' )
+											__( 'Copied.', 'sitetwine' )
 										)
 									}
 								>
-									{ __( 'Copy', 'cordwp' ) }
+									{ __( 'Copy', 'sitetwine' ) }
 								</Button>
 							</div>
 						) : (
@@ -565,12 +565,12 @@ function SignIn( { client, onUseKey } ) {
 												client.config,
 												__(
 													'Copied. Paste it where the steps say.',
-													'cordwp'
+													'sitetwine'
 												)
 											)
 										}
 									>
-										{ __( 'Copy', 'cordwp' ) }
+										{ __( 'Copy', 'sitetwine' ) }
 									</Button>
 								</div>
 							</div>
@@ -586,7 +586,7 @@ function SignIn( { client, onUseKey } ) {
 					</span>
 					<div className="flex min-w-0 flex-1 flex-col gap-3">
 						<h2 className="font-display text-17 font-bold text-ink">
-							{ __( 'Press Allow', 'cordwp' ) }
+							{ __( 'Press Allow', 'sitetwine' ) }
 						</h2>
 						<p className="text-14 leading-[1.5] text-ink2">
 							{ ucfirst(
@@ -594,7 +594,7 @@ function SignIn( { client, onUseKey } ) {
 									/* translators: %s: app name. */
 									__(
 										'%s opens a page on your site. Check it shows your name, then press Allow. You’ll see it here right away.',
-										'cordwp'
+										'sitetwine'
 									),
 									client.name
 								)
@@ -610,7 +610,7 @@ function SignIn( { client, onUseKey } ) {
 							/>
 							{
 								/* translators: %s: app name. */ sprintf(
-									__( 'Waiting for %s…', 'cordwp' ),
+									__( 'Waiting for %s…', 'sitetwine' ),
 									client.name
 								)
 							}
@@ -620,10 +620,10 @@ function SignIn( { client, onUseKey } ) {
 			</Card>
 			<p className="text-13 text-ink2">
 				{ client.key === 'other'
-					? __( 'App can’t sign in?', 'cordwp' )
+					? __( 'App can’t sign in?', 'sitetwine' )
 					: sprintf(
 							/* translators: %s: app name. */
-							__( '%s can’t sign in?', 'cordwp' ),
+							__( '%s can’t sign in?', 'sitetwine' ),
 							client.name
 					  ) }{ ' ' }
 				<button
@@ -631,7 +631,7 @@ function SignIn( { client, onUseKey } ) {
 					className="rounded font-semibold text-accent hover:text-accent-ink hover:underline"
 					onClick={ onUseKey }
 				>
-					{ __( 'Use an app key instead', 'cordwp' ) }
+					{ __( 'Use an app key instead', 'sitetwine' ) }
 				</button>
 			</p>
 			<Tips client={ client } />
@@ -653,7 +653,7 @@ function Manual( { client, username, onBack } ) {
 			: sprintf(
 					/* translators: %s: app name. */ __(
 						'%s on my computer',
-						'cordwp'
+						'sitetwine'
 					),
 					client.name
 			  )
@@ -673,7 +673,7 @@ function Manual( { client, username, onBack } ) {
 					sprintf(
 						/* translators: %s: app name. */ __(
 							'%s is connected.',
-							'cordwp'
+							'sitetwine'
 						),
 						client.name
 					)
@@ -686,7 +686,7 @@ function Manual( { client, username, onBack } ) {
 		e.preventDefault();
 		if ( ! label.trim() ) {
 			setErr(
-				__( 'Give the key a name, like “Zed on my laptop”.', 'cordwp' )
+				__( 'Give the key a name, like “Zed on my laptop”.', 'sitetwine' )
 			);
 			return;
 		}
@@ -699,7 +699,7 @@ function Manual( { client, username, onBack } ) {
 			.then( ( res ) => {
 				setKey( res );
 				notify.success(
-					__( 'Key created. Copy the settings now.', 'cordwp' )
+					__( 'Key created. Copy the settings now.', 'sitetwine' )
 				);
 			} )
 			.catch( ( error ) => setErr( errorMessage( error ) ) )
@@ -713,7 +713,7 @@ function Manual( { client, username, onBack } ) {
 	const config = ( client.key_config || '' )
 		.replace(
 			'paste-your-app-key',
-			key ? key.password : __( 'create a key first', 'cordwp' )
+			key ? key.password : __( 'create a key first', 'sitetwine' )
 		)
 		.replace( 'your-username', key?.username || username );
 
@@ -722,34 +722,34 @@ function Manual( { client, username, onBack } ) {
 			<Stepper step={ key ? 3 : 2 } />
 			<Card className="flex flex-col gap-[18px] p-7 max-sm:p-5">
 				<h2 className="text-15 font-semibold text-text">
-					{ __( '1. Create a key for this app', 'cordwp' ) }
+					{ __( '1. Create a key for this app', 'sitetwine' ) }
 				</h2>
 				<form
 					className="flex flex-wrap items-start gap-2"
 					onSubmit={ create }
 				>
 					<div className="flex w-[320px] flex-col gap-1.5 max-sm:w-full">
-						<label htmlFor="cordwp-key-name" className="sr-only">
-							{ __( 'Key name', 'cordwp' ) }
+						<label htmlFor="sitetwine-key-name" className="sr-only">
+							{ __( 'Key name', 'sitetwine' ) }
 						</label>
 						<Input
-							id="cordwp-key-name"
+							id="sitetwine-key-name"
 							value={ label }
 							maxLength={ 100 }
 							placeholder={ __(
 								'Zed editor on my laptop',
-								'cordwp'
+								'sitetwine'
 							) }
 							onChange={ ( e ) => setLabel( e.target.value ) }
 							disabled={ !! key }
 							aria-invalid={ !! err }
 							aria-describedby={
-								err ? 'cordwp-key-err' : undefined
+								err ? 'sitetwine-key-err' : undefined
 							}
 						/>
 						{ err && (
 							<p
-								id="cordwp-key-err"
+								id="sitetwine-key-err"
 								className="text-13 text-red-bad"
 								role="alert"
 							>
@@ -759,8 +759,8 @@ function Manual( { client, username, onBack } ) {
 					</div>
 					<Button type="submit" loading={ busy } disabled={ !! key }>
 						{ key
-							? __( 'Key created', 'cordwp' )
-							: __( 'Create key', 'cordwp' ) }
+							? __( 'Key created', 'sitetwine' )
+							: __( 'Create key', 'sitetwine' ) }
 					</Button>
 				</form>
 				{ key && (
@@ -775,7 +775,7 @@ function Manual( { client, username, onBack } ) {
 						<p className="text-13 font-medium text-text">
 							{ __(
 								'Copy it now. For your safety we show this key only once.',
-								'cordwp'
+								'sitetwine'
 							) }
 						</p>
 					</div>
@@ -783,7 +783,7 @@ function Manual( { client, username, onBack } ) {
 				<h2 className="text-15 font-semibold text-text">
 					{ __(
 						'2. Paste this into your app’s MCP settings',
-						'cordwp'
+						'sitetwine'
 					) }
 				</h2>
 				<pre
@@ -803,15 +803,15 @@ function Manual( { client, username, onBack } ) {
 								config,
 								__(
 									'Settings copied. Paste them into your app.',
-									'cordwp'
+									'sitetwine'
 								)
 							)
 						}
 					>
-						{ __( 'Copy settings', 'cordwp' ) }
+						{ __( 'Copy settings', 'sitetwine' ) }
 					</Button>
 					<span className="text-13 text-subtle">
-						{ __( 'Needs Node.js on your computer.', 'cordwp' ) }
+						{ __( 'Needs Node.js on your computer.', 'sitetwine' ) }
 					</span>
 				</div>
 				{ onBack && (
@@ -822,12 +822,12 @@ function Manual( { client, username, onBack } ) {
 							onClick={ onBack }
 						>
 							{ client.key === 'other'
-								? __( 'Back to the sign-in link', 'cordwp' )
+								? __( 'Back to the sign-in link', 'sitetwine' )
 								: sprintf(
 										/* translators: %s: app name. */
 										__(
 											'Back to signing in with %s',
-											'cordwp'
+											'sitetwine'
 										),
 										client.name
 								  ) }
@@ -844,12 +844,12 @@ function Manual( { client, username, onBack } ) {
 							aria-hidden="true"
 						/>
 						{ client.key === 'other'
-							? __( 'Waiting for the app to sign in…', 'cordwp' )
+							? __( 'Waiting for the app to sign in…', 'sitetwine' )
 							: sprintf(
 									/* translators: %s: app name. */
 									__(
 										'Waiting for %s to sign in…',
-										'cordwp'
+										'sitetwine'
 									),
 									client.name
 							  ) }
@@ -894,18 +894,18 @@ export default function Connect( { client: clientKey } ) {
 	// "Another app" is a card label. Inside sentences it reads "your app".
 	const client =
 		found && found.key === 'other'
-			? { ...found, name: __( 'your app', 'cordwp' ) }
+			? { ...found, name: __( 'your app', 'sitetwine' ) }
 			: found;
 	if ( ! client ) {
 		return (
 			<Page>
 				<BackLink to="/connect">
-					{ __( 'Choose another app', 'cordwp' ) }
+					{ __( 'Choose another app', 'sitetwine' ) }
 				</BackLink>
 				<ErrorState
 					message={ __(
 						'That app isn’t in the list. Choose another one.',
-						'cordwp'
+						'sitetwine'
 					) }
 				/>
 			</Page>
@@ -915,7 +915,7 @@ export default function Connect( { client: clientKey } ) {
 		<Page className="items-center gap-6 py-8">
 			<div className="flex w-full max-w-[880px] flex-col gap-5">
 				<BackLink to="/connect">
-					{ __( 'Choose another app', 'cordwp' ) }
+					{ __( 'Choose another app', 'sitetwine' ) }
 				</BackLink>
 				<ClientHead client={ client } />
 				{ ! client.reachable && (
@@ -932,7 +932,7 @@ export default function Connect( { client: clientKey } ) {
 								/* translators: %s: app name. */ sprintf(
 									__(
 										'Your site is only on this computer, so %s on the web can’t reach it. Apps that run on this computer, like Cursor, VS Code or Claude Code, can.',
-										'cordwp'
+										'sitetwine'
 									),
 									client.name
 								)

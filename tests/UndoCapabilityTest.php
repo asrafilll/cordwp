@@ -4,23 +4,23 @@
  * without the publish right, no handing posts to other authors, no writing
  * fields or moving comments they could not write themselves.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
-namespace CordWP\Tests;
+namespace Sitetwine\Tests;
 
-use CordWP\Journal;
-use CordWP\JournalTypes;
+use Sitetwine\Journal;
+use Sitetwine\JournalTypes;
 
 /**
- * @covers \CordWP\Journal
- * @covers \CordWP\JournalTypes
- * @covers \CordWP\CoreTypes
+ * @covers \Sitetwine\Journal
+ * @covers \Sitetwine\JournalTypes
+ * @covers \Sitetwine\CoreTypes
  */
 final class UndoCapabilityTest extends TestCase {
 
 	/** A role that may edit and trash its published posts, but not publish. */
-	private const ROLE = 'cordwp_reviser';
+	private const ROLE = 'sitetwine_reviser';
 
 	private int $me;
 	private int $post;
@@ -48,7 +48,7 @@ final class UndoCapabilityTest extends TestCase {
 		$this->assertTrue( current_user_can( 'edit_post', $this->post ) );
 
 		$change = $this->run_ability(
-			'cordwp/update-post',
+			'sitetwine/update-post',
 			array(
 				'id'     => $this->post,
 				'status' => 'draft',
@@ -60,7 +60,7 @@ final class UndoCapabilityTest extends TestCase {
 
 		$undo = Journal::undo( $change['change_id'] );
 		$this->assertWPError( $undo );
-		$this->assertSame( 'cordwp_forbidden', $undo->get_error_code() );
+		$this->assertSame( 'sitetwine_forbidden', $undo->get_error_code() );
 		$this->assertStringContainsString( 'publish', $undo->get_error_message() );
 		$this->assertSame( 'draft', get_post_status( $this->post ), 'nothing was published' );
 
@@ -76,7 +76,7 @@ final class UndoCapabilityTest extends TestCase {
 
 	public function test_an_administrator_can_undo_the_whole_change(): void {
 		$change = $this->run_ability(
-			'cordwp/update-post',
+			'sitetwine/update-post',
 			array(
 				'id'     => $this->post,
 				'status' => 'draft',
@@ -90,13 +90,13 @@ final class UndoCapabilityTest extends TestCase {
 	}
 
 	public function test_undo_of_a_trash_refuses_to_republish(): void {
-		$trashed = $this->run_ability( 'cordwp/delete-post', array( 'id' => $this->post ) );
+		$trashed = $this->run_ability( 'sitetwine/delete-post', array( 'id' => $this->post ) );
 		$this->assertIsArray( $trashed, is_wp_error( $trashed ) ? $trashed->get_error_message() : '' );
 		$this->assertSame( 'trash', get_post_status( $this->post ) );
 
 		$undo = Journal::undo( $trashed['change_id'] );
 		$this->assertWPError( $undo );
-		$this->assertSame( 'cordwp_forbidden', $undo->get_error_code() );
+		$this->assertSame( 'sitetwine_forbidden', $undo->get_error_code() );
 		$this->assertSame( 'trash', get_post_status( $this->post ) );
 	}
 
@@ -126,7 +126,7 @@ final class UndoCapabilityTest extends TestCase {
 	public function test_meta_undo_honours_the_field_rule(): void {
 		register_post_meta(
 			'post',
-			'cordwp_locked_field',
+			'sitetwine_locked_field',
 			array(
 				'single'        => true,
 				'type'          => 'string',
@@ -134,9 +134,9 @@ final class UndoCapabilityTest extends TestCase {
 			)
 		);
 		$can = Journal::adapter( 'meta:post' )['can'];
-		$this->assertWPError( $can( $this->post . ':cordwp_locked_field' ) );
+		$this->assertWPError( $can( $this->post . ':sitetwine_locked_field' ) );
 		$this->assertTrue( $can( $this->post . ':some_open_field' ) );
-		unregister_post_meta( 'post', 'cordwp_locked_field' );
+		unregister_post_meta( 'post', 'sitetwine_locked_field' );
 	}
 
 	public function test_comment_undo_never_moves_a_comment_to_a_post_the_user_cannot_edit(): void {
@@ -155,7 +155,7 @@ final class UndoCapabilityTest extends TestCase {
 		);
 		$comment = self::factory()->comment->create( array( 'comment_post_ID' => $mine ) );
 		$can     = Journal::adapter( 'comment' )['can'];
-		$state   = \CordWP\CoreTypes::comment_current( (string) $comment );
+		$state   = \Sitetwine\CoreTypes::comment_current( (string) $comment );
 		$this->assertTrue( $can( (string) $comment, 'restore', $state ) );
 		$this->assertWPError( $can( (string) $comment, 'restore', array( 'comment_post_ID' => (string) $foreign ) + $state ) );
 	}

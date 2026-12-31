@@ -63,24 +63,24 @@ function SideBySide( { fields } ) {
 					<div className="grid grid-cols-2 border-b border-[#EDEDEF] max-sm:grid-cols-1">
 						<div className="flex flex-col gap-1.5 bg-diff-delbg px-5 py-3.5">
 							<span className="text-12 font-medium text-subtle">
-								{ __( 'Before', 'cordwp' ) }
+								{ __( 'Before', 'sitetwine' ) }
 							</span>
 							<p className="whitespace-pre-wrap text-14 leading-[1.5] text-text [overflow-wrap:anywhere]">
 								{ f.before || (
 									<em className="text-subtle">
-										{ __( '(empty)', 'cordwp' ) }
+										{ __( '(empty)', 'sitetwine' ) }
 									</em>
 								) }
 							</p>
 						</div>
 						<div className="flex flex-col gap-1.5 bg-diff-addbg px-5 py-3.5">
 							<span className="text-12 font-medium text-subtle">
-								{ __( 'After', 'cordwp' ) }
+								{ __( 'After', 'sitetwine' ) }
 							</span>
 							<p className="whitespace-pre-wrap text-14 leading-[1.5] text-text [overflow-wrap:anywhere]">
 								{ f.after || (
 									<em className="text-subtle">
-										{ __( '(empty)', 'cordwp' ) }
+										{ __( '(empty)', 'sitetwine' ) }
 									</em>
 								) }
 							</p>
@@ -124,14 +124,14 @@ function DiffCard( { fields } ) {
 								className="h-2.5 w-2.5 rounded-[3px] bg-diff-del"
 								aria-hidden="true"
 							/>
-							{ __( 'Removed', 'cordwp' ) }
+							{ __( 'Removed', 'sitetwine' ) }
 						</span>
 						<span className="flex items-center gap-1.5 text-12 font-medium text-ink3">
 							<span
 								className="h-2.5 w-2.5 rounded-[3px] bg-diff-add"
 								aria-hidden="true"
 							/>
-							{ __( 'Added', 'cordwp' ) }
+							{ __( 'Added', 'sitetwine' ) }
 						</span>
 					</>
 				) }
@@ -143,8 +143,8 @@ function DiffCard( { fields } ) {
 						onClick={ () => setSideBySide( ! sideBySide ) }
 					>
 						{ sideBySide
-							? __( 'Switch to one view', 'cordwp' )
-							: __( 'Switch to side by side', 'cordwp' ) }
+							? __( 'Switch to one view', 'sitetwine' )
+							: __( 'Switch to side by side', 'sitetwine' ) }
 					</button>
 				) }
 			</div>
@@ -195,7 +195,7 @@ function DetailSkeleton() {
 		<div
 			className="flex flex-col gap-[18px]"
 			aria-busy="true"
-			aria-label={ __( 'Loading', 'cordwp' ) }
+			aria-label={ __( 'Loading', 'sitetwine' ) }
 		>
 			<div className="flex items-center gap-4">
 				<Skeleton className="h-[52px] w-[52px] rounded-[14px]" />
@@ -225,7 +225,7 @@ export default function ChangeDetail( { id } ) {
 		return (
 			<Page>
 				<BackLink to="/activity">
-					{ __( 'All activity', 'cordwp' ) }
+					{ __( 'All activity', 'sitetwine' ) }
 				</BackLink>
 				<DetailSkeleton />
 			</Page>
@@ -235,7 +235,7 @@ export default function ChangeDetail( { id } ) {
 		return (
 			<Page>
 				<BackLink to="/activity">
-					{ __( 'All activity', 'cordwp' ) }
+					{ __( 'All activity', 'sitetwine' ) }
 				</BackLink>
 				<ErrorState message={ error } onRetry={ () => reload() } />
 			</Page>
@@ -244,7 +244,7 @@ export default function ChangeDetail( { id } ) {
 
 	const { item, fields = [], conflicts = [], tool } = data;
 	const note = '';
-	const app = item.app?.name || __( 'the AI app', 'cordwp' );
+	const app = item.app?.name || __( 'the AI app', 'sitetwine' );
 	const obj = item.object;
 	const isChange = item.kind === 'change';
 	const conflict =
@@ -261,15 +261,15 @@ export default function ChangeDetail( { id } ) {
 			? fields.filter( ( f ) => ! touched.includes( f.key ) )
 			: [];
 
-	let badge = <Badge tone="ok">{ __( 'Saved', 'cordwp' ) }</Badge>;
+	let badge = <Badge tone="ok">{ __( 'Saved', 'sitetwine' ) }</Badge>;
 	if ( item.kind === 'failed' ) {
-		badge = <Badge tone="bad">{ __( 'Failed', 'cordwp' ) }</Badge>;
+		badge = <Badge tone="bad">{ __( 'Failed', 'sitetwine' ) }</Badge>;
 	} else if ( item.kind === 'no_undo' ) {
-		badge = <Badge>{ __( 'No undo', 'cordwp' ) }</Badge>;
+		badge = <Badge>{ __( 'No undo', 'sitetwine' ) }</Badge>;
 	} else if ( item.kind === 'read' ) {
-		badge = <Badge>{ __( 'Read', 'cordwp' ) }</Badge>;
+		badge = <Badge>{ __( 'Read', 'sitetwine' ) }</Badge>;
 	} else if ( item.undone ) {
-		badge = <Badge>{ __( 'Undone', 'cordwp' ) }</Badge>;
+		badge = <Badge>{ __( 'Undone', 'sitetwine' ) }</Badge>;
 	}
 
 	const savedBefore = () => {
@@ -277,7 +277,7 @@ export default function ChangeDetail( { id } ) {
 			return sprintf(
 				/* translators: %s: post type. */ __(
 					'Nothing, this %s is new. Undo moves it to the trash.',
-					'cordwp'
+					'sitetwine'
 				),
 				obj.type
 			);
@@ -286,12 +286,12 @@ export default function ChangeDetail( { id } ) {
 			return sprintf(
 				/* translators: %s: list of fields, e.g. "title and content". */ __(
 					'A copy of the old %s',
-					'cordwp'
+					'sitetwine'
 				),
 				listText( fields.map( ( f ) => f.label.toLowerCase() ) )
 			);
 		}
-		return __( 'A copy of everything it changed', 'cordwp' );
+		return __( 'A copy of everything it changed', 'sitetwine' );
 	};
 
 	const metaBits = [ item.day?.long ];
@@ -301,7 +301,7 @@ export default function ChangeDetail( { id } ) {
 				? sprintf(
 						/* translators: 1: person, 2: time. */ __(
 							'Undone by %1$s at %2$s',
-							'cordwp'
+							'sitetwine'
 						),
 						item.undone_by,
 						item.undone_when
@@ -309,7 +309,7 @@ export default function ChangeDetail( { id } ) {
 				: sprintf(
 						/* translators: %s: person. */ __(
 							'Undone by %s',
-							'cordwp'
+							'sitetwine'
 						),
 						item.undone_by
 				  )
@@ -319,7 +319,7 @@ export default function ChangeDetail( { id } ) {
 	return (
 		<Page>
 			<BackLink to="/activity">
-				{ __( 'All activity', 'cordwp' ) }
+				{ __( 'All activity', 'sitetwine' ) }
 			</BackLink>
 
 			<div className="flex flex-wrap items-center gap-4">
@@ -340,7 +340,7 @@ export default function ChangeDetail( { id } ) {
 									? sprintf(
 											/* translators: 1: app, 2: person. */ __(
 												'%1$s for %2$s',
-												'cordwp'
+												'sitetwine'
 											),
 											app,
 											item.user.name
@@ -365,7 +365,7 @@ export default function ChangeDetail( { id } ) {
 							>
 								{
 									/* translators: %s: post type. */ sprintf(
-										__( 'View %s', 'cordwp' ),
+										__( 'View %s', 'sitetwine' ),
 										obj.type
 									)
 								}
@@ -382,8 +382,8 @@ export default function ChangeDetail( { id } ) {
 								onClick={ () => undo.ask( item ) }
 							>
 								{ item.is_undo
-									? __( 'Redo this change', 'cordwp' )
-									: __( 'Undo this change', 'cordwp' ) }
+									? __( 'Redo this change', 'sitetwine' )
+									: __( 'Undo this change', 'sitetwine' ) }
 							</Button>
 						) }
 				</div>
@@ -404,9 +404,9 @@ export default function ChangeDetail( { id } ) {
 								/* translators: 1: post type, 2: app. */ sprintf(
 									__(
 										'Someone edited this %1$s after %2$s',
-										'cordwp'
+										'sitetwine'
 									),
-									obj?.type || __( 'item', 'cordwp' ),
+									obj?.type || __( 'item', 'sitetwine' ),
 									app
 								)
 							}
@@ -417,7 +417,7 @@ export default function ChangeDetail( { id } ) {
 									? sprintf(
 											/* translators: 1: person, 2: fields, 3: time. */ __(
 												'%1$s changed the %2$s at %3$s.',
-												'cordwp'
+												'sitetwine'
 											),
 											conflict.by,
 											conflict.field_labels
@@ -428,7 +428,7 @@ export default function ChangeDetail( { id } ) {
 									: sprintf(
 											/* translators: 1: person, 2: time. */ __(
 												'%1$s edited it at %2$s.',
-												'cordwp'
+												'sitetwine'
 											),
 											conflict.by,
 											conflict.at
@@ -436,21 +436,21 @@ export default function ChangeDetail( { id } ) {
 								: sprintf(
 										/* translators: %s: time. */ __(
 											'It was edited at %s.',
-											'cordwp'
+											'sitetwine'
 										),
 										conflict.at
 								  ) ) +
 								' ' +
 								__(
 									'Undoing now would also remove that edit.',
-									'cordwp'
+									'sitetwine'
 								) +
 								( safe.length
 									? ' ' +
 									  sprintf(
 											/* translators: %s: fields. */ __(
 												'You can undo only the %s, or undo everything.',
-												'cordwp'
+												'sitetwine'
 											),
 											safe
 												.map( ( f ) =>
@@ -474,7 +474,7 @@ export default function ChangeDetail( { id } ) {
 						>
 							{
 								/* translators: %s: fields. */ sprintf(
-									__( 'Undo %s only', 'cordwp' ),
+									__( 'Undo %s only', 'sitetwine' ),
 									safe
 										.map( ( f ) => f.label.toLowerCase() )
 										.join( ', ' )
@@ -486,7 +486,7 @@ export default function ChangeDetail( { id } ) {
 						variant="primary"
 						onClick={ () => setPartial( { force: true } ) }
 					>
-						{ __( 'Undo everything', 'cordwp' ) }
+						{ __( 'Undo everything', 'sitetwine' ) }
 					</Button>
 				</div>
 			) }
@@ -500,7 +500,7 @@ export default function ChangeDetail( { id } ) {
 				<Note icon={ Info }>
 					{ __(
 						'This tool comes from another plugin and doesn’t save a copy first, so it can’t be undone here.',
-						'cordwp'
+						'sitetwine'
 					) }
 				</Note>
 			) }
@@ -508,7 +508,7 @@ export default function ChangeDetail( { id } ) {
 				<Note icon={ Info }>
 					{ __(
 						'The app only looked. Nothing on your site changed.',
-						'cordwp'
+						'sitetwine'
 					) }
 				</Note>
 			) }
@@ -518,7 +518,7 @@ export default function ChangeDetail( { id } ) {
 				<Note icon={ Info }>
 					{ __(
 						'The values from before and after aren’t available for this change, but it can still be undone.',
-						'cordwp'
+						'sitetwine'
 					) }
 				</Note>
 			) }
@@ -529,7 +529,7 @@ export default function ChangeDetail( { id } ) {
 						/* translators: %s: time. */ sprintf(
 							__(
 								'This is back to how it was before %s.',
-								'cordwp'
+								'sitetwine'
 							),
 							item.when
 						) +
@@ -537,7 +537,7 @@ export default function ChangeDetail( { id } ) {
 							( item.redo_id
 								? __(
 										'The undo itself is in Activity, so you can redo it from there.',
-										'cordwp'
+										'sitetwine'
 								  )
 								: '' )
 					}
@@ -545,12 +545,12 @@ export default function ChangeDetail( { id } ) {
 			) }
 
 			<div className="flex gap-4 max-md:flex-col">
-				<InfoCard label={ __( 'Asked by', 'cordwp' ) }>
+				<InfoCard label={ __( 'Asked by', 'sitetwine' ) }>
 					{ item.user?.name
 						? sprintf(
 								/* translators: 1: person, 2: app. */ __(
 									'%1$s, in %2$s',
-									'cordwp'
+									'sitetwine'
 								),
 								item.user.name,
 								app
@@ -561,7 +561,7 @@ export default function ChangeDetail( { id } ) {
 					<InfoCard
 						label={
 							/* translators: %s: app. */ sprintf(
-								__( 'What %s said', 'cordwp' ),
+								__( 'What %s said', 'sitetwine' ),
 								app
 							)
 						}
@@ -569,12 +569,12 @@ export default function ChangeDetail( { id } ) {
 						“{ note }”
 					</InfoCard>
 				) : (
-					<InfoCard label={ __( 'Tool used', 'cordwp' ) }>
+					<InfoCard label={ __( 'Tool used', 'sitetwine' ) }>
 						{ tool }
 					</InfoCard>
 				) }
 				{ isChange && (
-					<InfoCard label={ __( 'Saved before', 'cordwp' ) }>
+					<InfoCard label={ __( 'Saved before', 'sitetwine' ) }>
 						{ savedBefore() }
 					</InfoCard>
 				) }
@@ -588,16 +588,16 @@ export default function ChangeDetail( { id } ) {
 						? sprintf(
 								/* translators: %s: fields. */ __(
 									'Undo only the %s?',
-									'cordwp'
+									'sitetwine'
 								),
 								partial.label
 						  )
-						: __( 'Undo everything?', 'cordwp' )
+						: __( 'Undo everything?', 'sitetwine' )
 				}
 				confirmLabel={
 					partial?.only
-						? __( 'Undo change', 'cordwp' )
-						: __( 'Undo everything', 'cordwp' )
+						? __( 'Undo change', 'sitetwine' )
+						: __( 'Undo everything', 'sitetwine' )
 				}
 				busy={ undo.busy }
 				onConfirm={ () =>
@@ -607,10 +607,10 @@ export default function ChangeDetail( { id } ) {
 				}
 			>
 				{ partial?.only
-					? __( 'The other edits stay as they are now.', 'cordwp' )
+					? __( 'The other edits stay as they are now.', 'sitetwine' )
 					: undoSentence( item, data?.supports_redo ) +
 					  ' ' +
-					  __( 'The later edit is removed too.', 'cordwp' ) }
+					  __( 'The later edit is removed too.', 'sitetwine' ) }
 			</ConfirmDialog>
 			{ undo.dialog }
 		</Page>

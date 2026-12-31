@@ -1,15 +1,15 @@
 <?php
 /**
- * Boots CordWP.
+ * Boots Sitetwine.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP;
+namespace Sitetwine;
 
-use CordWP\Abilities\Registry;
+use Sitetwine\Abilities\Registry;
 
 /**
  * Wires every part of the plugin into WordPress.
@@ -23,7 +23,7 @@ final class Plugin {
 
 	private static bool $silence_next_deprecation = false;
 
-	/** Oldest mcp-adapter whose server API CordWP uses. */
+	/** Oldest mcp-adapter whose server API Sitetwine uses. */
 	public const MCP_ADAPTER_MIN = '0.7.0';
 
 	/** Runs on plugins_loaded. */
@@ -43,7 +43,7 @@ final class Plugin {
 		// wordpress/mcp-adapter for the whole site, the newest version any plugin ships (the
 		// canonical MCP Adapter plugin included), so two copies never collide. A copy that another
 		// plugin loaded without the Jetpack Autoloader wins, because PHP cannot load a class twice;
-		// CordWP then checks that it exists and is new enough before it starts the MCP server.
+		// Sitetwine then checks that it exists and is new enough before it starts the MCP server.
 		$mcp_ok = self::mcp_adapter_ok();
 		if ( ! $mcp_ok ) {
 			add_action( 'admin_notices', array( self::class, 'notice_old_mcp_adapter' ) );
@@ -80,7 +80,7 @@ final class Plugin {
 
 	/**
 	 * mcp-adapter calls _deprecated_function( McpAdapter::class, ... ) when it is bundled.
-	 * Shipping it bundled is how CordWP works on sites without the MCP Adapter plugin,
+	 * Shipping it bundled is how Sitetwine works on sites without the MCP Adapter plugin,
 	 * so hide that one notice. The filter has no function name, so the action that fires
 	 * just before it tells us which call it is. Every other deprecation notice still shows.
 	 */
@@ -119,7 +119,7 @@ final class Plugin {
 		if ( ! self::on_plugins_screen() ) {
 			return;
 		}
-		echo '<div class="notice notice-error"><p>' . esc_html__( 'CordWP needs WordPress 6.9 or newer (the Abilities API).', 'cordwp' ) . '</p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html__( 'Sitetwine needs WordPress 6.9 or newer (the Abilities API).', 'sitetwine' ) . '</p></div>';
 	}
 
 	/** Whether the loaded mcp-adapter (ours or another plugin's copy) exists and is new enough. */
@@ -134,7 +134,7 @@ final class Plugin {
 			return;
 		}
 		/* translators: %s: version number. */
-		echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'CordWP cannot start its MCP server: another plugin loaded an older copy of MCP Adapter. CordWP needs MCP Adapter %s or newer. Update or turn off the plugin that bundles the older copy.', 'cordwp' ), self::MCP_ADAPTER_MIN ) ) . '</p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'Sitetwine cannot start its MCP server: another plugin loaded an older copy of MCP Adapter. Sitetwine needs MCP Adapter %s or newer. Update or turn off the plugin that bundles the older copy.', 'sitetwine' ), self::MCP_ADAPTER_MIN ) ) . '</p></div>';
 	}
 
 	/** True on the Plugins screen for people who can manage plugins: the one place setup notices appear. */

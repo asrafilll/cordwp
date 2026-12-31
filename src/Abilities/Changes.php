@@ -1,23 +1,23 @@
 <?php
 /**
- * cordwp/list-changes and cordwp/undo.
+ * sitetwine/list-changes and sitetwine/undo.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace Sitetwine\Abilities;
 
-use CordWP\Journal;
+use Sitetwine\Journal;
 
 final class Changes {
 
 	public static function register(): void {
 		Registry::add(
-			'cordwp/list-changes',
-			__( 'List changes', 'cordwp' ),
-			__( 'Recent changes made through CordWP, newest first, each with a change_id you can pass to cordwp/undo.', 'cordwp' ),
+			'sitetwine/list-changes',
+			__( 'List changes', 'sitetwine' ),
+			__( 'Recent changes made through Sitetwine, newest first, each with a change_id you can pass to sitetwine/undo.', 'sitetwine' ),
 			Registry::schema(
 				array(
 					'limit' => array(
@@ -37,9 +37,9 @@ final class Changes {
 		);
 
 		Registry::add(
-			'cordwp/undo',
-			__( 'Undo change', 'cordwp' ),
-			__( 'Revert one change by change_id: restores earlier values and moves created posts to the trash. Refuses if things changed since (pass force or only). Returns redo_id; undo that to redo.', 'cordwp' ),
+			'sitetwine/undo',
+			__( 'Undo change', 'sitetwine' ),
+			__( 'Revert one change by change_id: restores earlier values and moves created posts to the trash. Refuses if things changed since (pass force or only). Returns redo_id; undo that to redo.', 'sitetwine' ),
 			Registry::schema(
 				array(
 					'change_id' => array(

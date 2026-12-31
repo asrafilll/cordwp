@@ -4,17 +4,17 @@
  * Journal (undoable) merged with activity-log rows that have no journal entry
  * (failures, other plugins' tools that cannot be undone, and reads when shown).
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace Sitetwine\Admin;
 
-use CordWP\Audit;
-use CordWP\Install;
-use CordWP\Journal;
-use CordWP\Settings;
+use Sitetwine\Audit;
+use Sitetwine\Install;
+use Sitetwine\Journal;
+use Sitetwine\Settings;
 use WP_Error;
 
 /**
@@ -211,7 +211,7 @@ final class ChangeLog {
 		$kinds = array( "a.status IN ('error','denied')" );
 		if ( ! $failed_only ) {
 			// Writes by other plugins' tools, unless that tool journaled its own change.
-			$kinds[] = "(a.status = 'done' AND a.tier <> 'read' AND a.ability NOT LIKE 'cordwp/%%'
+			$kinds[] = "(a.status = 'done' AND a.tier <> 'read' AND a.ability NOT LIKE 'sitetwine/%%'
 				AND NOT EXISTS (SELECT 1 FROM %i j WHERE j.ability = a.ability AND j.user_id = a.user_id
 					AND j.created_at BETWEEN a.created_at - INTERVAL 2 SECOND AND a.created_at + INTERVAL 10 SECOND))";
 			$args[]  = $changes;
@@ -274,7 +274,7 @@ final class ChangeLog {
 			$what     = $original ? Describe::change( $original, self::rows( $original ) ) : null;
 			$desc     = array(
 				/* translators: %s: what was undone, e.g. Edited page “About us”. */
-				'title'  => $what ? sprintf( __( 'Undid: %s', 'cordwp' ), $what['title'] ) : __( 'Undid a change', 'cordwp' ),
+				'title'  => $what ? sprintf( __( 'Undid: %s', 'sitetwine' ), $what['title'] ) : __( 'Undid a change', 'sitetwine' ),
 				'detail' => $what ? $what['detail'] : '',
 				'icon'   => 'undone',
 				'object' => $what ? $what['object'] : null,
@@ -470,8 +470,8 @@ final class ChangeLog {
 					}
 					if ( 'post_password' === $f ) {
 						// Never show the password itself.
-						$pair['before'] = '' === (string) $pair['before'] ? __( '(none)', 'cordwp' ) : __( '(a password)', 'cordwp' );
-						$pair['after']  = '' === (string) $pair['after'] ? __( '(none)', 'cordwp' ) : __( '(a new password)', 'cordwp' );
+						$pair['before'] = '' === (string) $pair['before'] ? __( '(none)', 'sitetwine' ) : __( '(a password)', 'sitetwine' );
+						$pair['after']  = '' === (string) $pair['after'] ? __( '(none)', 'sitetwine' ) : __( '(a new password)', 'sitetwine' );
 					}
 					if ( 'post_status' === $f ) {
 						$pair['before'] = null === $pair['before'] ? '' : Describe::status_label( (string) $pair['before'] );
@@ -574,13 +574,13 @@ final class ChangeLog {
 			$redo_id = $set ? (string) ( $set['redo_id'] ?? '' ) : '';
 		}
 		if ( '' === $redo_id ) {
-			return new WP_Error( 'cordwp_nothing_to_redo', __( 'This change hasn’t been undone, so there is nothing to redo.', 'cordwp' ), array( 'status' => 400 ) );
+			return new WP_Error( 'sitetwine_nothing_to_redo', __( 'This change hasn’t been undone, so there is nothing to redo.', 'sitetwine' ), array( 'status' => 400 ) );
 		}
 		$res = Journal::undo( $redo_id, array( 'force' => true ) );
 		return is_wp_error( $res ) ? $res : array( 'ok' => true );
 	}
 
 	private static function not_found(): WP_Error {
-		return new WP_Error( 'cordwp_unknown_change', __( 'This change doesn’t exist anymore. It may be older than your history setting.', 'cordwp' ), array( 'status' => 404 ) );
+		return new WP_Error( 'sitetwine_unknown_change', __( 'This change doesn’t exist anymore. It may be older than your history setting.', 'sitetwine' ), array( 'status' => 404 ) );
 	}
 }

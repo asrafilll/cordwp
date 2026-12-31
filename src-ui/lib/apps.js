@@ -26,54 +26,54 @@ export function initial( name ) {
 export function clientInfo() {
 	return {
 		claude: {
-			subtitle: __( 'Desktop, web and mobile', 'cordwp' ),
+			subtitle: __( 'Desktop, web and mobile', 'sitetwine' ),
 			lead: __(
 				'Works in Claude on the web, the desktop app and your phone. About a minute.',
-				'cordwp'
+				'sitetwine'
 			),
 			host: 'claude.ai',
 		},
 		chatgpt: {
-			subtitle: __( 'Plus, Pro and Business plans', 'cordwp' ),
+			subtitle: __( 'Plus, Pro and Business plans', 'sitetwine' ),
 			lead: __(
 				'Works in ChatGPT on the web and the desktop app. Takes a few minutes.',
-				'cordwp'
+				'sitetwine'
 			),
 			host: 'chatgpt.com',
 		},
 		gemini: {
-			subtitle: __( 'Gemini CLI', 'cordwp' ),
-			lead: __( 'Works in Gemini CLI on your computer.', 'cordwp' ),
+			subtitle: __( 'Gemini CLI', 'sitetwine' ),
+			lead: __( 'Works in Gemini CLI on your computer.', 'sitetwine' ),
 			host: '',
 		},
 		cursor: {
-			subtitle: __( 'Code editor', 'cordwp' ),
-			lead: __( 'Works in Cursor’s chat and agent.', 'cordwp' ),
+			subtitle: __( 'Code editor', 'sitetwine' ),
+			lead: __( 'Works in Cursor’s chat and agent.', 'sitetwine' ),
 			host: 'cursor.com',
 		},
 		vscode: {
-			subtitle: __( 'With GitHub Copilot', 'cordwp' ),
+			subtitle: __( 'With GitHub Copilot', 'sitetwine' ),
 			lead: __(
 				'Works in VS Code with GitHub Copilot’s agent mode.',
-				'cordwp'
+				'sitetwine'
 			),
 			host: 'vscode.dev',
 		},
 		codex: {
-			subtitle: __( 'OpenAI’s coding agent', 'cordwp' ),
-			lead: __( 'Works in Codex on your computer.', 'cordwp' ),
+			subtitle: __( 'OpenAI’s coding agent', 'sitetwine' ),
+			lead: __( 'Works in Codex on your computer.', 'sitetwine' ),
 			host: '',
 		},
 		'claude-code': {
-			subtitle: __( 'Terminal', 'cordwp' ),
-			lead: __( 'Works in Claude Code in your terminal.', 'cordwp' ),
+			subtitle: __( 'Terminal', 'sitetwine' ),
+			lead: __( 'Works in Claude Code in your terminal.', 'sitetwine' ),
 			host: '',
 		},
 		other: {
-			subtitle: __( 'Any app that supports MCP', 'cordwp' ),
+			subtitle: __( 'Any app that supports MCP', 'sitetwine' ),
 			lead: __(
 				'For apps that don’t sign in with a browser yet.',
-				'cordwp'
+				'sitetwine'
 			),
 			host: '',
 		},

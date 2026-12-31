@@ -8,12 +8,12 @@
  * They are registered through Journal::register_type(), the same way any other
  * plugin adds a type, so undo, redo and conflict detection work unchanged.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP;
+namespace Sitetwine;
 
 use WP_Error;
 
@@ -65,7 +65,7 @@ final class CoreTypes {
 				list( $post_id, $taxonomy ) = self::split( $key );
 				if ( ! get_post( $post_id ) || ! taxonomy_exists( $taxonomy ) ) {
 					/* translators: %d: post id. */
-					return new WP_Error( 'cordwp_restore_failed', sprintf( __( 'Post %d or its taxonomy no longer exists.', 'cordwp' ), $post_id ) );
+					return new WP_Error( 'sitetwine_restore_failed', sprintf( __( 'Post %d or its taxonomy no longer exists.', 'sitetwine' ), $post_id ) );
 				}
 				$ids    = array_map( 'intval', is_array( $before ) ? $before : array() );
 				$result = wp_set_object_terms( $post_id, $ids, $taxonomy, false );
@@ -80,13 +80,13 @@ final class CoreTypes {
 				list( $post_id, $taxonomy ) = self::split( $key );
 				$tax                        = get_taxonomy( $taxonomy );
 				/* translators: 1: taxonomy name, like Categories. 2: post label. */
-				return sprintf( __( '%1$s of %2$s', 'cordwp' ), $tax ? (string) $tax->labels->name : $taxonomy, JournalTypes::post_label( (string) $post_id ) );
+				return sprintf( __( '%1$s of %2$s', 'sitetwine' ), $tax ? (string) $tax->labels->name : $taxonomy, JournalTypes::post_label( (string) $post_id ) );
 			},
 			'can'     => static function ( string $key ) {
 				list( $post_id, $taxonomy ) = self::split( $key );
 				$tax                        = get_taxonomy( $taxonomy );
 				$ok                         = $tax && current_user_can( 'edit_post', $post_id ) && current_user_can( $tax->cap->assign_terms );
-				return $ok ? true : new WP_Error( 'cordwp_forbidden', __( 'You cannot change the terms of this post. Ask an administrator to do it.', 'cordwp' ) );
+				return $ok ? true : new WP_Error( 'sitetwine_forbidden', __( 'You cannot change the terms of this post. Ask an administrator to do it.', 'sitetwine' ) );
 			},
 			'flush'   => static function ( string $key ): void {
 				list( $post_id, $taxonomy ) = self::split( $key );
@@ -144,11 +144,11 @@ final class CoreTypes {
 				$row = self::comment_current( $key );
 				if ( null === $row ) {
 					/* translators: %d: comment id. */
-					return sprintf( __( 'Comment #%d', 'cordwp' ), (int) $key );
+					return sprintf( __( 'Comment #%d', 'sitetwine' ), (int) $key );
 				}
-				$author = '' !== $row['comment_author'] ? $row['comment_author'] : __( 'Anonymous', 'cordwp' );
+				$author = '' !== $row['comment_author'] ? $row['comment_author'] : __( 'Anonymous', 'sitetwine' );
 				/* translators: 1: comment author. 2: post label. */
-				return sprintf( __( 'Comment by %1$s on %2$s', 'cordwp' ), wp_html_excerpt( $author, 60, '…' ), JournalTypes::post_label( $row['comment_post_ID'] ) );
+				return sprintf( __( 'Comment by %1$s on %2$s', 'sitetwine' ), wp_html_excerpt( $author, 60, '…' ), JournalTypes::post_label( $row['comment_post_ID'] ) );
 			},
 			'can'     => static function ( string $key, string $action, $state = null ) {
 				$current = self::comment_current( $key );
@@ -157,15 +157,15 @@ final class CoreTypes {
 						return true;
 					}
 					/* translators: %d: comment id. */
-					return new WP_Error( 'cordwp_missing_comment', sprintf( __( 'Comment %d no longer exists, so this change cannot be undone.', 'cordwp' ), (int) $key ) );
+					return new WP_Error( 'sitetwine_missing_comment', sprintf( __( 'Comment %d no longer exists, so this change cannot be undone.', 'sitetwine' ), (int) $key ) );
 				}
 				if ( ! current_user_can( 'edit_comment', (int) $key ) ) {
-					return new WP_Error( 'cordwp_forbidden', __( 'You cannot change this comment. Ask an administrator to do it.', 'cordwp' ) );
+					return new WP_Error( 'sitetwine_forbidden', __( 'You cannot change this comment. Ask an administrator to do it.', 'sitetwine' ) );
 				}
 				// Undo never moves a comment to a post the user cannot edit.
 				$post_id = is_array( $state ) ? (int) ( $state['comment_post_ID'] ?? 0 ) : 0;
 				if ( 'restore' === $action && $post_id && (int) $current['comment_post_ID'] !== $post_id && ! current_user_can( 'edit_post', $post_id ) ) {
-					return new WP_Error( 'cordwp_forbidden', __( 'Undo would move this comment back to a post you cannot edit. Ask an administrator to do it.', 'cordwp' ) );
+					return new WP_Error( 'sitetwine_forbidden', __( 'Undo would move this comment back to a post you cannot edit. Ask an administrator to do it.', 'sitetwine' ) );
 				}
 				return true;
 			},
@@ -203,12 +203,12 @@ final class CoreTypes {
 		global $wpdb;
 		$id = (int) $key;
 		if ( ! is_array( $before ) ) {
-			return new WP_Error( 'cordwp_restore_failed', __( 'The saved comment is unreadable.', 'cordwp' ) );
+			return new WP_Error( 'sitetwine_restore_failed', __( 'The saved comment is unreadable.', 'sitetwine' ) );
 		}
 		$current = self::comment_current( $key );
 		if ( null === $current ) {
 			/* translators: %d: comment id. */
-			return new WP_Error( 'cordwp_missing_comment', sprintf( __( 'Comment %d no longer exists, so this change cannot be undone.', 'cordwp' ), $id ) );
+			return new WP_Error( 'sitetwine_missing_comment', sprintf( __( 'Comment %d no longer exists, so this change cannot be undone.', 'sitetwine' ), $id ) );
 		}
 		$target = array_intersect_key( $before, array_flip( self::COMMENT_FIELDS ) );
 		if ( array_intersect_key( $current, $target ) === $target ) {
@@ -231,7 +231,7 @@ final class CoreTypes {
 		}
 		if ( $fix ) {
 			if ( false === $wpdb->update( $wpdb->comments, $fix, array( 'comment_ID' => $id ) ) ) {
-				return new WP_Error( 'cordwp_restore_failed', __( 'Could not write the comment back.', 'cordwp' ) );
+				return new WP_Error( 'sitetwine_restore_failed', __( 'Could not write the comment back.', 'sitetwine' ) );
 			}
 			clean_comment_cache( $id );
 		}
@@ -254,7 +254,7 @@ final class CoreTypes {
 			return true;
 		}
 		if ( EMPTY_TRASH_DAYS ) {
-			return wp_trash_comment( $id ) ? true : new WP_Error( 'cordwp_write_failed', __( 'Could not move the comment to the trash.', 'cordwp' ) );
+			return wp_trash_comment( $id ) ? true : new WP_Error( 'sitetwine_write_failed', __( 'Could not move the comment to the trash.', 'sitetwine' ) );
 		}
 		// wp_trash_comment() would delete for good here. Mark it trashed instead.
 		add_comment_meta( $id, '_wp_trash_meta_status', $row['comment_approved'] );

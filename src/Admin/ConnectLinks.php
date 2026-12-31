@@ -1,16 +1,16 @@
 <?php
 /**
- * What the "Connect an AI" screen offers for each app, from CordWP\Connect\Links.
+ * What the "Connect an AI" screen offers for each app, from Sitetwine\Connect\Links.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace Sitetwine\Admin;
 
-use CordWP\Connect\Links;
-use CordWP\OAuth\Discovery;
+use Sitetwine\Connect\Links;
+use Sitetwine\OAuth\Discovery;
 
 /**
  * Shapes the connect links for the React app.

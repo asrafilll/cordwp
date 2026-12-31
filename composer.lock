@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d364a04b46044ab7f82d2f260c49a616",
+    "content-hash": "770465a7ad0fbf9937f13455fc3196f2",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",

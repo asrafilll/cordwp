@@ -13,15 +13,15 @@ export function AppProvider( { children } ) {
 	const [ enabled, setEnabledState ] = useState( !! boot().enabled );
 	const setEnabled = useCallback( ( on ) => {
 		setEnabledState( !! on );
-		const node = document.getElementById( 'wp-admin-bar-cordwp-status' );
+		const node = document.getElementById( 'wp-admin-bar-sitetwine-status' );
 		if ( node ) {
-			node.classList.toggle( 'cordwp-ab-on', !! on );
-			node.classList.toggle( 'cordwp-ab-off', ! on );
-			const label = node.querySelector( '.cordwp-ab-label' );
+			node.classList.toggle( 'sitetwine-ab-on', !! on );
+			node.classList.toggle( 'sitetwine-ab-off', ! on );
+			const label = node.querySelector( '.sitetwine-ab-label' );
 			if ( label ) {
 				label.textContent = on
-					? __( 'AI access on', 'cordwp' )
-					: __( 'AI access paused', 'cordwp' );
+					? __( 'AI access on', 'sitetwine' )
+					: __( 'AI access paused', 'sitetwine' );
 			}
 		}
 	}, [] );

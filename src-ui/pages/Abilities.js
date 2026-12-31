@@ -35,22 +35,22 @@ function Tier( { tier } ) {
 		read: {
 			Icon: Eye,
 			cls: 'bg-chip text-ink2',
-			label: __( 'Reads', 'cordwp' ),
+			label: __( 'Reads', 'sitetwine' ),
 		},
 		write: {
 			Icon: Pencil,
 			cls: 'bg-t-blue text-accent',
-			label: __( 'Changes', 'cordwp' ),
+			label: __( 'Changes', 'sitetwine' ),
 		},
 		manage: {
 			Icon: Trash2,
 			cls: 'bg-t-amber text-amber-ink',
-			label: __( 'Deletes', 'cordwp' ),
+			label: __( 'Deletes', 'sitetwine' ),
 		},
 	}[ tier ] || {
 		Icon: Pencil,
 		cls: 'bg-t-blue text-accent',
-		label: __( 'Changes', 'cordwp' ),
+		label: __( 'Changes', 'sitetwine' ),
 	};
 	const { Icon } = spec;
 	return (
@@ -71,7 +71,7 @@ function Count( { on, total } ) {
 		return (
 			<span className="whitespace-nowrap rounded-full bg-t-green px-2.5 py-1 text-12 font-semibold text-green-ink">
 				{ sprintf(
-					/* translators: %s: number. */ __( 'All %s on', 'cordwp' ),
+					/* translators: %s: number. */ __( 'All %s on', 'sitetwine' ),
 					num( total )
 				) }
 			</span>
@@ -81,7 +81,7 @@ function Count( { on, total } ) {
 		return (
 			<span className="whitespace-nowrap rounded-full bg-chip px-2.5 py-1 text-12 font-semibold text-ink2">
 				{ sprintf(
-					/* translators: %s: number. */ __( 'All %s off', 'cordwp' ),
+					/* translators: %s: number. */ __( 'All %s off', 'sitetwine' ),
 					num( total )
 				) }
 			</span>
@@ -92,7 +92,7 @@ function Count( { on, total } ) {
 			{ sprintf(
 				/* translators: 1: on, 2: total. */ __(
 					'%1$s of %2$s on',
-					'cordwp'
+					'sitetwine'
 				),
 				num( on ),
 				num( total )
@@ -110,7 +110,7 @@ function Group( {
 	onToggle,
 	onToggleGroup,
 } ) {
-	const listId = `cordwp-group-list-${ group.id }`;
+	const listId = `sitetwine-group-list-${ group.id }`;
 	const Chevron = open ? ChevronUp : ChevronDown;
 	const heading = (
 		<>
@@ -140,11 +140,11 @@ function Group( {
 		<Card
 			as="section"
 			className="overflow-hidden"
-			aria-labelledby={ `cordwp-group-${ group.id }` }
+			aria-labelledby={ `sitetwine-group-${ group.id }` }
 		>
 			<div className="flex items-center gap-3.5 px-5 py-4 max-sm:gap-2.5 max-sm:px-4">
 				<h2
-					id={ `cordwp-group-${ group.id }` }
+					id={ `sitetwine-group-${ group.id }` }
 					className="m-0 flex min-w-0 flex-1"
 				>
 					{ locked ? (
@@ -166,8 +166,8 @@ function Group( {
 							/>
 							<span className="sr-only">
 								{ open
-									? __( 'Hide the list', 'cordwp' )
-									: __( 'Show the list', 'cordwp' ) }
+									? __( 'Hide the list', 'sitetwine' )
+									: __( 'Show the list', 'sitetwine' ) }
 							</span>
 						</button>
 					) }
@@ -181,7 +181,7 @@ function Group( {
 					onCheckedChange={ ( v ) => onToggleGroup( group, v ) }
 					aria-label={
 						/* translators: %s: group or plugin name. */ sprintf(
-							__( 'Everything in %s', 'cordwp' ),
+							__( 'Everything in %s', 'sitetwine' ),
 							group.name
 						)
 					}
@@ -225,7 +225,7 @@ function AbilitiesSkeleton() {
 		<div
 			className="flex flex-col gap-[18px]"
 			aria-busy="true"
-			aria-label={ __( 'Loading', 'cordwp' ) }
+			aria-label={ __( 'Loading', 'sitetwine' ) }
 		>
 			<Card className="flex items-center gap-6 px-5 py-4">
 				<Skeleton className="h-5 w-48" />
@@ -321,14 +321,14 @@ export default function Abilities() {
 				? sprintf(
 						/* translators: %s: ability. */ __(
 							'“%s” is on.',
-							'cordwp'
+							'sitetwine'
 						),
 						a.label
 				  )
 				: sprintf(
 						/* translators: %s: ability. */ __(
 							'“%s” is off. AI apps can’t use it now.',
-							'cordwp'
+							'sitetwine'
 						),
 						a.label
 				  )
@@ -343,14 +343,14 @@ export default function Abilities() {
 				? sprintf(
 						/* translators: %s: plugin. */ __(
 							'Everything in %s is on.',
-							'cordwp'
+							'sitetwine'
 						),
 						g.name
 				  )
 				: sprintf(
 						/* translators: %s: plugin. */ __(
 							'Everything in %s is off. AI apps can’t use it now.',
-							'cordwp'
+							'sitetwine'
 						),
 						g.name
 				  )
@@ -362,10 +362,10 @@ export default function Abilities() {
 		return save(
 			{ all: true, enabled: value },
 			value
-				? __( 'Everything is on again.', 'cordwp' )
+				? __( 'Everything is on again.', 'sitetwine' )
 				: __(
 						'Everything is off. AI apps can still connect, but can’t do anything.',
-						'cordwp'
+						'sitetwine'
 				  )
 		).finally( () => {
 			setBusy( false );
@@ -377,7 +377,7 @@ export default function Abilities() {
 		api( '/settings', { method: 'POST', data: { enabled: true } } )
 			.then( () => {
 				setEnabled( true );
-				notify.success( __( 'AI access is back on.', 'cordwp' ) );
+				notify.success( __( 'AI access is back on.', 'sitetwine' ) );
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) );
 
@@ -393,10 +393,10 @@ export default function Abilities() {
 		groups.length > 0 && groups.every( ( g ) => expanded[ g.group.id ] );
 	const head = (
 		<PageHead
-			title={ __( 'Abilities', 'cordwp' ) }
+			title={ __( 'Abilities', 'sitetwine' ) }
 			subtitle={ __(
 				'What AI apps can do on your site. Everything starts on. Switch off anything you’d rather they didn’t touch.',
-				'cordwp'
+				'sitetwine'
 			) }
 			actions={
 				data &&
@@ -408,11 +408,11 @@ export default function Abilities() {
 						loading={ busy }
 						onClick={ () => setAll( true ) }
 					>
-						{ __( 'Turn all on', 'cordwp' ) }
+						{ __( 'Turn all on', 'sitetwine' ) }
 					</Button>
 				) : (
 					<Button size="lg" onClick={ () => setConfirmOff( true ) }>
-						{ __( 'Turn all off', 'cordwp' ) }
+						{ __( 'Turn all off', 'sitetwine' ) }
 					</Button>
 				) )
 			}
@@ -464,15 +464,15 @@ export default function Abilities() {
 					/>
 					<p className="flex-1 text-13 leading-[1.5] text-text">
 						<strong className="font-semibold">
-							{ __( 'AI access is paused.', 'cordwp' ) }
+							{ __( 'AI access is paused.', 'sitetwine' ) }
 						</strong>{ ' ' }
 						{ __(
 							'AI apps can’t do anything right now. These switches apply when you turn access back on.',
-							'cordwp'
+							'sitetwine'
 						) }
 					</p>
 					<Button size="sm" variant="primary" onClick={ resume }>
-						{ __( 'Turn back on', 'cordwp' ) }
+						{ __( 'Turn back on', 'sitetwine' ) }
 					</Button>
 				</div>
 			) }
@@ -493,7 +493,7 @@ export default function Abilities() {
 									'%1$s added %2$s new thing AI apps can do',
 									'%1$s added %2$s new things AI apps can do',
 									n.count,
-									'cordwp'
+									'sitetwine'
 								),
 								n.name,
 								num( n.count )
@@ -502,7 +502,7 @@ export default function Abilities() {
 						<p className="text-13 leading-[1.5] text-muted">
 							{ __(
 								'They’re on, like everything else. Turn off any you’d rather AI apps didn’t use.',
-								'cordwp'
+								'sitetwine'
 							) }
 						</p>
 					</div>
@@ -521,7 +521,7 @@ export default function Abilities() {
 								() =>
 									document
 										.getElementById(
-											`cordwp-group-${ ids[ 0 ] }`
+											`sitetwine-group-${ ids[ 0 ] }`
 										)
 										?.scrollIntoView( {
 											behavior: 'smooth',
@@ -531,14 +531,14 @@ export default function Abilities() {
 							);
 						} }
 					>
-						{ __( 'Review them', 'cordwp' ) }
+						{ __( 'Review them', 'sitetwine' ) }
 					</Button>
 					<button
 						type="button"
 						className="rounded text-13 font-medium text-muted hover:text-text"
 						onClick={ dismissNew }
 					>
-						{ __( 'Dismiss', 'cordwp' ) }
+						{ __( 'Dismiss', 'sitetwine' ) }
 					</button>
 				</div>
 			) ) }
@@ -546,11 +546,11 @@ export default function Abilities() {
 			{ allOff ? (
 				<EmptyState
 					icon={ ToggleLeft }
-					title={ __( 'All abilities are off', 'cordwp' ) }
+					title={ __( 'All abilities are off', 'sitetwine' ) }
 				>
 					{ __(
 						'AI apps can still connect, but they can’t read or change anything. Turn things back on one by one, or all at once.',
-						'cordwp'
+						'sitetwine'
 					) }
 				</EmptyState>
 			) : (
@@ -561,7 +561,7 @@ export default function Abilities() {
 								'%1$s of %2$s ability is on',
 								'%1$s of %2$s abilities are on',
 								total,
-								'cordwp'
+								'sitetwine'
 							),
 							num( data.on ),
 							num( total )
@@ -573,7 +573,7 @@ export default function Abilities() {
 						aria-label={ sprintf(
 							/* translators: 1: on, 2: total. */ __(
 								'%1$s of %2$s on',
-								'cordwp'
+								'sitetwine'
 							),
 							num( data.on ),
 							num( total )
@@ -599,7 +599,7 @@ export default function Abilities() {
 								sprintf(
 									/* translators: %s: number. */ __(
 										'%s read',
-										'cordwp'
+										'sitetwine'
 									),
 									num( data.tiers.read )
 								),
@@ -609,7 +609,7 @@ export default function Abilities() {
 								sprintf(
 									/* translators: %s: number. */ __(
 										'%s change',
-										'cordwp'
+										'sitetwine'
 									),
 									num( data.tiers.write )
 								),
@@ -619,7 +619,7 @@ export default function Abilities() {
 								sprintf(
 									/* translators: %s: number. */ __(
 										'%s delete',
-										'cordwp'
+										'sitetwine'
 									),
 									num( data.tiers.manage )
 								),
@@ -644,20 +644,20 @@ export default function Abilities() {
 			<div className="flex flex-wrap items-center gap-2.5" role="search">
 				<SearchInput
 					className="w-[320px] max-md:w-full"
-					label={ __( 'Search abilities', 'cordwp' ) }
-					placeholder={ __( 'Search abilities', 'cordwp' ) }
+					label={ __( 'Search abilities', 'sitetwine' ) }
+					placeholder={ __( 'Search abilities', 'sitetwine' ) }
 					value={ search }
 					onChange={ ( e ) => setSearch( e.target.value ) }
 				/>
 				<SelectBox
 					className="w-[180px] max-sm:flex-1"
-					label={ __( 'Plugin', 'cordwp' ) }
+					label={ __( 'Plugin', 'sitetwine' ) }
 					value={ plugin }
 					onValueChange={ setPlugin }
 					options={ [
 						{
 							value: 'all',
-							label: __( 'All plugins', 'cordwp' ),
+							label: __( 'All plugins', 'sitetwine' ),
 						},
 						...data.groups.map( ( g ) => ( {
 							value: g.id,
@@ -667,18 +667,18 @@ export default function Abilities() {
 				/>
 				<SelectBox
 					className="w-[180px] max-sm:flex-1"
-					label={ __( 'On or off', 'cordwp' ) }
+					label={ __( 'On or off', 'sitetwine' ) }
 					value={ state }
 					onValueChange={ setState }
 					options={ [
 						{
 							value: 'any',
-							label: __( 'On and off', 'cordwp' ),
+							label: __( 'On and off', 'sitetwine' ),
 						},
-						{ value: 'on', label: __( 'Only on', 'cordwp' ) },
+						{ value: 'on', label: __( 'Only on', 'sitetwine' ) },
 						{
 							value: 'off',
-							label: __( 'Only off', 'cordwp' ),
+							label: __( 'Only off', 'sitetwine' ),
 						},
 					] }
 				/>
@@ -700,8 +700,8 @@ export default function Abilities() {
 						}
 					>
 						{ allOpen
-							? __( 'Close all groups', 'cordwp' )
-							: __( 'Open all groups', 'cordwp' ) }
+							? __( 'Close all groups', 'sitetwine' )
+							: __( 'Open all groups', 'sitetwine' ) }
 					</button>
 				) }
 			</div>
@@ -736,11 +736,11 @@ export default function Abilities() {
 							? sprintf(
 									/* translators: %s: search text. */ __(
 										'Nothing matches “%s”',
-										'cordwp'
+										'sitetwine'
 									),
 									search.trim()
 							  )
-							: __( 'Nothing matches these filters', 'cordwp' )
+							: __( 'Nothing matches these filters', 'sitetwine' )
 					}
 					action={
 						<Button
@@ -751,14 +751,14 @@ export default function Abilities() {
 							} }
 						>
 							{ q
-								? __( 'Clear search', 'cordwp' )
-								: __( 'Clear filters', 'cordwp' ) }
+								? __( 'Clear search', 'sitetwine' )
+								: __( 'Clear filters', 'sitetwine' ) }
 						</Button>
 					}
 				>
 					{ __(
 						'Try one word, like “order” or “delete”.',
-						'cordwp'
+						'sitetwine'
 					) }
 				</EmptyState>
 			) }
@@ -766,15 +766,15 @@ export default function Abilities() {
 			<ConfirmDialog
 				open={ confirmOff }
 				onOpenChange={ setConfirmOff }
-				title={ __( 'Turn everything off?', 'cordwp' ) }
-				confirmLabel={ __( 'Turn all off', 'cordwp' ) }
+				title={ __( 'Turn everything off?', 'sitetwine' ) }
+				confirmLabel={ __( 'Turn all off', 'sitetwine' ) }
 				tone="danger"
 				busy={ busy }
 				onConfirm={ () => setAll( false ) }
 			>
 				{ __(
 					'AI apps stay connected, but they can’t read or change anything until you turn things back on here. To stop everything for a while, you can also pause AI access in Settings.',
-					'cordwp'
+					'sitetwine'
 				) }
 			</ConfirmDialog>
 		</Page>

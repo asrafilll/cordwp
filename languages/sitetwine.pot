@@ -8,14 +8,14 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T20:59:00+00:00\n"
-"Project-Id-Version: CordWP 1.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/asrafilll/cordwp/issues\n"
-"X-Domain: cordwp\n"
+"POT-Creation-Date: 2026-12-31T00:28:02+00:00\n"
+"Project-Id-Version: Sitetwine 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/asrafilll/sitetwine/issues\n"
+"X-Domain: sitetwine\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: cordwp.php:3
+#: sitetwine.php:3
 #: src/Abilities/Registry.php:39
 #: src/Admin/Menu.php:61
 #: src/Admin/Menu.php:62
@@ -23,26 +23,26 @@ msgstr ""
 #: src/Health/Checks.php:470
 #: build/index.js:1
 #: src-ui/components/Header.js:72
-msgid "CordWP"
+msgid "Sitetwine"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: cordwp.php:4
-msgid "https://github.com/asrafilll/cordwp"
+#: sitetwine.php:4
+msgid "https://github.com/asrafilll/sitetwine"
 msgstr ""
 
 #. Description of the plugin
-#: cordwp.php:5
+#: sitetwine.php:5
 msgid "Open-source MCP server for WordPress. AI apps work on your content as the user who connected them, with a change history and one-click undo for most changes."
 msgstr ""
 
 #. Author of the plugin
-#: cordwp.php:9
+#: sitetwine.php:9
 msgid "Asrafil Rizal"
 msgstr ""
 
-#: cordwp.php:41
-msgid "CordWP is missing its vendor folder. Run \"composer install\" or install a release zip."
+#: sitetwine.php:41
+msgid "Sitetwine is missing its vendor folder. Run \"composer install\" or install a release zip."
 msgstr ""
 
 #: src/Abilities/Blocks.php:47
@@ -50,7 +50,7 @@ msgid "Get blocks"
 msgstr ""
 
 #: src/Abilities/Blocks.php:48
-msgid "Read a post, page, pattern or navigation as a tree of blocks. Each block has a path (like \"2\" or \"2.0\") and a block_id for cordwp/update-block."
+msgid "Read a post, page, pattern or navigation as a tree of blocks. Each block has a path (like \"2\" or \"2.0\") and a block_id for sitetwine/update-block."
 msgstr ""
 
 #: src/Abilities/Blocks.php:80
@@ -58,7 +58,7 @@ msgid "Update block"
 msgstr ""
 
 #: src/Abilities/Blocks.php:81
-msgid "Change one block of a post without touching the rest. Find it by path or block_id from cordwp/get-blocks. Pass attrs (merged; null removes a key), inner_html (text and HTML of a block without inner blocks), or markup (replaces the whole block; \"\" deletes it). Returns a change_id for cordwp/undo."
+msgid "Change one block of a post without touching the rest. Find it by path or block_id from sitetwine/get-blocks. Pass attrs (merged; null removes a key), inner_html (text and HTML of a block without inner blocks), or markup (replaces the whole block; \"\" deletes it). Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Blocks.php:124
@@ -70,7 +70,7 @@ msgid "List the block types this site can use (core and plugin blocks). Pass nam
 msgstr ""
 
 #: src/Abilities/Blocks.php:203
-msgid "Pass path or block_id from cordwp/get-blocks."
+msgid "Pass path or block_id from sitetwine/get-blocks."
 msgstr ""
 
 #: src/Abilities/Blocks.php:207
@@ -106,15 +106,15 @@ msgid "The block markup could not be read (it ends in the middle of a block comm
 msgstr ""
 
 #: src/Abilities/Blocks.php:527
-msgid "The block at that path changed since you read it. Call cordwp/get-blocks again."
+msgid "The block at that path changed since you read it. Call sitetwine/get-blocks again."
 msgstr ""
 
 #: src/Abilities/Blocks.php:534
-msgid "No block at that path. Call cordwp/get-blocks to see the paths."
+msgid "No block at that path. Call sitetwine/get-blocks to see the paths."
 msgstr ""
 
 #: src/Abilities/Blocks.php:536
-msgid "No block has that block_id any more (the post changed). Call cordwp/get-blocks again."
+msgid "No block has that block_id any more (the post changed). Call sitetwine/get-blocks again."
 msgstr ""
 
 #: src/Abilities/Changes.php:19
@@ -122,7 +122,7 @@ msgid "List changes"
 msgstr ""
 
 #: src/Abilities/Changes.php:20
-msgid "Recent changes made through CordWP, newest first, each with a change_id you can pass to cordwp/undo."
+msgid "Recent changes made through Sitetwine, newest first, each with a change_id you can pass to sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Changes.php:41
@@ -150,7 +150,7 @@ msgid "Moderate comments"
 msgstr ""
 
 #: src/Abilities/Comments.php:65
-msgid "Approve, unapprove, mark as spam or move to trash one or more comments. Returns a change_id for cordwp/undo."
+msgid "Approve, unapprove, mark as spam or move to trash one or more comments. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Comments.php:114
@@ -158,7 +158,7 @@ msgid "Reply to comment"
 msgstr ""
 
 #: src/Abilities/Comments.php:115
-msgid "Post a reply to a comment as the connected user. Returns the reply and a change_id for cordwp/undo (undo moves the reply to the trash)."
+msgid "Post a reply to a comment as the connected user. Returns the reply and a change_id for sitetwine/undo (undo moves the reply to the trash)."
 msgstr ""
 
 #: src/Abilities/Comments.php:141
@@ -166,18 +166,18 @@ msgid "Edit comment"
 msgstr ""
 
 #: src/Abilities/Comments.php:142
-msgid "Change the text, author name or author website of a comment. Only fields you pass change. Returns a change_id for cordwp/undo."
+msgid "Change the text, author name or author website of a comment. Only fields you pass change. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: %d: comment id.
 #: src/Abilities/Comments.php:246
 #, php-format
-msgid "No comment with id %d. Call cordwp/list-comments to find the right one."
+msgid "No comment with id %d. Call sitetwine/list-comments to find the right one."
 msgstr ""
 
 #: src/Abilities/Comments.php:304
 #: src/Abilities/Comments.php:365
-msgid "No comment with that id. Call cordwp/list-comments to find the right one."
+msgid "No comment with that id. Call sitetwine/list-comments to find the right one."
 msgstr ""
 
 #: src/Abilities/Comments.php:308
@@ -185,7 +185,7 @@ msgid "Write something to reply."
 msgstr ""
 
 #: src/Abilities/Comments.php:311
-msgid "You cannot reply to a comment in spam or trash. Approve it first with cordwp/moderate-comments, or reply to another comment."
+msgid "You cannot reply to a comment in spam or trash. Approve it first with sitetwine/moderate-comments, or reply to another comment."
 msgstr ""
 
 #: src/Abilities/Comments.php:345
@@ -197,7 +197,7 @@ msgid "That website address is not valid."
 msgstr ""
 
 #: src/Abilities/Comments.php:394
-msgid "A comment needs some text. To remove it, use cordwp/moderate-comments with action trash."
+msgid "A comment needs some text. To remove it, use sitetwine/moderate-comments with action trash."
 msgstr ""
 
 #: src/Abilities/Comments.php:443
@@ -225,7 +225,7 @@ msgid "Upload media from URL"
 msgstr ""
 
 #: src/Abilities/Media.php:81
-msgid "Download a file from a public URL into the media library, with title, alt text and caption. Returns the new media id and a change_id for cordwp/undo (undo moves it to the trash)."
+msgid "Download a file from a public URL into the media library, with title, alt text and caption. Returns the new media id and a change_id for sitetwine/undo (undo moves it to the trash)."
 msgstr ""
 
 #: src/Abilities/Media.php:120
@@ -233,7 +233,7 @@ msgid "Update media"
 msgstr ""
 
 #: src/Abilities/Media.php:121
-msgid "Change the title, alt text, caption or description of a media file. Only fields you pass change. Returns a change_id for cordwp/undo."
+msgid "Change the title, alt text, caption or description of a media file. Only fields you pass change. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Media.php:144
@@ -241,7 +241,7 @@ msgid "Delete media"
 msgstr ""
 
 #: src/Abilities/Media.php:145
-msgid "Move a media file to the trash. The file stays on the server until the trash is emptied, and cordwp/undo brings it back."
+msgid "Move a media file to the trash. The file stays on the server until the trash is emptied, and sitetwine/undo brings it back."
 msgstr ""
 
 #: src/Abilities/Media.php:255
@@ -277,7 +277,7 @@ msgid "This file is already in the trash."
 msgstr ""
 
 #: src/Abilities/Media.php:516
-msgid "Media file not found. cordwp/list-media lists the ids."
+msgid "Media file not found. sitetwine/list-media lists the ids."
 msgstr ""
 
 #: src/Abilities/Menus.php:41
@@ -285,7 +285,7 @@ msgid "List menus"
 msgstr ""
 
 #: src/Abilities/Menus.php:42
-msgid "List navigation menus and the theme locations they are shown in. Block themes use navigation posts instead (listed here too; edit them with cordwp/get-blocks)."
+msgid "List navigation menus and the theme locations they are shown in. Block themes use navigation posts instead (listed here too; edit them with sitetwine/get-blocks)."
 msgstr ""
 
 #: src/Abilities/Menus.php:90
@@ -301,7 +301,7 @@ msgid "Add menu item"
 msgstr ""
 
 #: src/Abilities/Menus.php:126
-msgid "Add a link to a menu: a page or post (post_id), a category or tag (term_id), or any address (url, needs a title). Returns a change_id for cordwp/undo."
+msgid "Add a link to a menu: a page or post (post_id), a category or tag (term_id), or any address (url, needs a title). Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Menus.php:152
@@ -309,7 +309,7 @@ msgid "Update menu item"
 msgstr ""
 
 #: src/Abilities/Menus.php:153
-msgid "Change the label, address, parent, new-tab setting, description or classes of a menu item. Only fields you pass change. Returns a change_id for cordwp/undo."
+msgid "Change the label, address, parent, new-tab setting, description or classes of a menu item. Only fields you pass change. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Menus.php:172
@@ -317,7 +317,7 @@ msgid "Delete menu item"
 msgstr ""
 
 #: src/Abilities/Menus.php:173
-msgid "Remove an item from its menu (moved to the trash; sub-items move up a level). cordwp/undo puts it back."
+msgid "Remove an item from its menu (moved to the trash; sub-items move up a level). sitetwine/undo puts it back."
 msgstr ""
 
 #: src/Abilities/Menus.php:197
@@ -325,7 +325,7 @@ msgid "Reorder menu items"
 msgstr ""
 
 #: src/Abilities/Menus.php:198
-msgid "Set the order (and optionally the nesting) of all items in a menu. List every item once, parents before their sub-items. Returns a change_id for cordwp/undo."
+msgid "Set the order (and optionally the nesting) of all items in a menu. List every item once, parents before their sub-items. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Menus.php:335
@@ -389,12 +389,12 @@ msgid "That address is not a valid link."
 msgstr ""
 
 #: src/Abilities/Menus.php:759
-msgid "Menu not found. cordwp/list-menus lists the menus."
+msgid "Menu not found. sitetwine/list-menus lists the menus."
 msgstr ""
 
 #: src/Abilities/Menus.php:778
 #: src/Abilities/Menus.php:781
-msgid "Menu item not found. cordwp/list-menu-items lists the ids."
+msgid "Menu item not found. sitetwine/list-menu-items lists the ids."
 msgstr ""
 
 #: src/Abilities/Options.php:91
@@ -402,7 +402,7 @@ msgid "Get site settings"
 msgstr ""
 
 #: src/Abilities/Options.php:92
-msgid "Read site settings such as title, tagline, time zone, date format, homepage and permalinks. Lists every setting cordwp/update-options can change."
+msgid "Read site settings such as title, tagline, time zone, date format, homepage and permalinks. Lists every setting sitetwine/update-options can change."
 msgstr ""
 
 #: src/Abilities/Options.php:129
@@ -410,7 +410,7 @@ msgid "Update site settings"
 msgstr ""
 
 #: src/Abilities/Options.php:130
-msgid "Change one or more site settings in one step, like {\"blogname\": \"My shop\", \"posts_per_page\": 12}. Only settings listed by cordwp/get-options. Returns a change_id for cordwp/undo."
+msgid "Change one or more site settings in one step, like {\"blogname\": \"My shop\", \"posts_per_page\": 12}. Only settings listed by sitetwine/get-options. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: 1: option name, 2: reason.
@@ -480,7 +480,7 @@ msgstr ""
 
 #: src/Abilities/Options.php:659
 #, php-format
-msgid "Not an allowed setting: %s. cordwp/get-options lists the settings you can use."
+msgid "Not an allowed setting: %s. sitetwine/get-options lists the settings you can use."
 msgstr ""
 
 #: src/Abilities/Plugins.php:26
@@ -496,7 +496,7 @@ msgid "List posts"
 msgstr ""
 
 #: src/Abilities/Posts.php:49
-msgid "List posts, pages or other content, newest first. Returns ids for cordwp/get-post."
+msgid "List posts, pages or other content, newest first. Returns ids for sitetwine/get-post."
 msgstr ""
 
 #: src/Abilities/Posts.php:85
@@ -512,7 +512,7 @@ msgid "Create post"
 msgstr ""
 
 #: src/Abilities/Posts.php:107
-msgid "Create a post, page or other content. Saved as a draft unless status says otherwise. Returns a change_id for cordwp/undo."
+msgid "Create a post, page or other content. Saved as a draft unless status says otherwise. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Posts.php:154
@@ -520,7 +520,7 @@ msgid "Update post"
 msgstr ""
 
 #: src/Abilities/Posts.php:155
-msgid "Change fields of a post. Only fields you pass change. Returns a before/after diff and a change_id for cordwp/undo."
+msgid "Change fields of a post. Only fields you pass change. Returns a before/after diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Posts.php:195
@@ -528,12 +528,12 @@ msgid "Delete post"
 msgstr ""
 
 #: src/Abilities/Posts.php:196
-msgid "Move a post, page or other content to the trash (never deleted for good). Returns a change_id; cordwp/undo restores it with its comments."
+msgid "Move a post, page or other content to the trash (never deleted for good). Returns a change_id; sitetwine/undo restores it with its comments."
 msgstr ""
 
 #: src/Abilities/Posts.php:250
 #: src/Packs/Support.php:95
-msgid "Unknown or internal content type. cordwp/site-info lists the types you can use."
+msgid "Unknown or internal content type. sitetwine/site-info lists the types you can use."
 msgstr ""
 
 #: src/Abilities/Posts.php:263
@@ -558,7 +558,7 @@ msgid "This content type has no featured image (the theme or post type does not 
 msgstr ""
 
 #: src/Abilities/Posts.php:515
-msgid "featured_image must be the id of an image in the media library (cordwp/list-media), or 0."
+msgid "featured_image must be the id of an image in the media library (sitetwine/list-media), or 0."
 msgstr ""
 
 #. translators: 1: field name, 2: list of fields.
@@ -623,7 +623,7 @@ msgid "Site content and change history, with undo."
 msgstr ""
 
 #: src/Abilities/Shape.php:161
-msgid "No post with that id. Call cordwp/list-posts (it takes a type, like page) to find the right one."
+msgid "No post with that id. Call sitetwine/list-posts (it takes a type, like page) to find the right one."
 msgstr ""
 
 #: src/Abilities/Site.php:17
@@ -639,7 +639,7 @@ msgid "List terms"
 msgstr ""
 
 #: src/Abilities/Terms.php:48
-msgid "List categories, tags or terms of another public taxonomy, by name. Returns ids for cordwp/assign-terms."
+msgid "List categories, tags or terms of another public taxonomy, by name. Returns ids for sitetwine/assign-terms."
 msgstr ""
 
 #: src/Abilities/Terms.php:82
@@ -647,7 +647,7 @@ msgid "Create term"
 msgstr ""
 
 #: src/Abilities/Terms.php:83
-msgid "Create a category, tag or other term. Returns the new id and a change_id for cordwp/undo."
+msgid "Create a category, tag or other term. Returns the new id and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Terms.php:113
@@ -655,7 +655,7 @@ msgid "Update term"
 msgstr ""
 
 #: src/Abilities/Terms.php:114
-msgid "Rename a term or change its slug, description or parent. Only fields you pass change. Returns a change_id for cordwp/undo."
+msgid "Rename a term or change its slug, description or parent. Only fields you pass change. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Abilities/Terms.php:140
@@ -663,7 +663,7 @@ msgid "Delete term"
 msgstr ""
 
 #: src/Abilities/Terms.php:141
-msgid "Delete a term. Posts lose it (posts left without a category get the default one). cordwp/undo re-creates it with the same id and links."
+msgid "Delete a term. Posts lose it (posts left without a category get the default one). sitetwine/undo re-creates it with the same id and links."
 msgstr ""
 
 #: src/Abilities/Terms.php:165
@@ -671,7 +671,7 @@ msgid "Assign terms"
 msgstr ""
 
 #: src/Abilities/Terms.php:166
-msgid "Add, replace or remove the categories, tags or other terms of a post. Terms are ids or names; missing names are created. Returns a change_id for cordwp/undo."
+msgid "Add, replace or remove the categories, tags or other terms of a post. Terms are ids or names; missing names are created. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: %s: list of taxonomy names.
@@ -692,7 +692,7 @@ msgstr ""
 
 #: src/Abilities/Terms.php:344
 #: src/Abilities/Terms.php:428
-msgid "No term with that id. Call cordwp/list-terms (with the taxonomy, like category) to find the right one."
+msgid "No term with that id. Call sitetwine/list-terms (with the taxonomy, like category) to find the right one."
 msgstr ""
 
 #: src/Abilities/Terms.php:374
@@ -766,7 +766,7 @@ msgid "Get one person by id, or yourself when no id is given. Read only."
 msgstr ""
 
 #: src/Abilities/Users.php:133
-msgid "No user with that id, or the user has no published posts you can see. Call cordwp/list-users to find the right one."
+msgid "No user with that id, or the user has no published posts you can see. Call sitetwine/list-users to find the right one."
 msgstr ""
 
 #: src/Admin/AbilityList.php:145
@@ -1013,7 +1013,7 @@ msgid "What AI apps changed, and taking it back"
 msgstr ""
 
 #: src/Admin/AbilityList.php:208
-msgid "More CordWP tools"
+msgid "More Sitetwine tools"
 msgstr ""
 
 #: src/Admin/AbilityList.php:240
@@ -1049,7 +1049,7 @@ msgstr ""
 #: src/Admin/Admin.php:47
 #: src/OAuth/ConsentPage.php:106
 #: src/WeeklyEmail.php:357
-msgid "Open CordWP"
+msgid "Open Sitetwine"
 msgstr ""
 
 #: src/Admin/Admin.php:76
@@ -1076,7 +1076,7 @@ msgid "Could not create the key."
 msgstr ""
 
 #: src/Admin/Assets.php:79
-msgid "CordWP is missing its admin files. Run \"npm install && npm run build\" or install a release zip."
+msgid "Sitetwine is missing its admin files. Run \"npm install && npm run build\" or install a release zip."
 msgstr ""
 
 #. translators: %s: what was undone, e.g. Edited page “About us”.
@@ -1581,7 +1581,7 @@ msgid "Settings"
 msgstr ""
 
 #: src/Admin/Menu.php:106
-msgid "CordWP needs JavaScript to show this page."
+msgid "Sitetwine needs JavaScript to show this page."
 msgstr ""
 
 #: src/Admin/RestController.php:184
@@ -1607,7 +1607,7 @@ msgid "Pick one of the history lengths in the list."
 msgstr ""
 
 #: src/Admin/SiteSettings.php:139
-msgid "This isn’t a CordWP settings file."
+msgid "This isn’t a Sitetwine settings file."
 msgstr ""
 
 #: src/Admin/Time.php:52
@@ -1830,7 +1830,7 @@ msgid "If the app can add a remote MCP server by link, paste this link and press
 msgstr ""
 
 #: src/Connect/Links.php:143
-msgid "If it can’t sign in, create an app key in CordWP and use the app-key setup instead."
+msgid "If it can’t sign in, create an app key in Sitetwine and use the app-key setup instead."
 msgstr ""
 
 #. translators: %d: post id.
@@ -1901,13 +1901,13 @@ msgid "You do not have permission to do this."
 msgstr ""
 
 #: src/Gate.php:89
-msgid "AI access is paused on this site, so nothing can be read or changed right now. Tell the user: an administrator can turn it back on in WordPress under CordWP › Settings › AI access. Do not retry until then."
+msgid "AI access is paused on this site, so nothing can be read or changed right now. Tell the user: an administrator can turn it back on in WordPress under Sitetwine › Settings › AI access. Do not retry until then."
 msgstr ""
 
 #. translators: %s: ability name.
 #: src/Gate.php:95
 #, php-format
-msgid "An administrator turned off %s on this site. Tell the user: it can be turned back on in WordPress under CordWP › Abilities. Other tools still work."
+msgid "An administrator turned off %s on this site. Tell the user: it can be turned back on in WordPress under Sitetwine › Abilities. Other tools still work."
 msgstr ""
 
 #: src/Gate.php:159
@@ -1917,11 +1917,11 @@ msgid "AI access is paused."
 msgstr ""
 
 #: src/Gate.php:164
-msgid "This is turned off in CordWP."
+msgid "This is turned off in Sitetwine."
 msgstr ""
 
 #: src/Gate.php:171
-msgid "The app is not signed in to this site. Connect it again from CordWP › Connect an AI."
+msgid "The app is not signed in to this site. Connect it again from Sitetwine › Connect an AI."
 msgstr ""
 
 #. translators: 1: ability name, 2: person's display name.
@@ -1943,7 +1943,7 @@ msgid "There is nothing to undo for this."
 msgstr ""
 
 #: src/Health/Checks.php:121
-msgid "WordPress can’t edit .htaccess. Remove the CordWP lines from it by hand."
+msgid "WordPress can’t edit .htaccess. Remove the Sitetwine lines from it by hand."
 msgstr ""
 
 #: src/Health/Checks.php:152
@@ -2126,7 +2126,7 @@ msgstr ""
 #. translators: 1: minimum PHP version, 2: minimum WordPress version.
 #: src/Health/Checks.php:301
 #, php-format
-msgid "CordWP needs PHP %1$s and WordPress %2$s or newer."
+msgid "Sitetwine needs PHP %1$s and WordPress %2$s or newer."
 msgstr ""
 
 #: src/Health/Checks.php:315
@@ -2134,7 +2134,7 @@ msgid "History is being saved"
 msgstr ""
 
 #: src/Health/Checks.php:315
-msgid "CordWP database tables are in place."
+msgid "Sitetwine database tables are in place."
 msgstr ""
 
 #: src/Health/Checks.php:317
@@ -2142,7 +2142,7 @@ msgid "History can’t be saved"
 msgstr ""
 
 #: src/Health/Checks.php:317
-msgid "Some CordWP database tables are missing."
+msgid "Some Sitetwine database tables are missing."
 msgstr ""
 
 #: src/Health/Checks.php:351
@@ -2162,7 +2162,7 @@ msgid "Not checked"
 msgstr ""
 
 #: src/Health/Checks.php:474
-msgid "Fix it in CordWP"
+msgid "Fix it in Sitetwine"
 msgstr ""
 
 #: src/Journal.php:139
@@ -2194,11 +2194,11 @@ msgid "The change history is incomplete, so nothing was changed."
 msgstr ""
 
 #: src/Journal.php:780
-msgid "No change with that id. Call cordwp/list-changes to see recent changes and their ids."
+msgid "No change with that id. Call sitetwine/list-changes to see recent changes and their ids."
 msgstr ""
 
 #: src/Journal.php:783
-msgid "That change was already undone. cordwp/list-changes shows it with its redo id, if you want it back."
+msgid "That change was already undone. sitetwine/list-changes shows it with its redo id, if you want it back."
 msgstr ""
 
 #: src/Journal.php:786
@@ -2220,7 +2220,7 @@ msgid "Changed since: %s. Undo would overwrite those later edits. Pass force=tru
 msgstr ""
 
 #: src/Journal.php:853
-msgid "That change was already undone, or is being undone right now. Call cordwp/list-changes to check."
+msgid "That change was already undone, or is being undone right now. Call sitetwine/list-changes to check."
 msgstr ""
 
 #. translators: %s: object label.
@@ -2489,7 +2489,7 @@ msgstr ""
 
 #: src/OAuth/ConsentPage.php:79
 #, php-format
-msgid "%s acts as you, with your rights. Disconnect it any time in CordWP."
+msgid "%s acts as you, with your rights. Disconnect it any time in Sitetwine."
 msgstr ""
 
 #. translators: %s: app name.
@@ -2526,7 +2526,7 @@ msgid "AI access is paused on this site"
 msgstr ""
 
 #: src/OAuth/ConsentPage.php:111
-msgid "An administrator paused AI access. Turn it back on in CordWP › Home, then try connecting again."
+msgid "An administrator paused AI access. Turn it back on in Sitetwine › Home, then try connecting again."
 msgstr ""
 
 #: src/OAuth/ConsentPage.php:118
@@ -2560,7 +2560,7 @@ msgid "Sign-in problem"
 msgstr ""
 
 #: src/OAuth/ConsentPage.php:158
-msgid "Secured by CordWP · open source"
+msgid "Secured by Sitetwine · open source"
 msgstr ""
 
 #: src/OAuth/Endpoints.php:105
@@ -2655,7 +2655,7 @@ msgid "Update custom field values"
 msgstr ""
 
 #: src/Packs/AcfPack.php:106
-msgid "Change ACF values of a post: {\"values\": {\"field_name\": value}}. Checks types (text, number, select, true/false, image id, url, email, date YYYY-MM-DD and more). Returns a diff and a change_id for cordwp/undo."
+msgid "Change ACF values of a post: {\"values\": {\"field_name\": value}}. Checks types (text, number, select, true/false, image id, url, email, date YYYY-MM-DD and more). Returns a diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/AcfPack.php:313
@@ -2670,7 +2670,7 @@ msgstr ""
 #: src/Packs/AcfPack.php:350
 #: src/Packs/AcfPack.php:528
 #, php-format
-msgid "This post has no custom field \"%s\". cordwp/acf-list-fields lists them."
+msgid "This post has no custom field \"%s\". sitetwine/acf-list-fields lists them."
 msgstr ""
 
 #. translators: 1: field name. 2: field type.
@@ -2766,7 +2766,7 @@ msgid "Update Kadence block"
 msgstr ""
 
 #: src/Packs/KadencePack.php:77
-msgid "Change attributes of one Kadence block. Pass only the attributes to change; null removes one. The rest of the page stays exactly as it was. Returns a diff and a change_id for cordwp/undo."
+msgid "Change attributes of one Kadence block. Pass only the attributes to change; null removes one. The rest of the page stays exactly as it was. Returns a diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/KadencePack.php:148
@@ -2776,7 +2776,7 @@ msgstr ""
 #. translators: %s: block path.
 #: src/Packs/KadencePack.php:153
 #, php-format
-msgid "No block at path %s. cordwp/kadence-list-blocks shows the paths."
+msgid "No block at path %s. sitetwine/kadence-list-blocks shows the paths."
 msgstr ""
 
 #. translators: %s: block name.
@@ -2806,7 +2806,7 @@ msgstr ""
 #. translators: %s: plugin name, like Yoast SEO.
 #: src/Packs/Packs.php:173
 #, php-format
-msgid "%s (CordWP pack)"
+msgid "%s (Sitetwine pack)"
 msgstr ""
 
 #: src/Packs/PolylangPack.php:40
@@ -2834,7 +2834,7 @@ msgid "Set post language"
 msgstr ""
 
 #: src/Packs/PolylangPack.php:87
-msgid "Set the language of a post. Returns a change_id for cordwp/undo."
+msgid "Set the language of a post. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/PolylangPack.php:101
@@ -2842,7 +2842,7 @@ msgid "Link translations"
 msgstr ""
 
 #: src/Packs/PolylangPack.php:102
-msgid "Make posts translations of each other. Pass the whole group as {\"en\": 12, \"fr\": 34}; each post must already have that language. Posts that were in these groups but are not listed get unlinked. Returns a change_id for cordwp/undo."
+msgid "Make posts translations of each other. Pass the whole group as {\"en\": 12, \"fr\": 34}; each post must already have that language. Posts that were in these groups but are not listed get unlinked. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/PolylangPack.php:133
@@ -2850,7 +2850,7 @@ msgid "Create translation draft"
 msgstr ""
 
 #: src/Packs/PolylangPack.php:134
-msgid "Copy a post into a new draft in another language and link it as its translation. The copy keeps the original text: translate it next with cordwp/update-post. Returns the new id and a change_id for cordwp/undo."
+msgid "Copy a post into a new draft in another language and link it as its translation. The copy keeps the original text: translate it next with sitetwine/update-post. Returns the new id and a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: 1: language code. 2: list of codes.
@@ -2868,7 +2868,7 @@ msgstr ""
 #. translators: 1: post id. 2: language code.
 #: src/Packs/PolylangPack.php:334
 #, php-format
-msgid "Post %1$d is already the \"%2$s\" translation in this group. Link the translations differently first (cordwp/polylang-link-translations)."
+msgid "Post %1$d is already the \"%2$s\" translation in this group. Link the translations differently first (sitetwine/polylang-link-translations)."
 msgstr ""
 
 #: src/Packs/PolylangPack.php:359
@@ -2886,7 +2886,7 @@ msgstr ""
 #. translators: 1: post id. 2: its language. 3: requested language.
 #: src/Packs/PolylangPack.php:404
 #, php-format
-msgid "Post %1$d has the language \"%2$s\", not \"%3$s\". Set its language first with cordwp/polylang-set-language."
+msgid "Post %1$d has the language \"%2$s\", not \"%3$s\". Set its language first with sitetwine/polylang-set-language."
 msgstr ""
 
 #: src/Packs/PolylangPack.php:407
@@ -2898,7 +2898,7 @@ msgid "Polylang did not link the translations as asked."
 msgstr ""
 
 #: src/Packs/PolylangPack.php:501
-msgid "The post has no language yet. Set it first with cordwp/polylang-set-language."
+msgid "The post has no language yet. Set it first with sitetwine/polylang-set-language."
 msgstr ""
 
 #. translators: 1: language code. 2: post id.
@@ -2936,7 +2936,7 @@ msgid "Update Rank Math SEO fields"
 msgstr ""
 
 #: src/Packs/RankMathPack.php:98
-msgid "Change Rank Math fields of one post. Only fields you pass change. Returns a diff and a change_id for cordwp/undo."
+msgid "Change Rank Math fields of one post. Only fields you pass change. Returns a diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: %s: list of directives.
@@ -2966,13 +2966,13 @@ msgid "Update Slim SEO fields"
 msgstr ""
 
 #: src/Packs/SlimSeoPack.php:55
-msgid "Change Slim SEO fields of one post. Only fields you pass change; empty text clears a field. Returns a diff and a change_id for cordwp/undo."
+msgid "Change Slim SEO fields of one post. Only fields you pass change; empty text clears a field. Returns a diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: %s: plugin name.
 #: src/Packs/Support.php:69
 #, php-format
-msgid "%s is not active, or this version does not offer what CordWP needs."
+msgid "%s is not active, or this version does not offer what Sitetwine needs."
 msgstr ""
 
 #: src/Packs/Support.php:75
@@ -2980,7 +2980,7 @@ msgid "You cannot change this. Tell the user that someone with more rights in Wo
 msgstr ""
 
 #: src/Packs/Support.php:92
-msgid "No post with that id. Call cordwp/list-posts (it takes a type, like page or product) to find the right one."
+msgid "No post with that id. Call sitetwine/list-posts (it takes a type, like page or product) to find the right one."
 msgstr ""
 
 #: src/Packs/Support.php:98
@@ -3017,7 +3017,7 @@ msgid "List products"
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:122
-msgid "WooCommerce products, newest first, with price and stock. Returns ids for cordwp/woocommerce-get-product."
+msgid "WooCommerce products, newest first, with price and stock. Returns ids for sitetwine/woocommerce-get-product."
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:153
@@ -3033,7 +3033,7 @@ msgid "Create product"
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:162
-msgid "Create a simple WooCommerce product. Saved as a draft unless status says otherwise. Returns the new id and a change_id for cordwp/undo."
+msgid "Create a simple WooCommerce product. Saved as a draft unless status says otherwise. Returns the new id and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:169
@@ -3041,7 +3041,7 @@ msgid "Update product"
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:170
-msgid "Change fields of a WooCommerce product. Only fields you pass change; prices and stock only on simple products. Returns a diff and a change_id for cordwp/undo."
+msgid "Change fields of a WooCommerce product. Only fields you pass change; prices and stock only on simple products. Returns a diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:177
@@ -3065,7 +3065,7 @@ msgid "Update order status"
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:212
-msgid "Change an order's status, with an optional note. WooCommerce may email the customer about the new status; undo cannot take an email back. Returns a change_id for cordwp/undo."
+msgid "Change an order's status, with an optional note. WooCommerce may email the customer about the new status; undo cannot take an email back. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:233
@@ -3073,7 +3073,7 @@ msgid "Add order note"
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:234
-msgid "Add a note to an order. Private by default; customer_note=true also emails it to the customer, which undo cannot take back. Returns a change_id for cordwp/undo."
+msgid "Add a note to an order. Private by default; customer_note=true also emails it to the customer, which undo cannot take back. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:363
@@ -3178,7 +3178,7 @@ msgid "Order %d no longer exists, so this change cannot be undone."
 msgstr ""
 
 #: src/Packs/WooCommercePack.php:1079
-msgid "Status restored by CordWP undo."
+msgid "Status restored by Sitetwine undo."
 msgstr ""
 
 #. translators: %d: order id.
@@ -3218,7 +3218,7 @@ msgid "Update Yoast SEO fields"
 msgstr ""
 
 #: src/Packs/YoastPack.php:101
-msgid "Change Yoast SEO fields of one post. Only fields you pass change. Returns a diff and a change_id for cordwp/undo."
+msgid "Change Yoast SEO fields of one post. Only fields you pass change. Returns a diff and a change_id for sitetwine/undo."
 msgstr ""
 
 #: src/Packs/YoastPack.php:108
@@ -3234,7 +3234,7 @@ msgid "Update Yoast SEO site settings"
 msgstr ""
 
 #: src/Packs/YoastPack.php:120
-msgid "Change the title separator (%%sep%%) used in SEO titles across the site. Returns a change_id for cordwp/undo."
+msgid "Change the title separator (%%sep%%) used in SEO titles across the site. Returns a change_id for sitetwine/undo."
 msgstr ""
 
 #. translators: %s: list of separator ids.
@@ -3248,13 +3248,13 @@ msgid "Yoast did not save the separator."
 msgstr ""
 
 #: src/Plugin.php:122
-msgid "CordWP needs WordPress 6.9 or newer (the Abilities API)."
+msgid "Sitetwine needs WordPress 6.9 or newer (the Abilities API)."
 msgstr ""
 
 #. translators: %s: version number.
 #: src/Plugin.php:137
 #, php-format
-msgid "CordWP cannot start its MCP server: another plugin loaded an older copy of MCP Adapter. CordWP needs MCP Adapter %s or newer. Update or turn off the plugin that bundles the older copy."
+msgid "Sitetwine cannot start its MCP server: another plugin loaded an older copy of MCP Adapter. Sitetwine needs MCP Adapter %s or newer. Update or turn off the plugin that bundles the older copy."
 msgstr ""
 
 #. translators: 1: app name, 2: what it tried, e.g. "Tried to update post “About”", 3: why it failed.
@@ -3322,7 +3322,7 @@ msgid "Here is what AI apps did on %1$s from %2$s to %3$s."
 msgstr ""
 
 #: src/WeeklyEmail.php:309
-msgid "You get this email because “Email me a weekly summary” is on in CordWP › Settings › History. Turn it off there to stop these emails."
+msgid "You get this email because “Email me a weekly summary” is on in Sitetwine › Settings › History. Turn it off there to stop these emails."
 msgstr ""
 
 #. translators: %s: person's name.
@@ -3332,15 +3332,15 @@ msgstr ""
 msgid "Hi %s,"
 msgstr ""
 
-#. translators: %s: link to the CordWP Home screen.
+#. translators: %s: link to the Sitetwine Home screen.
 #: src/WeeklyEmail.php:330
 #, php-format
-msgid "See everything and undo changes on the CordWP Home screen: %s"
+msgid "See everything and undo changes on the Sitetwine Home screen: %s"
 msgstr ""
 
 #: build/index.js:1
 #: src-ui/components/Header.js:78
-msgid "CordWP sections"
+msgid "Sitetwine sections"
 msgstr ""
 
 #: build/index.js:1
@@ -4482,7 +4482,7 @@ msgstr ""
 
 #: build/index.js:3
 #: src-ui/pages/Connect.js:398
-msgid "Ask your site administrator to run the CordWP health check."
+msgid "Ask your site administrator to run the Sitetwine health check."
 msgstr ""
 
 #. translators: %s: app name.
@@ -4892,7 +4892,7 @@ msgstr ""
 
 #: build/index.js:7
 #: src-ui/pages/Settings.js:508
-msgid "CordWP adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves."
+msgid "Sitetwine adds extra tools for plugins it finds on your site, so AI apps can work with them properly. They turn on by themselves."
 msgstr ""
 
 #: build/index.js:7
@@ -4926,7 +4926,7 @@ msgstr ""
 
 #: build/index.js:7
 #: src-ui/pages/Settings.js:631
-msgid "AI apps can still use any tools your plugins add. When CordWP has extra support for one of your plugins, it shows up here."
+msgid "AI apps can still use any tools your plugins add. When Sitetwine has extra support for one of your plugins, it shows up here."
 msgstr ""
 
 #: build/index.js:7
@@ -4971,7 +4971,7 @@ msgstr ""
 
 #: build/index.js:7
 #: src-ui/pages/Settings.js:721
-msgid "Remove all CordWP data when I delete the plugin"
+msgid "Remove all Sitetwine data when I delete the plugin"
 msgstr ""
 
 #: build/index.js:7
@@ -5016,7 +5016,7 @@ msgstr ""
 
 #: build/index.js:7
 #: src-ui/pages/Settings.js:194
-msgid "This file isn’t a CordWP settings file."
+msgid "This file isn’t a Sitetwine settings file."
 msgstr ""
 
 #: build/index.js:7
@@ -5130,12 +5130,12 @@ msgstr ""
 
 #: build/index.js:8
 #: src-ui/pages/Health.js:74
-msgid "Removed the line CordWP added to .htaccess."
+msgid "Removed the line Sitetwine added to .htaccess."
 msgstr ""
 
 #: build/index.js:8
 #: src-ui/pages/Health.js:301
-msgid "CordWP takes its line out of .htaccess again. Apps that use a key may stop signing in on this host."
+msgid "Sitetwine takes its line out of .htaccess again. Apps that use a key may stop signing in on this host."
 msgstr ""
 
 #: build/index.js:8

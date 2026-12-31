@@ -1,8 +1,8 @@
 {
-	"name": "cordwp",
-	"version": "1.1.0",
+	"name": "sitetwine",
+	"version": "1.2.0",
 	"private": true,
-	"description": "CordWP wp-admin app.",
+	"description": "Sitetwine wp-admin app.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "wp-scripts build src-ui/index.js --output-path=build",

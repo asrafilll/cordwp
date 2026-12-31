@@ -2,16 +2,16 @@
 /**
  * Menu pages. Every submenu opens the same React app at its own route.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace Sitetwine\Admin;
 
 final class Menu {
 
-	public const SLUG = 'cordwp';
+	public const SLUG = 'sitetwine';
 
 	/** @var string[] Hook suffixes of our pages, for asset loading. */
 	private static array $hooks = array();
@@ -25,32 +25,32 @@ final class Menu {
 		return array(
 			self::SLUG                => array(
 				'route' => '/',
-				'title' => __( 'Home', 'cordwp' ),
+				'title' => __( 'Home', 'sitetwine' ),
 				'cap'   => 'edit_posts',
 			),
 			self::SLUG . '-connect'   => array(
 				'route' => '/connect',
-				'title' => __( 'Connect an AI', 'cordwp' ),
+				'title' => __( 'Connect an AI', 'sitetwine' ),
 				'cap'   => Access::connect_capability(),
 			),
 			self::SLUG . '-activity'  => array(
 				'route' => '/activity',
-				'title' => __( 'Activity', 'cordwp' ),
+				'title' => __( 'Activity', 'sitetwine' ),
 				'cap'   => 'edit_posts',
 			),
 			self::SLUG . '-abilities' => array(
 				'route' => '/abilities',
-				'title' => __( 'Abilities', 'cordwp' ),
+				'title' => __( 'Abilities', 'sitetwine' ),
 				'cap'   => 'manage_options',
 			),
 			self::SLUG . '-apps'      => array(
 				'route' => '/apps',
-				'title' => __( 'Connected apps', 'cordwp' ),
+				'title' => __( 'Connected apps', 'sitetwine' ),
 				'cap'   => 'manage_options',
 			),
 			self::SLUG . '-settings'  => array(
 				'route' => '/settings',
-				'title' => __( 'Settings', 'cordwp' ),
+				'title' => __( 'Settings', 'sitetwine' ),
 				'cap'   => 'manage_options',
 			),
 		);
@@ -58,8 +58,8 @@ final class Menu {
 
 	public static function register(): void {
 		self::$hooks[] = (string) add_menu_page(
-			__( 'CordWP', 'cordwp' ),
-			__( 'CordWP', 'cordwp' ),
+			__( 'Sitetwine', 'sitetwine' ),
+			__( 'Sitetwine', 'sitetwine' ),
 			'edit_posts',
 			self::SLUG,
 			array( self::class, 'render' ),
@@ -70,7 +70,7 @@ final class Menu {
 		foreach ( self::pages() as $slug => $page ) {
 			self::$hooks[] = (string) add_submenu_page(
 				self::SLUG,
-				$page['title'] . ' ‹ ' . __( 'CordWP', 'cordwp' ),
+				$page['title'] . ' ‹ ' . __( 'Sitetwine', 'sitetwine' ),
 				$page['title'],
 				$page['cap'],
 				$slug,
@@ -97,13 +97,13 @@ final class Menu {
 	}
 
 	public static function body_class( string $classes ): string {
-		return self::is_our_screen() ? $classes . ' cordwp-admin' : $classes;
+		return self::is_our_screen() ? $classes . ' sitetwine-admin' : $classes;
 	}
 
 	public static function render(): void {
 		echo '<hr class="wp-header-end" hidden />';
-		echo '<div id="cordwp-root" data-route="' . esc_attr( self::current_route() ) . '">';
-		echo '<noscript><p style="padding:24px">' . esc_html__( 'CordWP needs JavaScript to show this page.', 'cordwp' ) . '</p></noscript>';
+		echo '<div id="sitetwine-root" data-route="' . esc_attr( self::current_route() ) . '">';
+		echo '<noscript><p style="padding:24px">' . esc_html__( 'Sitetwine needs JavaScript to show this page.', 'sitetwine' ) . '</p></noscript>';
 		echo '</div>';
 	}
 

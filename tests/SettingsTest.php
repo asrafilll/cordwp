@@ -2,20 +2,20 @@
 /**
  * Settings defaults, history retention, uninstall and the bundled-notice silencer.
  *
- * @package CordWP
+ * @package Sitetwine
  */
 
-namespace CordWP\Tests;
+namespace Sitetwine\Tests;
 
-use CordWP\Install;
-use CordWP\Plugin;
-use CordWP\Retention;
-use CordWP\Settings;
+use Sitetwine\Install;
+use Sitetwine\Plugin;
+use Sitetwine\Retention;
+use Sitetwine\Settings;
 
 /**
- * @covers \CordWP\Settings
- * @covers \CordWP\Retention
- * @covers \CordWP\Plugin
+ * @covers \Sitetwine\Settings
+ * @covers \Sitetwine\Retention
+ * @covers \Sitetwine\Plugin
  */
 final class SettingsTest extends TestCase {
 
@@ -32,18 +32,18 @@ final class SettingsTest extends TestCase {
 		$this->assertFalse( Settings::dev_log() );
 		$this->assertFalse( Settings::weekly_email() );
 		$this->assertSame( array(), Settings::packs_disabled() );
-		$this->assertSame( '1', get_option( 'cordwp_enabled' ) );
-		$this->assertSame( 90, get_option( 'cordwp_history_days' ) );
+		$this->assertSame( '1', get_option( 'sitetwine_enabled' ) );
+		$this->assertSame( 90, get_option( 'sitetwine_history_days' ) );
 	}
 
 	public function test_sanitizers(): void {
-		update_option( 'cordwp_history_days', '-5' );
+		update_option( 'sitetwine_history_days', '-5' );
 		$this->assertSame( 1, Settings::history_days() );
-		update_option( 'cordwp_connect_role', 'subscriber' );
+		update_option( 'sitetwine_connect_role', 'subscriber' );
 		$this->assertSame( 'editor', Settings::connect_role() );
-		update_option( 'cordwp_connect_role', 'administrator' );
+		update_option( 'sitetwine_connect_role', 'administrator' );
 		$this->assertSame( 'administrator', Settings::connect_role() );
-		update_option( 'cordwp_disabled_abilities', array( 'a/b', '', 'a/b' ) );
+		update_option( 'sitetwine_disabled_abilities', array( 'a/b', '', 'a/b' ) );
 		$this->assertSame( array( 'a/b' ), Settings::disabled_abilities() );
 	}
 
@@ -73,7 +73,7 @@ final class SettingsTest extends TestCase {
 				)
 			);
 		}
-		update_option( 'cordwp_history_days', 90 );
+		update_option( 'sitetwine_history_days', 90 );
 		$deleted = Retention::prune();
 		$this->assertGreaterThanOrEqual( 1, $deleted['changes'] );
 		$this->assertGreaterThanOrEqual( 1, $deleted['audit'] );
@@ -96,17 +96,17 @@ final class SettingsTest extends TestCase {
 
 	public function test_uninstall_keeps_data_by_default_and_removes_options_when_asked(): void {
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'core/cordwp.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'core/sitetwine.php' );
 		}
-		update_option( 'cordwp_remove_data', '0' );
-		update_option( 'cordwp_history_days', 30 );
+		update_option( 'sitetwine_remove_data', '0' );
+		update_option( 'sitetwine_history_days', 30 );
 		include dirname( __DIR__ ) . '/uninstall.php';
-		$this->assertSame( 30, (int) get_option( 'cordwp_history_days' ) );
+		$this->assertSame( 30, (int) get_option( 'sitetwine_history_days' ) );
 
-		update_option( 'cordwp_remove_data', '1' );
-		cordwp_uninstall_site();
+		update_option( 'sitetwine_remove_data', '1' );
+		sitetwine_uninstall_site();
 		global $wpdb;
-		$left = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'cordwp\\_%'" );
+		$left = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'sitetwine\\_%'" );
 		$this->assertSame( array(), $left );
 	}
 }
