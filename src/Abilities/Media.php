@@ -2,16 +2,16 @@
 /**
  * Media library: list, get, upload from a URL, update text fields, move to trash.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace HitchMCP\Abilities;
 
-use CordWP\ChangeSet;
-use CordWP\Journal;
-use CordWP\JournalTypes;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
+use HitchMCP\JournalTypes;
 use WP_Error;
 use WP_Post;
 
@@ -34,9 +34,9 @@ final class Media {
 		$item = self::item_schema();
 
 		Registry::add(
-			'cordwp/list-media',
-			__( 'List media', 'cordwp' ),
-			__( 'List files in the media library (images, video, audio, documents), newest first. Returns ids to use as featured images or in content.', 'cordwp' ),
+			'hitchmcp/list-media',
+			__( 'List media', 'hitchmcp' ),
+			__( 'List files in the media library (images, video, audio, documents), newest first. Returns ids to use as featured images or in content.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'search'     => array(
@@ -62,9 +62,9 @@ final class Media {
 		);
 
 		Registry::add(
-			'cordwp/get-media',
-			__( 'Get media', 'cordwp' ),
-			__( 'Get one media file with its alt text, caption, description, size and image sizes.', 'cordwp' ),
+			'hitchmcp/get-media',
+			__( 'Get media', 'hitchmcp' ),
+			__( 'Get one media file with its alt text, caption, description, size and image sizes.', 'hitchmcp' ),
 			Registry::schema( array( 'id' => Shape::id( 'Media id.' ) ), array( 'id' ) ),
 			array( self::class, 'get' ),
 			static fn( $input = array() ): bool => current_user_can( 'edit_post', (int) ( $input['id'] ?? 0 ) ),
@@ -76,9 +76,9 @@ final class Media {
 		);
 
 		Registry::add(
-			'cordwp/upload-media',
-			__( 'Upload media from URL', 'cordwp' ),
-			__( 'Download a file from a public URL into the media library, with title, alt text and caption. Returns the new media id and a change_id for cordwp/undo (undo moves it to the trash).', 'cordwp' ),
+			'hitchmcp/upload-media',
+			__( 'Upload media from URL', 'hitchmcp' ),
+			__( 'Download a file from a public URL into the media library, with title, alt text and caption. Returns the new media id and a change_id for hitchmcp/undo (undo moves it to the trash).', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'url'         => array(
@@ -116,9 +116,9 @@ final class Media {
 		);
 
 		Registry::add(
-			'cordwp/update-media',
-			__( 'Update media', 'cordwp' ),
-			__( 'Change the title, alt text, caption or description of a media file. Only fields you pass change. Returns a change_id for cordwp/undo.', 'cordwp' ),
+			'hitchmcp/update-media',
+			__( 'Update media', 'hitchmcp' ),
+			__( 'Change the title, alt text, caption or description of a media file. Only fields you pass change. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'id'          => Shape::id( 'Media id.' ),
@@ -140,9 +140,9 @@ final class Media {
 		);
 
 		Registry::add(
-			'cordwp/delete-media',
-			__( 'Delete media', 'cordwp' ),
-			__( 'Move a media file to the trash. The file stays on the server until the trash is emptied, and cordwp/undo brings it back.', 'cordwp' ),
+			'hitchmcp/delete-media',
+			__( 'Delete media', 'hitchmcp' ),
+			__( 'Move a media file to the trash. The file stays on the server until the trash is emptied, and hitchmcp/undo brings it back.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'id'      => Shape::id( 'Media id.' ),
@@ -252,7 +252,7 @@ final class Media {
 			return $post;
 		}
 		if ( (int) $post->post_parent > 0 && get_post( (int) $post->post_parent ) && ! Visibility::can_read( (int) $post->post_parent ) ) {
-			return Shape::forbidden( __( 'This file belongs to a post you cannot read. Tell the user that someone with more rights in WordPress, like an editor, has to do this.', 'cordwp' ) );
+			return Shape::forbidden( __( 'This file belongs to a post you cannot read. Tell the user that someone with more rights in WordPress, like an editor, has to do this.', 'hitchmcp' ) );
 		}
 		$out  = self::item( $post );
 		$meta = wp_get_attachment_metadata( $post->ID );
@@ -284,16 +284,16 @@ final class Media {
 	public static function upload( array $input ) {
 		$url = trim( (string) $input['url'] );
 		if ( ! preg_match( '#^https?://#i', $url ) || ! wp_http_validate_url( $url ) ) {
-			return Shape::bad( 'cordwp_bad_url', __( 'Use a public http or https address. Addresses on private networks are refused.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_bad_url', __( 'Use a public http or https address. Addresses on private networks are refused.', 'hitchmcp' ) );
 		}
 		$parent = (int) ( $input['attach_to'] ?? 0 );
 		if ( $parent && ! get_post( $parent ) ) {
-			return Shape::bad( 'cordwp_bad_parent', __( 'The post to attach to does not exist.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_bad_parent', __( 'The post to attach to does not exist.', 'hitchmcp' ) );
 		}
 
 		$name = self::filename( (string) ( $input['filename'] ?? '' ), $url );
 		if ( '' !== $name && pathinfo( $name, PATHINFO_EXTENSION ) && ! wp_check_filetype( $name )['type'] ) {
-			return Shape::bad( 'cordwp_bad_file_type', __( 'This site does not accept that file type.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_bad_file_type', __( 'This site does not accept that file type.', 'hitchmcp' ) );
 		}
 
 		$text = array();
@@ -323,19 +323,19 @@ final class Media {
 		$tmp = download_url( $url, 30 );
 		if ( is_wp_error( $tmp ) ) {
 			/* translators: %s: error message. */
-			return new WP_Error( 'cordwp_download_failed', sprintf( __( 'Could not download the file: %s', 'cordwp' ), $tmp->get_error_message() ), array( 'status' => 400 ) );
+			return new WP_Error( 'hitchmcp_download_failed', sprintf( __( 'Could not download the file: %s', 'hitchmcp' ), $tmp->get_error_message() ), array( 'status' => 400 ) );
 		}
 		$size = (int) filesize( $tmp );
 		if ( $size > wp_max_upload_size() ) {
 			wp_delete_file( $tmp );
 			/* translators: %s: size limit like 8 MB. */
-			return Shape::bad( 'cordwp_too_big', sprintf( __( 'The file is bigger than this site allows (%s).', 'cordwp' ), size_format( wp_max_upload_size() ) ) );
+			return Shape::bad( 'hitchmcp_too_big', sprintf( __( 'The file is bigger than this site allows (%s).', 'hitchmcp' ), size_format( wp_max_upload_size() ) ) );
 		}
 		$name = self::name_with_extension( $name, $tmp );
 
 		$files  = array();
 		$result = Journal::write(
-			'cordwp/upload-media',
+			'hitchmcp/upload-media',
 			static function ( ChangeSet $cs ) use ( $tmp, $name, $parent, $text, &$files ) {
 				$post_data = array();
 				foreach ( self::TEXT_FIELDS as $in => $field ) {
@@ -436,7 +436,7 @@ final class Media {
 		}
 
 		return Journal::write(
-			'cordwp/update-media',
+			'hitchmcp/update-media',
 			static function ( ChangeSet $cs ) use ( $id, $data, $alt_new, $diff, $asked ) {
 				if ( null !== $alt_new ) {
 					$cs->meta_before( 'post', $id, self::ALT_KEY );
@@ -469,7 +469,7 @@ final class Media {
 			return $post;
 		}
 		if ( 'trash' === $post->post_status ) {
-			return Shape::bad( 'cordwp_already_trashed', __( 'This file is already in the trash.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_already_trashed', __( 'This file is already in the trash.', 'hitchmcp' ) );
 		}
 		$id = $post->ID;
 		if ( ! empty( $input['dry_run'] ) ) {
@@ -482,7 +482,7 @@ final class Media {
 			);
 		}
 		return Journal::write(
-			'cordwp/delete-media',
+			'hitchmcp/delete-media',
 			static function ( ChangeSet $cs ) use ( $id ) {
 				foreach ( array_merge( JournalTypes::TRASH_META, array( '_wp_old_slug' ) ) as $key ) {
 					$cs->meta_before( 'post', $id, $key );
@@ -513,7 +513,7 @@ final class Media {
 	private static function attachment( int $id ) {
 		$post = get_post( $id );
 		if ( ! $post || 'attachment' !== $post->post_type ) {
-			return Shape::not_found( __( 'Media file not found. cordwp/list-media lists the ids.', 'cordwp' ) );
+			return Shape::not_found( __( 'Media file not found. hitchmcp/list-media lists the ids.', 'hitchmcp' ) );
 		}
 		return $post;
 	}

@@ -4,12 +4,12 @@
  *
  * Uses Rank Math's documented post meta keys (prefix `rank_math_`).
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Packs;
+namespace HitchMCP\Packs;
 
 use WP_Error;
 
@@ -30,7 +30,7 @@ final class RankMathPack extends BasePack {
 	}
 
 	public function description(): string {
-		return __( 'Read and change Rank Math titles, descriptions, focus keywords, robots settings and social previews.', 'cordwp' );
+		return __( 'Read and change Rank Math titles, descriptions, focus keywords, robots settings and social previews.', 'hitchmcp' );
 	}
 
 	public function detect(): bool {
@@ -83,8 +83,8 @@ final class RankMathPack extends BasePack {
 
 		return array(
 			'get-seo'    => array(
-				'label'       => __( 'Get Rank Math SEO fields', 'cordwp' ),
-				'description' => __( 'Rank Math fields of one post (title, description, focus keyword, robots, canonical, social, primary category) with its SEO score.', 'cordwp' ),
+				'label'       => __( 'Get Rank Math SEO fields', 'hitchmcp' ),
+				'description' => __( 'Rank Math fields of one post (title, description, focus keyword, robots, canonical, social, primary category) with its SEO score.', 'hitchmcp' ),
 				'input'       => Support::schema( array( 'id' => Support::id_property() ), array( 'id' ) ),
 				'execute'     => array( $this, 'get' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
@@ -94,8 +94,8 @@ final class RankMathPack extends BasePack {
 				),
 			),
 			'update-seo' => array(
-				'label'       => __( 'Update Rank Math SEO fields', 'cordwp' ),
-				'description' => __( 'Change Rank Math fields of one post. Only fields you pass change. Returns a diff and a change_id for cordwp/undo.', 'cordwp' ),
+				'label'       => __( 'Update Rank Math SEO fields', 'hitchmcp' ),
+				'description' => __( 'Change Rank Math fields of one post. Only fields you pass change. Returns a diff and a change_id for hitchmcp/undo.', 'hitchmcp' ),
 				'input'       => Support::schema( $fields, array( 'id' ) ),
 				'execute'     => array( $this, 'update' ),
 				'permission'  => array( Support::class, 'can_edit_post' ),
@@ -143,10 +143,10 @@ final class RankMathPack extends BasePack {
 					$bad  = array_diff( $list, self::ROBOTS );
 					if ( $bad ) {
 						/* translators: %s: list of directives. */
-						return Support::error( 'cordwp_bad_value', sprintf( __( 'Unknown robots directives: %s.', 'cordwp' ), implode( ', ', $bad ) ) );
+						return Support::error( 'hitchmcp_bad_value', sprintf( __( 'Unknown robots directives: %s.', 'hitchmcp' ), implode( ', ', $bad ) ) );
 					}
 					if ( in_array( 'index', $list, true ) && in_array( 'noindex', $list, true ) ) {
-						return Support::error( 'cordwp_bad_value', __( 'Pass index or noindex, not both.', 'cordwp' ) );
+						return Support::error( 'hitchmcp_bad_value', __( 'Pass index or noindex, not both.', 'hitchmcp' ) );
 					}
 					return array( 'rank_math_robots' => $list ? $list : null );
 				},

@@ -1,15 +1,15 @@
 <?php
 /**
- * Shared helpers for CordWP tests.
+ * Shared helpers for HitchMCP tests.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
-use CordWP\Audit;
-use CordWP\Gate;
-use CordWP\Install;
+use HitchMCP\Audit;
+use HitchMCP\Gate;
+use HitchMCP\Install;
 
 /**
  * Base test case: every test runs as an agent request, inside the suite's transaction.
@@ -18,10 +18,10 @@ abstract class TestCase extends \WP_UnitTestCase {
 
 	public function set_up(): void {
 		parent::set_up();
-		add_filter( 'cordwp_journal_in_transaction', '__return_true' );
-		add_filter( 'cordwp_is_agent_request', '__return_true' );
-		update_option( 'cordwp_enabled', '1' );
-		update_option( 'cordwp_disabled_abilities', array() );
+		add_filter( 'hitchmcp_journal_in_transaction', '__return_true' );
+		add_filter( 'hitchmcp_is_agent_request', '__return_true' );
+		update_option( 'hitchmcp_enabled', '1' );
+		update_option( 'hitchmcp_disabled_abilities', array() );
 		Audit::reset();
 		Gate::reset();
 	}

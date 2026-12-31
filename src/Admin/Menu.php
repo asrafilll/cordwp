@@ -2,16 +2,16 @@
 /**
  * Menu pages. Every submenu opens the same React app at its own route.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace HitchMCP\Admin;
 
 final class Menu {
 
-	public const SLUG = 'cordwp';
+	public const SLUG = 'hitchmcp';
 
 	/** @var string[] Hook suffixes of our pages, for asset loading. */
 	private static array $hooks = array();
@@ -25,32 +25,32 @@ final class Menu {
 		return array(
 			self::SLUG                => array(
 				'route' => '/',
-				'title' => __( 'Home', 'cordwp' ),
+				'title' => __( 'Home', 'hitchmcp' ),
 				'cap'   => 'edit_posts',
 			),
 			self::SLUG . '-connect'   => array(
 				'route' => '/connect',
-				'title' => __( 'Connect an AI', 'cordwp' ),
+				'title' => __( 'Connect an AI', 'hitchmcp' ),
 				'cap'   => Access::connect_capability(),
 			),
 			self::SLUG . '-activity'  => array(
 				'route' => '/activity',
-				'title' => __( 'Activity', 'cordwp' ),
+				'title' => __( 'Activity', 'hitchmcp' ),
 				'cap'   => 'edit_posts',
 			),
 			self::SLUG . '-abilities' => array(
 				'route' => '/abilities',
-				'title' => __( 'Abilities', 'cordwp' ),
+				'title' => __( 'Abilities', 'hitchmcp' ),
 				'cap'   => 'manage_options',
 			),
 			self::SLUG . '-apps'      => array(
 				'route' => '/apps',
-				'title' => __( 'Connected apps', 'cordwp' ),
+				'title' => __( 'Connected apps', 'hitchmcp' ),
 				'cap'   => 'manage_options',
 			),
 			self::SLUG . '-settings'  => array(
 				'route' => '/settings',
-				'title' => __( 'Settings', 'cordwp' ),
+				'title' => __( 'Settings', 'hitchmcp' ),
 				'cap'   => 'manage_options',
 			),
 		);
@@ -58,8 +58,8 @@ final class Menu {
 
 	public static function register(): void {
 		self::$hooks[] = (string) add_menu_page(
-			__( 'CordWP', 'cordwp' ),
-			__( 'CordWP', 'cordwp' ),
+			__( 'HitchMCP', 'hitchmcp' ),
+			__( 'HitchMCP', 'hitchmcp' ),
 			'edit_posts',
 			self::SLUG,
 			array( self::class, 'render' ),
@@ -70,7 +70,7 @@ final class Menu {
 		foreach ( self::pages() as $slug => $page ) {
 			self::$hooks[] = (string) add_submenu_page(
 				self::SLUG,
-				$page['title'] . ' ‹ ' . __( 'CordWP', 'cordwp' ),
+				$page['title'] . ' ‹ ' . __( 'HitchMCP', 'hitchmcp' ),
 				$page['title'],
 				$page['cap'],
 				$slug,
@@ -97,13 +97,13 @@ final class Menu {
 	}
 
 	public static function body_class( string $classes ): string {
-		return self::is_our_screen() ? $classes . ' cordwp-admin' : $classes;
+		return self::is_our_screen() ? $classes . ' hitchmcp-admin' : $classes;
 	}
 
 	public static function render(): void {
 		echo '<hr class="wp-header-end" hidden />';
-		echo '<div id="cordwp-root" data-route="' . esc_attr( self::current_route() ) . '">';
-		echo '<noscript><p style="padding:24px">' . esc_html__( 'CordWP needs JavaScript to show this page.', 'cordwp' ) . '</p></noscript>';
+		echo '<div id="hitchmcp-root" data-route="' . esc_attr( self::current_route() ) . '">';
+		echo '<noscript><p style="padding:24px">' . esc_html__( 'HitchMCP needs JavaScript to show this page.', 'hitchmcp' ) . '</p></noscript>';
 		echo '</div>';
 	}
 

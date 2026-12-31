@@ -3,7 +3,7 @@ import App from './App';
 import './styles.css';
 
 function mount() {
-	const root = document.getElementById( 'cordwp-root' );
+	const root = document.getElementById( 'hitchmcp-root' );
 	if ( ! root ) {
 		return;
 	}

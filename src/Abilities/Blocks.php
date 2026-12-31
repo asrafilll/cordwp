@@ -7,15 +7,15 @@
  * for content) and leaves every other byte of the post untouched. Nothing is
  * re-serialized from a parsed tree.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace HitchMCP\Abilities;
 
-use CordWP\ChangeSet;
-use CordWP\Journal;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
 use WP_Block_Processor;
 use WP_Error;
 use WP_Post;
@@ -43,9 +43,9 @@ final class Blocks {
 		);
 
 		Registry::add(
-			'cordwp/get-blocks',
-			__( 'Get blocks', 'cordwp' ),
-			__( 'Read a post, page, pattern or navigation as a tree of blocks. Each block has a path (like "2" or "2.0") and a block_id for cordwp/update-block.', 'cordwp' ),
+			'hitchmcp/get-blocks',
+			__( 'Get blocks', 'hitchmcp' ),
+			__( 'Read a post, page, pattern or navigation as a tree of blocks. Each block has a path (like "2" or "2.0") and a block_id for hitchmcp/update-block.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'id'           => Shape::id( 'Post id.' ),
@@ -76,9 +76,9 @@ final class Blocks {
 		);
 
 		Registry::add(
-			'cordwp/update-block',
-			__( 'Update block', 'cordwp' ),
-			__( 'Change one block of a post without touching the rest. Find it by path or block_id from cordwp/get-blocks. Pass attrs (merged; null removes a key), inner_html (text and HTML of a block without inner blocks), or markup (replaces the whole block; "" deletes it). Returns a change_id for cordwp/undo.', 'cordwp' ),
+			'hitchmcp/update-block',
+			__( 'Update block', 'hitchmcp' ),
+			__( 'Change one block of a post without touching the rest. Find it by path or block_id from hitchmcp/get-blocks. Pass attrs (merged; null removes a key), inner_html (text and HTML of a block without inner blocks), or markup (replaces the whole block; "" deletes it). Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'id'         => Shape::id( 'Post id.' ),
@@ -90,7 +90,7 @@ final class Blocks {
 					'block_id'   => array(
 						'type'        => 'string',
 						'pattern'     => '^[0-9a-f]{12}$',
-						'description' => 'block_id from cordwp/get-blocks. Refused if the block changed since.',
+						'description' => 'block_id from hitchmcp/get-blocks. Refused if the block changed since.',
 					),
 					'attrs'      => array(
 						'type'        => 'object',
@@ -120,9 +120,9 @@ final class Blocks {
 		);
 
 		Registry::add(
-			'cordwp/list-block-types',
-			__( 'List block types', 'cordwp' ),
-			__( 'List the block types this site can use (core and plugin blocks). Pass name for one block with its attributes.', 'cordwp' ),
+			'hitchmcp/list-block-types',
+			__( 'List block types', 'hitchmcp' ),
+			__( 'List the block types this site can use (core and plugin blocks). Pass name for one block with its attributes.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'search'             => array( 'type' => 'string' ),
@@ -200,14 +200,14 @@ final class Blocks {
 		$path     = isset( $input['path'] ) ? (string) $input['path'] : '';
 		$block_id = isset( $input['block_id'] ) ? (string) $input['block_id'] : '';
 		if ( '' === $path && '' === $block_id ) {
-			return Shape::bad( 'cordwp_no_block', __( 'Pass path or block_id from cordwp/get-blocks.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_no_block', __( 'Pass path or block_id from hitchmcp/get-blocks.', 'hitchmcp' ) );
 		}
 		$has_markup = array_key_exists( 'markup', $input );
 		if ( ! $has_markup && ! array_key_exists( 'attrs', $input ) && ! array_key_exists( 'inner_html', $input ) ) {
-			return Shape::bad( 'cordwp_nothing_to_do', __( 'Pass attrs, inner_html or markup.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_nothing_to_do', __( 'Pass attrs, inner_html or markup.', 'hitchmcp' ) );
 		}
 		if ( $has_markup && ( array_key_exists( 'attrs', $input ) || array_key_exists( 'inner_html', $input ) ) ) {
-			return Shape::bad( 'cordwp_bad_input', __( 'markup replaces the whole block; do not combine it with attrs or inner_html.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_bad_input', __( 'markup replaces the whole block; do not combine it with attrs or inner_html.', 'hitchmcp' ) );
 		}
 
 		$content = $post->post_content;
@@ -231,23 +231,23 @@ final class Blocks {
 					return $check;
 				}
 				if ( $check['unclosed'] ) {
-					return Shape::bad( 'cordwp_bad_markup', __( 'The markup has a block that is opened but never closed.', 'cordwp' ) );
+					return Shape::bad( 'hitchmcp_bad_markup', __( 'The markup has a block that is opened but never closed.', 'hitchmcp' ) );
 				}
 			}
 			$edits[] = array( $node['start'], $node['end'], $markup );
 		} else {
 			if ( array_key_exists( 'inner_html', $input ) ) {
 				if ( $node['children'] ) {
-					return Shape::bad( 'cordwp_has_inner_blocks', __( 'This block holds other blocks. Change those by their own path, or replace the whole block with markup.', 'cordwp' ) );
+					return Shape::bad( 'hitchmcp_has_inner_blocks', __( 'This block holds other blocks. Change those by their own path, or replace the whole block with markup.', 'hitchmcp' ) );
 				}
 				if ( $node['void'] ) {
-					return Shape::bad( 'cordwp_void_block', __( 'This block has no inner HTML (it is self-closing). Change its attrs, or replace it with markup.', 'cordwp' ) );
+					return Shape::bad( 'hitchmcp_void_block', __( 'This block has no inner HTML (it is self-closing). Change its attrs, or replace it with markup.', 'hitchmcp' ) );
 				}
 				$edits[] = array( $node['open_end'], $node['close_start'], (string) $input['inner_html'] );
 			}
 			if ( array_key_exists( 'attrs', $input ) ) {
 				if ( $node['freeform'] ) {
-					return Shape::bad( 'cordwp_freeform', __( 'This is classic (freeform) content without block settings. Change its inner_html instead.', 'cordwp' ) );
+					return Shape::bad( 'hitchmcp_freeform', __( 'This is classic (freeform) content without block settings. Change its inner_html instead.', 'hitchmcp' ) );
 				}
 				$attrs = $node['attrs'];
 				foreach ( (array) $input['attrs'] as $key => $value ) {
@@ -296,7 +296,7 @@ final class Blocks {
 
 		$id = $post->ID;
 		return Journal::write(
-			'cordwp/update-block',
+			'hitchmcp/update-block',
 			static function ( ChangeSet $cs ) use ( $id, $new, $path, $changed ) {
 				$cs->post_before( $id );
 				$result = wp_update_post(
@@ -389,7 +389,7 @@ final class Blocks {
 		}
 		$types = array_merge( array_keys( Posts::post_types( false ) ), self::EXTRA_TYPES );
 		if ( ! in_array( $post->post_type, $types, true ) ) {
-			return Shape::bad( 'cordwp_bad_type', __( 'This content type has no blocks you can edit here.', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_bad_type', __( 'This content type has no blocks you can edit here.', 'hitchmcp' ) );
 		}
 		return $post;
 	}
@@ -455,7 +455,7 @@ final class Blocks {
 		}//end while
 
 		if ( null !== $processor->get_last_error() ) {
-			return Shape::bad( 'cordwp_unparseable', __( 'The block markup could not be read (it ends in the middle of a block comment).', 'cordwp' ) );
+			return Shape::bad( 'hitchmcp_unparseable', __( 'The block markup could not be read (it ends in the middle of a block comment).', 'hitchmcp' ) );
 		}
 
 		// Paths: indexes among siblings.
@@ -524,16 +524,16 @@ final class Blocks {
 			}
 			if ( '' !== $block_id && self::block_id( $node, $content ) !== $block_id ) {
 				if ( '' !== $path ) {
-					return new WP_Error( 'cordwp_block_changed', __( 'The block at that path changed since you read it. Call cordwp/get-blocks again.', 'cordwp' ), array( 'status' => 409 ) );
+					return new WP_Error( 'hitchmcp_block_changed', __( 'The block at that path changed since you read it. Call hitchmcp/get-blocks again.', 'hitchmcp' ), array( 'status' => 409 ) );
 				}
 				continue;
 			}
 			return (int) $index;
 		}
 		if ( '' !== $path ) {
-			return Shape::not_found( __( 'No block at that path. Call cordwp/get-blocks to see the paths.', 'cordwp' ) );
+			return Shape::not_found( __( 'No block at that path. Call hitchmcp/get-blocks to see the paths.', 'hitchmcp' ) );
 		}
-		return new WP_Error( 'cordwp_block_changed', __( 'No block has that block_id any more (the post changed). Call cordwp/get-blocks again.', 'cordwp' ), array( 'status' => 409 ) );
+		return new WP_Error( 'hitchmcp_block_changed', __( 'No block has that block_id any more (the post changed). Call hitchmcp/get-blocks again.', 'hitchmcp' ), array( 'status' => 409 ) );
 	}
 
 	/**

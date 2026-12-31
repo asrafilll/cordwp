@@ -2,18 +2,18 @@
 /**
  * Who can do what: role × (get, create, update, undo) × (own, others').
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
-use CordWP\ChangeSet;
-use CordWP\Journal;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
 
 /**
- * @covers \CordWP\Abilities\Posts
- * @covers \CordWP\Abilities\Changes
- * @covers \CordWP\Journal
+ * @covers \HitchMCP\Abilities\Posts
+ * @covers \HitchMCP\Abilities\Changes
+ * @covers \HitchMCP\Journal
  */
 final class RoleMatrixTest extends TestCase {
 
@@ -68,7 +68,7 @@ final class RoleMatrixTest extends TestCase {
 			)
 		);
 		$other_change = $this->run_ability(
-			'cordwp/update-post',
+			'hitchmcp/update-post',
 			array(
 				'id'    => $other,
 				'title' => 'Admin edit',
@@ -84,7 +84,7 @@ final class RoleMatrixTest extends TestCase {
 		}
 
 		$created          = $this->run_ability(
-			'cordwp/create-post',
+			'hitchmcp/create-post',
 			array(
 				'title'  => 'Mine',
 				'status' => 'draft',
@@ -117,14 +117,14 @@ final class RoleMatrixTest extends TestCase {
 			)['change_id'];
 		}
 
-		$actual['get_own']   = is_array( $this->run_ability( 'cordwp/get-post', array( 'id' => $own ) ) );
-		$actual['get_other'] = is_array( $this->run_ability( 'cordwp/get-post', array( 'id' => $other ) ) );
+		$actual['get_own']   = is_array( $this->run_ability( 'hitchmcp/get-post', array( 'id' => $own ) ) );
+		$actual['get_other'] = is_array( $this->run_ability( 'hitchmcp/get-post', array( 'id' => $other ) ) );
 
 		// Before anyone edits the admin's post again, so the undo has no conflict.
-		$actual['undo_other'] = is_array( $this->run_ability( 'cordwp/undo', array( 'change_id' => $other_change['change_id'] ) ) );
+		$actual['undo_other'] = is_array( $this->run_ability( 'hitchmcp/undo', array( 'change_id' => $other_change['change_id'] ) ) );
 
 		$update_own           = $this->run_ability(
-			'cordwp/update-post',
+			'hitchmcp/update-post',
 			array(
 				'id'    => $own,
 				'title' => 'Mine edited',
@@ -136,7 +136,7 @@ final class RoleMatrixTest extends TestCase {
 		}
 		$actual['update_other'] = is_array(
 			$this->run_ability(
-				'cordwp/update-post',
+				'hitchmcp/update-post',
 				array(
 					'id'    => $other,
 					'title' => 'Not mine',
@@ -144,7 +144,7 @@ final class RoleMatrixTest extends TestCase {
 			)
 		);
 
-		$actual['undo_own'] = is_array( $this->run_ability( 'cordwp/undo', array( 'change_id' => $own_change ) ) );
+		$actual['undo_own'] = is_array( $this->run_ability( 'hitchmcp/undo', array( 'change_id' => $own_change ) ) );
 
 		ksort( $expected );
 		ksort( $actual );

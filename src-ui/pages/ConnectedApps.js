@@ -48,9 +48,9 @@ function AppCard( { conn, onDisconnect, onSeeChanges } ) {
 	const stale = conn.status === 'stale';
 	const signIn =
 		conn.type === 'oauth'
-			? __( 'Sign-in link', 'cordwp' )
+			? __( 'Sign-in link', 'hitchmcp' )
 			: sprintf(
-					/* translators: %s: key name. */ __( 'Key “%s”', 'cordwp' ),
+					/* translators: %s: key name. */ __( 'Key “%s”', 'hitchmcp' ),
 					conn.label
 			  );
 	return (
@@ -75,7 +75,7 @@ function AppCard( { conn, onDisconnect, onSeeChanges } ) {
 							? sprintf(
 									/* translators: %s: person. */ __(
 										'for %s',
-										'cordwp'
+										'hitchmcp'
 									),
 									conn.user_name
 							  )
@@ -84,10 +84,10 @@ function AppCard( { conn, onDisconnect, onSeeChanges } ) {
 				</div>
 				<Status conn={ conn } />
 			</div>
-			<dl className="flex rounded-[10px] bg-cordwp-bg px-3.5 py-3">
+			<dl className="flex rounded-[10px] bg-hitchmcp-bg px-3.5 py-3">
 				<div className="flex w-[110px] shrink-0 flex-col gap-0.5">
 					<dt className="text-11 font-semibold text-ink3">
-						{ __( 'Changes', 'cordwp' ) }
+						{ __( 'Changes', 'hitchmcp' ) }
 					</dt>
 					<dd className="m-0 text-14 font-semibold text-accent">
 						{ conn.changes === null ? '—' : num( conn.changes ) }
@@ -95,7 +95,7 @@ function AppCard( { conn, onDisconnect, onSeeChanges } ) {
 				</div>
 				<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 					<dt className="text-11 font-semibold text-ink3">
-						{ __( 'Signs in with', 'cordwp' ) }
+						{ __( 'Signs in with', 'hitchmcp' ) }
 					</dt>
 					<dd
 						className="m-0 truncate text-14 font-semibold text-ink"
@@ -109,15 +109,15 @@ function AppCard( { conn, onDisconnect, onSeeChanges } ) {
 				{ stale && (
 					<span className="flex items-center gap-1.5 text-12 font-medium text-amber-ink">
 						<Info className="h-3.5 w-3.5" aria-hidden="true" />
-						{ __( 'Not used for a while', 'cordwp' ) }
+						{ __( 'Not used for a while', 'hitchmcp' ) }
 					</span>
 				) }
 				<span className="flex-1" />
 				<Button size="sm" onClick={ () => onSeeChanges( conn ) }>
-					{ __( 'See changes', 'cordwp' ) }
+					{ __( 'See changes', 'hitchmcp' ) }
 				</Button>
 				<Button size="sm" onClick={ () => onDisconnect( conn ) }>
-					{ __( 'Disconnect', 'cordwp' ) }
+					{ __( 'Disconnect', 'hitchmcp' ) }
 				</Button>
 			</div>
 		</Card>
@@ -144,7 +144,7 @@ export default function ConnectedApps() {
 					sprintf(
 						/* translators: %s: app name. */ __(
 							'%s is disconnected.',
-							'cordwp'
+							'hitchmcp'
 						),
 						target.app.name
 					)
@@ -161,10 +161,10 @@ export default function ConnectedApps() {
 
 	const head = (
 		<PageHead
-			title={ __( 'Connected apps', 'cordwp' ) }
+			title={ __( 'Connected apps', 'hitchmcp' ) }
 			subtitle={ __(
 				'Each app works with the rights of the person who connected it.',
-				'cordwp'
+				'hitchmcp'
 			) }
 			actions={
 				<Button
@@ -172,7 +172,7 @@ export default function ConnectedApps() {
 					variant="primary"
 					onClick={ () => navigate( '/connect' ) }
 				>
-					{ __( 'Connect an AI app', 'cordwp' ) }
+					{ __( 'Connect an AI app', 'hitchmcp' ) }
 				</Button>
 			}
 		/>
@@ -184,7 +184,7 @@ export default function ConnectedApps() {
 			<ul
 				className="grid grid-cols-2 gap-4 max-lg:grid-cols-1"
 				aria-busy="true"
-				aria-label={ __( 'Loading', 'cordwp' ) }
+				aria-label={ __( 'Loading', 'hitchmcp' ) }
 			>
 				{ [ 0, 1 ].map( ( i ) => (
 					<Card as="li" key={ i } className="flex flex-col gap-4 p-5">
@@ -203,19 +203,19 @@ export default function ConnectedApps() {
 		body = (
 			<EmptyState
 				icon={ PlugZap }
-				title={ __( 'No AI apps connected', 'cordwp' ) }
+				title={ __( 'No AI apps connected', 'hitchmcp' ) }
 				action={
 					<Button
 						variant="primary"
 						onClick={ () => navigate( '/connect' ) }
 					>
-						{ __( 'Connect an AI app', 'cordwp' ) }
+						{ __( 'Connect an AI app', 'hitchmcp' ) }
 					</Button>
 				}
 			>
 				{ __(
 					'Connect Claude, ChatGPT or another AI app so it can help you write posts, fix pages and keep your site tidy.',
-					'cordwp'
+					'hitchmcp'
 				) }
 			</EmptyState>
 		);
@@ -251,13 +251,13 @@ export default function ConnectedApps() {
 						? sprintf(
 								/* translators: %s: app name. */ __(
 									'Disconnect %s?',
-									'cordwp'
+									'hitchmcp'
 								),
 								target.app.name
 						  )
 						: ''
 				}
-				confirmLabel={ __( 'Disconnect', 'cordwp' ) }
+				confirmLabel={ __( 'Disconnect', 'hitchmcp' ) }
 				tone="danger"
 				busy={ busy }
 				onConfirm={ disconnect }
@@ -267,7 +267,7 @@ export default function ConnectedApps() {
 						? sprintf(
 								/* translators: 1: app name, 2: number of changes. */ __(
 									'%1$s stops working with your site right away. The %2$s changes it made stay in Activity, and you can still undo them.',
-									'cordwp'
+									'hitchmcp'
 								),
 								target.app.name,
 								num( target.changes )
@@ -275,7 +275,7 @@ export default function ConnectedApps() {
 						: sprintf(
 								/* translators: %s: app name. */ __(
 									'%s stops working with your site right away. Any changes it made stay in Activity, and you can still undo them.',
-									'cordwp'
+									'hitchmcp'
 								),
 								target.app.name
 						  ) ) }

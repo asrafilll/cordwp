@@ -4,18 +4,18 @@
  * not read it: list-posts, get-post, get-blocks, list-media, get-media,
  * list-comments and list-changes.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
 /**
- * @covers \CordWP\Abilities\Visibility
- * @covers \CordWP\Abilities\Posts
- * @covers \CordWP\Abilities\Media
- * @covers \CordWP\Abilities\Comments
- * @covers \CordWP\Abilities\Changes
- * @covers \CordWP\Journal
+ * @covers \HitchMCP\Abilities\Visibility
+ * @covers \HitchMCP\Abilities\Posts
+ * @covers \HitchMCP\Abilities\Media
+ * @covers \HitchMCP\Abilities\Comments
+ * @covers \HitchMCP\Abilities\Changes
+ * @covers \HitchMCP\Journal
  */
 final class ReadVisibilityTest extends TestCase {
 
@@ -41,7 +41,7 @@ final class ReadVisibilityTest extends TestCase {
 
 	/** @return string[] */
 	private function listed_titles( array $input = array() ): array {
-		$list = $this->run_ability( 'cordwp/list-posts', $input );
+		$list = $this->run_ability( 'hitchmcp/list-posts', $input );
 		$this->assertIsArray( $list, is_wp_error( $list ) ? $list->get_error_message() : '' );
 		return array_column( $list['items'], 'title' );
 	}
@@ -95,7 +95,7 @@ final class ReadVisibilityTest extends TestCase {
 
 	public function test_list_total_counts_only_visible_posts(): void {
 		$this->login( 'contributor' );
-		$list = $this->run_ability( 'cordwp/list-posts', array( 'search' => 'Secret' ) );
+		$list = $this->run_ability( 'hitchmcp/list-posts', array( 'search' => 'Secret' ) );
 		$this->assertSame( 1, $list['total'] );
 	}
 
@@ -104,8 +104,8 @@ final class ReadVisibilityTest extends TestCase {
 		$this->setExpectedIncorrectUsage( 'WP_Ability::execute' );
 		$this->login( 'contributor' );
 		foreach ( array( 'draft', 'pending', 'private', 'future' ) as $status ) {
-			$this->assertWPError( $this->run_ability( 'cordwp/get-post', array( 'id' => $this->posts[ $status ] ) ), $status );
-			$this->assertWPError( $this->run_ability( 'cordwp/get-blocks', array( 'id' => $this->posts[ $status ] ) ), $status );
+			$this->assertWPError( $this->run_ability( 'hitchmcp/get-post', array( 'id' => $this->posts[ $status ] ) ), $status );
+			$this->assertWPError( $this->run_ability( 'hitchmcp/get-blocks', array( 'id' => $this->posts[ $status ] ) ), $status );
 		}
 	}
 
@@ -116,7 +116,7 @@ final class ReadVisibilityTest extends TestCase {
 		$loose   = self::factory()->attachment->create_upload_object( $file, 0 );
 
 		$this->login( 'author' );
-		$list = $this->run_ability( 'cordwp/list-media', array( 'per_page' => 50 ) );
+		$list = $this->run_ability( 'hitchmcp/list-media', array( 'per_page' => 50 ) );
 		$this->assertIsArray( $list, is_wp_error( $list ) ? $list->get_error_message() : '' );
 		$ids = array_column( $list['items'], 'id' );
 		$this->assertNotContains( $hidden, $ids );
@@ -125,8 +125,8 @@ final class ReadVisibilityTest extends TestCase {
 	}
 
 	public function test_comments_on_posts_the_user_cannot_edit_are_hidden(): void {
-		add_role( 'cordwp_moderator', 'Moderator', array_fill_keys( array( 'read', 'edit_posts', 'moderate_comments' ), true ) );
-		$me     = $this->login( 'cordwp_moderator' );
+		add_role( 'hitchmcp_moderator', 'Moderator', array_fill_keys( array( 'read', 'edit_posts', 'moderate_comments' ), true ) );
+		$me     = $this->login( 'hitchmcp_moderator' );
 		$mine   = self::factory()->post->create(
 			array(
 				'post_author' => $me,
@@ -147,25 +147,25 @@ final class ReadVisibilityTest extends TestCase {
 				'comment_approved' => 1,
 			)
 		);
-		$list   = $this->run_ability( 'cordwp/list-comments', array( 'per_page' => 50 ) );
+		$list   = $this->run_ability( 'hitchmcp/list-comments', array( 'per_page' => 50 ) );
 		$this->assertIsArray( $list, is_wp_error( $list ) ? $list->get_error_message() : '' );
 		$ids = array_column( $list['items'], 'id' );
 		$this->assertNotContains( $hidden, $ids );
 		$this->assertContains( $shown, $ids );
-		remove_role( 'cordwp_moderator' );
+		remove_role( 'hitchmcp_moderator' );
 	}
 
 	public function test_list_changes_hides_sets_for_posts_the_user_can_no_longer_edit(): void {
 		$me      = $this->login( 'contributor' );
 		$created = $this->run_ability(
-			'cordwp/create-post',
+			'hitchmcp/create-post',
 			array(
 				'title'   => 'Will be handed over',
 				'content' => 'x',
 			)
 		);
 		$this->assertIsArray( $created, is_wp_error( $created ) ? $created->get_error_message() : '' );
-		$ids = array_column( $this->run_ability( 'cordwp/list-changes' )['changes'], 'change_id' );
+		$ids = array_column( $this->run_ability( 'hitchmcp/list-changes' )['changes'], 'change_id' );
 		$this->assertContains( $created['change_id'], $ids );
 
 		// The post now belongs to someone else: the contributor can no longer edit it.
@@ -175,7 +175,7 @@ final class ReadVisibilityTest extends TestCase {
 				'post_author' => $this->other,
 			)
 		);
-		$ids = array_column( $this->run_ability( 'cordwp/list-changes' )['changes'], 'change_id' );
+		$ids = array_column( $this->run_ability( 'hitchmcp/list-changes' )['changes'], 'change_id' );
 		$this->assertNotContains( $created['change_id'], $ids );
 		$this->assertSame( $me, get_current_user_id() );
 	}

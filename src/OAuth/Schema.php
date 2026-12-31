@@ -2,33 +2,33 @@
 /**
  * OAuth tables. Kept apart from Install so the OAuth schema versions on its own.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\OAuth;
+namespace HitchMCP\OAuth;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin tables named from $wpdb->prefix; values are always prepared.
 
 final class Schema {
 
 	public const VERSION = '2';
-	private const OPTION = 'cordwp_oauth_db_version';
+	private const OPTION = 'hitchmcp_oauth_db_version';
 
 	public static function clients(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'cordwp_oauth_clients';
+		return $wpdb->prefix . 'hitchmcp_oauth_clients';
 	}
 
 	public static function tokens(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'cordwp_oauth_tokens';
+		return $wpdb->prefix . 'hitchmcp_oauth_tokens';
 	}
 
 	public static function codes(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'cordwp_oauth_codes';
+		return $wpdb->prefix . 'hitchmcp_oauth_codes';
 	}
 
 	public static function maybe_upgrade(): void {

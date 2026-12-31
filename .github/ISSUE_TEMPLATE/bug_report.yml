@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in CordWP does not work as expected.
+description: Something in HitchMCP does not work as expected.
 labels: [bug]
 body:
   - type: markdown
@@ -55,14 +55,14 @@ body:
     id: health
     attributes:
       label: Health check report
-      description: In WordPress, run the CordWP Health check (from the CordWP Home screen), copy the results and paste them here. Leave out anything private.
+      description: In WordPress, run the HitchMCP Health check (from the HitchMCP Home screen), copy the results and paste them here. Leave out anything private.
       render: text
   - type: input
     id: versions
     attributes:
       label: Versions
-      description: CordWP, WordPress and PHP versions (the Health check report includes these).
-      placeholder: CordWP 1.0.0, WordPress 6.9, PHP 8.2
+      description: HitchMCP, WordPress and PHP versions (the Health check report includes these).
+      placeholder: HitchMCP 1.0.0, WordPress 6.9, PHP 8.2
   - type: textarea
     id: extra
     attributes:

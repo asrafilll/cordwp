@@ -1,14 +1,14 @@
 <?php
 /**
- * REST routes under cordwp/v1/oauth: metadata, register, token, revoke and
+ * REST routes under hitchmcp/v1/oauth: metadata, register, token, revoke and
  * the consent page (authorize).
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\OAuth;
+namespace HitchMCP\OAuth;
 
 use WP_REST_Request;
 use WP_REST_Response;
@@ -102,12 +102,12 @@ final class Endpoints {
 
 		$client_id = $p['client_id'];
 		if ( '' === $client_id ) {
-			return Http::error( 'invalid_request', __( 'client_id is required.', 'cordwp' ) );
+			return Http::error( 'invalid_request', __( 'client_id is required.', 'hitchmcp' ) );
 		}
 		if ( 'authorization_code' === $grant || 'refresh_token' === $grant ) {
 			$client = Clients::find( $client_id );
 			if ( ! $client ) {
-				return Http::error( 'invalid_client', __( 'Unknown app. Register it again.', 'cordwp' ), 401 );
+				return Http::error( 'invalid_client', __( 'Unknown app. Register it again.', 'hitchmcp' ), 401 );
 			}
 		}
 
@@ -116,7 +116,7 @@ final class Endpoints {
 		} elseif ( 'refresh_token' === $grant ) {
 			$result = Tokens::refresh( $p['refresh_token'], $client_id, $p['resource'] );
 		} else {
-			return Http::error( 'unsupported_grant_type', __( 'Supported grant types: authorization_code and refresh_token.', 'cordwp' ) );
+			return Http::error( 'unsupported_grant_type', __( 'Supported grant types: authorization_code and refresh_token.', 'hitchmcp' ) );
 		}
 
 		if ( is_wp_error( $result ) ) {
@@ -128,7 +128,7 @@ final class Endpoints {
 	public static function revoke( WP_REST_Request $request ): WP_REST_Response {
 		$p = self::params( $request );
 		if ( '' === $p['token'] ) {
-			return Http::error( 'invalid_request', __( 'token is required.', 'cordwp' ) );
+			return Http::error( 'invalid_request', __( 'token is required.', 'hitchmcp' ) );
 		}
 		Tokens::revoke_token( $p['token'], $p['client_id'] );
 		// RFC 7009: answer 200 whether or not the token was known.
@@ -181,11 +181,11 @@ final class Endpoints {
 		if ( $served || ! $result instanceof WP_REST_Response ) {
 			return (bool) $served;
 		}
-		$html = $result->get_headers()['X-CordWP-Html'] ?? null;
+		$html = $result->get_headers()['X-HitchMCP-Html'] ?? null;
 		if ( null === $html ) {
 			return false;
 		}
-		header_remove( 'X-CordWP-Html' );
+		header_remove( 'X-HitchMCP-Html' );
 		$data = $result->get_data();
 		if ( is_string( $data ) && 'HEAD' !== $request->get_method() ) {
 			echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts in ConsentPage.

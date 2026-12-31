@@ -2,13 +2,13 @@
 /**
  * A third-party pack used by PacksTest.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
-use CordWP\Packs\BasePack;
-use CordWP\Packs\Support;
+use HitchMCP\Packs\BasePack;
+use HitchMCP\Packs\Support;
 
 /**
  * A minimal third-party pack, as documented in docs/architecture.md.

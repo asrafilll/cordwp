@@ -1,15 +1,15 @@
 <?php
 /**
- * Health check for the admin screens, from CordWP\Health\Checks.
+ * Health check for the admin screens, from HitchMCP\Health\Checks.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace HitchMCP\Admin;
 
-use CordWP\Health\Checks;
+use HitchMCP\Health\Checks;
 use WP_Error;
 
 /**
@@ -17,7 +17,7 @@ use WP_Error;
  */
 final class Health {
 
-	private const STAMP = 'cordwp_health_checked';
+	private const STAMP = 'hitchmcp_health_checked';
 
 	/**
 	 * @return array{checks: array<int, array<string, mixed>>, checked_at: string, passed: int, total: int, fixed: string[]}

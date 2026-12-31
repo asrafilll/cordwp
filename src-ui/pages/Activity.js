@@ -31,36 +31,36 @@ const DEFAULTS = {
 
 function typeOptions() {
 	return [
-		{ value: 'all', label: __( 'All changes', 'cordwp' ) },
-		{ value: 'posts', label: __( 'Posts and pages', 'cordwp' ) },
-		{ value: 'settings', label: __( 'Settings', 'cordwp' ) },
-		{ value: 'undone', label: __( 'Undone', 'cordwp' ) },
-		{ value: 'failed', label: __( 'Failed', 'cordwp' ) },
+		{ value: 'all', label: __( 'All changes', 'hitchmcp' ) },
+		{ value: 'posts', label: __( 'Posts and pages', 'hitchmcp' ) },
+		{ value: 'settings', label: __( 'Settings', 'hitchmcp' ) },
+		{ value: 'undone', label: __( 'Undone', 'hitchmcp' ) },
+		{ value: 'failed', label: __( 'Failed', 'hitchmcp' ) },
 	];
 }
 
 function rangeOptions( short = false ) {
 	return [
-		{ value: 'today', label: __( 'Today', 'cordwp' ) },
+		{ value: 'today', label: __( 'Today', 'hitchmcp' ) },
 		{
 			value: '7d',
 			label: short
-				? __( '7 days', 'cordwp' )
-				: __( 'Last 7 days', 'cordwp' ),
+				? __( '7 days', 'hitchmcp' )
+				: __( 'Last 7 days', 'hitchmcp' ),
 		},
 		{
 			value: '30d',
 			label: short
-				? __( '30 days', 'cordwp' )
-				: __( 'Last 30 days', 'cordwp' ),
+				? __( '30 days', 'hitchmcp' )
+				: __( 'Last 30 days', 'hitchmcp' ),
 		},
 		{
 			value: '90d',
 			label: short
-				? __( '90 days', 'cordwp' )
-				: __( 'Last 90 days', 'cordwp' ),
+				? __( '90 days', 'hitchmcp' )
+				: __( 'Last 90 days', 'hitchmcp' ),
 		},
-		{ value: 'all', label: __( 'All time', 'cordwp' ) },
+		{ value: 'all', label: __( 'All time', 'hitchmcp' ) },
 	];
 }
 
@@ -80,7 +80,7 @@ function Row( { item, onUndo } ) {
 				<a
 					href={ href( `/activity/${ item.id }` ) }
 					className={ cn(
-						'cordwp-focus-inset truncate text-14 font-semibold after:absolute after:inset-0 after:content-[""]',
+						'hitchmcp-focus-inset truncate text-14 font-semibold after:absolute after:inset-0 after:content-[""]',
 						muted ? 'text-ink3 line-through' : 'text-ink'
 					) }
 					title={ item.title }
@@ -121,18 +121,18 @@ function MobileRow( { item, onUndo } ) {
 	const failed = item.kind === 'failed';
 	const who = [ item.when, item.app?.name ];
 	if ( failed ) {
-		who.push( __( 'Failed, nothing changed', 'cordwp' ) );
+		who.push( __( 'Failed, nothing changed', 'hitchmcp' ) );
 	} else if ( item.undone ) {
 		who.push(
 			item.undone_by
 				? sprintf(
 						/* translators: %s: person. */ __(
 							'Undone by %s',
-							'cordwp'
+							'hitchmcp'
 						),
 						item.undone_by
 				  )
-				: __( 'Undone', 'cordwp' )
+				: __( 'Undone', 'hitchmcp' )
 		);
 	} else if ( item.user?.name && item.app?.key !== 'person' ) {
 		who.push( item.user.name );
@@ -142,7 +142,7 @@ function MobileRow( { item, onUndo } ) {
 			<a
 				href={ href( `/activity/${ item.id }` ) }
 				className={ cn(
-					'cordwp-focus-inset line-clamp-2 text-15 font-medium leading-[1.4] after:absolute after:inset-0 after:content-[""]',
+					'hitchmcp-focus-inset line-clamp-2 text-15 font-medium leading-[1.4] after:absolute after:inset-0 after:content-[""]',
 					item.undone ? 'text-subtle' : 'text-text'
 				) }
 			>
@@ -172,7 +172,7 @@ function ListSkeleton() {
 		<Card
 			className="py-2"
 			aria-busy="true"
-			aria-label={ __( 'Loading', 'cordwp' ) }
+			aria-label={ __( 'Loading', 'hitchmcp' ) }
 		>
 			<div className="px-5 pb-1.5 pt-3.5">
 				<Skeleton className="h-3 w-24" />
@@ -249,13 +249,13 @@ export default function Activity() {
 	const perPage = data?.per_page || 25;
 	const allTime = data?.all_time ?? 0;
 	const appOptions = [
-		{ value: 'all', label: __( 'All apps', 'cordwp' ) },
+		{ value: 'all', label: __( 'All apps', 'hitchmcp' ) },
 		...( data?.apps || [] ),
 	];
 	if ( f.app !== 'all' && ! appOptions.some( ( o ) => o.value === f.app ) ) {
 		appOptions.push( {
 			value: f.app,
-			label: __( 'Disconnected app', 'cordwp' ),
+			label: __( 'Disconnected app', 'hitchmcp' ),
 		} );
 	}
 
@@ -291,7 +291,7 @@ export default function Activity() {
 				notify.success(
 					__(
 						'Downloaded. The file has the changes that match your filters.',
-						'cordwp'
+						'hitchmcp'
 					)
 				);
 			} )
@@ -312,21 +312,21 @@ export default function Activity() {
 		body = (
 			<EmptyState
 				icon={ History }
-				title={ __( 'No changes yet', 'cordwp' ) }
+				title={ __( 'No changes yet', 'hitchmcp' ) }
 				action={
 					user.canConnect && (
 						<Button
 							variant="primary"
 							onClick={ () => navigate( '/connect' ) }
 						>
-							{ __( 'Connect an AI app', 'cordwp' ) }
+							{ __( 'Connect an AI app', 'hitchmcp' ) }
 						</Button>
 					)
 				}
 			>
 				{ __(
 					'When an AI app edits a post, uploads an image or changes a setting, you’ll see it here with a button to undo it.',
-					'cordwp'
+					'hitchmcp'
 				) }
 			</EmptyState>
 		);
@@ -334,7 +334,7 @@ export default function Activity() {
 		body = (
 			<EmptyState
 				icon={ SearchX }
-				title={ __( 'Nothing matches these filters', 'cordwp' ) }
+				title={ __( 'Nothing matches these filters', 'hitchmcp' ) }
 				action={
 					<Button
 						variant="secondary"
@@ -343,13 +343,13 @@ export default function Activity() {
 							navigate( '/activity', {}, { replace: true } );
 						} }
 					>
-						{ __( 'Clear filters', 'cordwp' ) }
+						{ __( 'Clear filters', 'hitchmcp' ) }
 					</Button>
 				}
 			>
 				{ __(
 					'Try a different search or a longer time range.',
-					'cordwp'
+					'hitchmcp'
 				) }
 			</EmptyState>
 		);
@@ -374,7 +374,7 @@ export default function Activity() {
 											'%s change',
 											'%s changes',
 											day.items.length,
-											'cordwp'
+											'hitchmcp'
 										),
 										num( day.items.length )
 									) }
@@ -409,13 +409,13 @@ export default function Activity() {
 				</ul>
 				<nav
 					className="flex flex-wrap items-center gap-2"
-					aria-label={ __( 'Pages', 'cordwp' ) }
+					aria-label={ __( 'Pages', 'hitchmcp' ) }
 				>
 					<p className="flex-1 text-13 text-ink3">
 						{ sprintf(
 							/* translators: 1: first, 2: last, 3: total. */ __(
 								'Showing %1$s–%2$s of %3$s',
-								'cordwp'
+								'hitchmcp'
 							),
 							num( from ),
 							num( to ),
@@ -429,7 +429,7 @@ export default function Activity() {
 							setFilter( { page: String( page - 1 ) } )
 						}
 					>
-						{ __( 'Previous', 'cordwp' ) }
+						{ __( 'Previous', 'hitchmcp' ) }
 					</Button>
 					<Button
 						size="sm"
@@ -438,7 +438,7 @@ export default function Activity() {
 							setFilter( { page: String( page + 1 ) } )
 						}
 					>
-						{ __( 'Next', 'cordwp' ) }
+						{ __( 'Next', 'hitchmcp' ) }
 					</Button>
 				</nav>
 			</>
@@ -448,7 +448,7 @@ export default function Activity() {
 	return (
 		<Page className="max-sm:gap-3.5 max-sm:bg-[#F0F0F1]">
 			<PageHead
-				title={ __( 'Activity', 'cordwp' ) }
+				title={ __( 'Activity', 'hitchmcp' ) }
 				subtitle={
 					data
 						? sprintf(
@@ -456,13 +456,13 @@ export default function Activity() {
 									'%s change by AI apps. Open one to see exactly what changed.',
 									'%s changes by AI apps. Open one to see exactly what changed.',
 									allTime,
-									'cordwp'
+									'hitchmcp'
 								),
 								num( allTime )
 						  )
 						: __(
 								'Everything AI apps changed on your site.',
-								'cordwp'
+								'hitchmcp'
 						  )
 				}
 				className="max-sm:[&_p]:hidden"
@@ -474,7 +474,7 @@ export default function Activity() {
 						disabled={ ! total }
 						className="max-sm:hidden"
 					>
-						{ __( 'Export CSV', 'cordwp' ) }
+						{ __( 'Export CSV', 'hitchmcp' ) }
 					</Button>
 				}
 			/>
@@ -484,35 +484,35 @@ export default function Activity() {
 			>
 				<SearchInput
 					className="w-[300px] max-md:w-full max-sm:hidden"
-					label={ __( 'Search changes', 'cordwp' ) }
-					placeholder={ __( 'Search changes', 'cordwp' ) }
+					label={ __( 'Search changes', 'hitchmcp' ) }
+					placeholder={ __( 'Search changes', 'hitchmcp' ) }
 					value={ search }
 					onChange={ ( e ) => setSearch( e.target.value ) }
 				/>
 				<SelectBox
 					className="w-[168px] max-sm:w-auto max-sm:flex-1"
-					label={ __( 'App', 'cordwp' ) }
+					label={ __( 'App', 'hitchmcp' ) }
 					value={ f.app }
 					onValueChange={ ( v ) => setFilter( { app: v } ) }
 					options={ appOptions }
 				/>
 				<SelectBox
 					className="w-[168px] max-sm:hidden"
-					label={ __( 'Kind of change', 'cordwp' ) }
+					label={ __( 'Kind of change', 'hitchmcp' ) }
 					value={ f.type }
 					onValueChange={ ( v ) => setFilter( { type: v } ) }
 					options={ typeOptions() }
 				/>
 				<SelectBox
 					className="w-[168px] max-sm:hidden"
-					label={ __( 'Time range', 'cordwp' ) }
+					label={ __( 'Time range', 'hitchmcp' ) }
 					value={ f.range }
 					onValueChange={ ( v ) => setFilter( { range: v } ) }
 					options={ rangeOptions() }
 				/>
 				<SelectBox
 					className="hidden max-sm:flex max-sm:flex-1"
-					label={ __( 'Time range', 'cordwp' ) }
+					label={ __( 'Time range', 'hitchmcp' ) }
 					value={ f.range }
 					onValueChange={ ( v ) => setFilter( { range: v } ) }
 					options={ rangeOptions( true ) }
