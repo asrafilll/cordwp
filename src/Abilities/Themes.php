@@ -2,15 +2,15 @@
 /**
  * Themes: a read-only list with status and available updates.
  *
- * CordWP never installs, updates, deletes or switches themes: that is remote
+ * HitchMCP never installs, updates, deletes or switches themes: that is remote
  * administration, and it stays in wp-admin.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace HitchMCP\Abilities;
 
 use WP_Theme;
 
@@ -22,9 +22,9 @@ final class Themes {
 	/** Registers the abilities. */
 	public static function register(): void {
 		Registry::add(
-			'cordwp/list-themes',
-			__( 'List themes', 'cordwp' ),
-			__( 'List installed themes: which one is active, block or classic, parent theme, and whether an update is available.', 'cordwp' ),
+			'hitchmcp/list-themes',
+			__( 'List themes', 'hitchmcp' ),
+			__( 'List installed themes: which one is active, block or classic, parent theme, and whether an update is available.', 'hitchmcp' ),
 			Registry::schema( array() ),
 			array( self::class, 'list' ),
 			static fn(): bool => current_user_can( 'switch_themes' ),

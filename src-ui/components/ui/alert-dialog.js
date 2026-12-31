@@ -47,7 +47,7 @@ export function ConfirmDialog( {
 					<div className="flex flex-wrap justify-end gap-3">
 						<AlertDialogPrimitive.Cancel asChild>
 							<Button variant="secondary" disabled={ busy }>
-								{ cancelLabel || __( 'Cancel', 'cordwp' ) }
+								{ cancelLabel || __( 'Cancel', 'hitchmcp' ) }
 							</Button>
 						</AlertDialogPrimitive.Cancel>
 						<Button

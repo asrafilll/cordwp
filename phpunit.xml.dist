@@ -9,7 +9,7 @@
 	convertDeprecationsToExceptions="true"
 	>
 	<testsuites>
-		<testsuite name="cordwp">
+		<testsuite name="hitchmcp">
 			<directory suffix="Test.php">./tests/</directory>
 		</testsuite>
 	</testsuites>

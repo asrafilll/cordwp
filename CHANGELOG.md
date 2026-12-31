@@ -1,10 +1,17 @@
 # Changelog
 
-All notable changes to CordWP are written down here.
+All notable changes to HitchMCP are written down here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The plain-language summary for WordPress users lives in the Changelog section of `readme.txt`.
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-31
+
+### Changed
+
+- **Renamed from CordWP to HitchMCP** (slug `hitchmcp`, main file `hitchmcp.php`, release folder `hitchmcp/`). The WordPress.org review asked for a name without "WordPress" or its abbreviations. Text domain, PHP namespace `HitchMCP\`, constants `HITCHMCP_*`, hooks, options, transients, user meta, tables and cron hooks `hitchmcp_*`, REST namespace `hitchmcp/v1`, MCP endpoint `/wp-json/mcp/hitchmcp` and ability names `hitchmcp/*` all moved with it. Nothing else changed.
+- **Upgrading from 1.1.0 or 1.0.x (GitHub installs):** there is no automatic migration. Deactivate and delete the old plugin, then install HitchMCP and connect your AI apps again.
 
 ## [1.1.0] - 2026-12-27
 
@@ -107,8 +114,9 @@ First development release.
 - Core tools: `site-info`, `list-posts`, `get-post`, `create-post`, `update-post`, `list-changes`, `undo`. Every other public ability is reachable through discover, get-info and execute.
 - End-to-end smoke test (`bin/smoke.sh`).
 
-[Unreleased]: https://github.com/asrafilll/cordwp/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/asrafilll/cordwp/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/asrafilll/cordwp/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/asrafilll/cordwp/compare/v0.1.0...v1.0.0
-[0.1.0]: https://github.com/asrafilll/cordwp/commit/bdb6a4a
+[Unreleased]: https://github.com/asrafilll/hitchmcp/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/asrafilll/hitchmcp/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/asrafilll/hitchmcp/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/asrafilll/hitchmcp/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/asrafilll/hitchmcp/compare/v0.1.0...v1.0.0
+[0.1.0]: https://github.com/asrafilll/hitchmcp/commit/bdb6a4a

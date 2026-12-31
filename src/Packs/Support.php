@@ -2,14 +2,14 @@
 /**
  * Small helpers shared by the built-in packs.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Packs;
+namespace HitchMCP\Packs;
 
-use CordWP\Abilities\Posts;
+use HitchMCP\Abilities\Posts;
 use WP_Error;
 use WP_Post;
 
@@ -64,15 +64,15 @@ final class Support {
 	/** The plugin's code is not loaded (deactivated, or a version without this API). */
 	public static function unavailable( string $plugin ): WP_Error {
 		return self::error(
-			'cordwp_pack_unavailable',
+			'hitchmcp_pack_unavailable',
 			/* translators: %s: plugin name. */
-			sprintf( __( '%s is not active, or this version does not offer what CordWP needs.', 'cordwp' ), $plugin ),
+			sprintf( __( '%s is not active, or this version does not offer what HitchMCP needs.', 'hitchmcp' ), $plugin ),
 			501
 		);
 	}
 
 	public static function forbidden( string $message = '' ): WP_Error {
-		return self::error( 'cordwp_forbidden', '' !== $message ? $message : __( 'You cannot change this. Tell the user that someone with more rights in WordPress, like an administrator, has to do this.', 'cordwp' ), 403 );
+		return self::error( 'hitchmcp_forbidden', '' !== $message ? $message : __( 'You cannot change this. Tell the user that someone with more rights in WordPress, like an administrator, has to do this.', 'hitchmcp' ), 403 );
 	}
 
 	/** Permission callback for abilities that take a post id. No side effects. */
@@ -89,13 +89,13 @@ final class Support {
 	public static function post( int $id ) {
 		$post = get_post( $id );
 		if ( ! $post ) {
-			return self::error( 'cordwp_not_found', __( 'No post with that id. Call cordwp/list-posts (it takes a type, like page or product) to find the right one.', 'cordwp' ), 404 );
+			return self::error( 'hitchmcp_not_found', __( 'No post with that id. Call hitchmcp/list-posts (it takes a type, like page or product) to find the right one.', 'hitchmcp' ), 404 );
 		}
 		if ( ! isset( Posts::post_types( false )[ $post->post_type ] ) ) {
-			return self::error( 'cordwp_bad_type', __( 'Unknown or internal content type. cordwp/site-info lists the types you can use.', 'cordwp' ) );
+			return self::error( 'hitchmcp_bad_type', __( 'Unknown or internal content type. hitchmcp/site-info lists the types you can use.', 'hitchmcp' ) );
 		}
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
-			return self::forbidden( __( 'You cannot edit this post. Tell the user that someone with more rights in WordPress, like an administrator, has to do this.', 'cordwp' ) );
+			return self::forbidden( __( 'You cannot edit this post. Tell the user that someone with more rights in WordPress, like an administrator, has to do this.', 'hitchmcp' ) );
 		}
 		return $post;
 	}
@@ -120,12 +120,12 @@ final class Support {
 		}
 		if ( ! preg_match( '#^https?://[^/\s]+#i', $value ) ) {
 			/* translators: %s: field name. */
-			return self::error( 'cordwp_bad_url', sprintf( __( '%s must be a full http(s) URL, or empty to clear it.', 'cordwp' ), $field ) );
+			return self::error( 'hitchmcp_bad_url', sprintf( __( '%s must be a full http(s) URL, or empty to clear it.', 'hitchmcp' ), $field ) );
 		}
 		$clean = esc_url_raw( $value, array( 'http', 'https' ) );
 		if ( '' === $clean || ( ! wp_http_validate_url( $clean ) && ! filter_var( $clean, FILTER_VALIDATE_URL ) ) ) {
 			/* translators: %s: field name. */
-			return self::error( 'cordwp_bad_url', sprintf( __( '%s must be a full http(s) URL, or empty to clear it.', 'cordwp' ), $field ) );
+			return self::error( 'hitchmcp_bad_url', sprintf( __( '%s must be a full http(s) URL, or empty to clear it.', 'hitchmcp' ), $field ) );
 		}
 		return $clean;
 	}
@@ -142,7 +142,7 @@ final class Support {
 		}
 		if ( $id < 0 || 'attachment' !== get_post_type( $id ) || ! wp_attachment_is_image( $id ) ) {
 			/* translators: %s: field name. */
-			return self::error( 'cordwp_bad_image', sprintf( __( '%s must be the id of an image in the media library (0 clears it).', 'cordwp' ), $field ) );
+			return self::error( 'hitchmcp_bad_image', sprintf( __( '%s must be the id of an image in the media library (0 clears it).', 'hitchmcp' ), $field ) );
 		}
 		return $id;
 	}
@@ -158,10 +158,10 @@ final class Support {
 			return 0;
 		}
 		if ( ! is_object_in_taxonomy( (string) get_post_type( $post_id ), 'category' ) ) {
-			return self::error( 'cordwp_bad_term', __( 'This content type has no categories.', 'cordwp' ) );
+			return self::error( 'hitchmcp_bad_term', __( 'This content type has no categories.', 'hitchmcp' ) );
 		}
 		if ( ! has_term( $term_id, 'category', $post_id ) ) {
-			return self::error( 'cordwp_bad_term', __( 'The primary category must be one of the categories the post is in.', 'cordwp' ) );
+			return self::error( 'hitchmcp_bad_term', __( 'The primary category must be one of the categories the post is in.', 'hitchmcp' ) );
 		}
 		return $term_id;
 	}

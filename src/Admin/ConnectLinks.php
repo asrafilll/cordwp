@@ -1,16 +1,16 @@
 <?php
 /**
- * What the "Connect an AI" screen offers for each app, from CordWP\Connect\Links.
+ * What the "Connect an AI" screen offers for each app, from HitchMCP\Connect\Links.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace HitchMCP\Admin;
 
-use CordWP\Connect\Links;
-use CordWP\OAuth\Discovery;
+use HitchMCP\Connect\Links;
+use HitchMCP\OAuth\Discovery;
 
 /**
  * Shapes the connect links for the React app.

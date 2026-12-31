@@ -2,21 +2,21 @@
 /**
  * Health check: a site that cannot call itself is "not checked", never a scary failure.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
-use CordWP\Health\Checks;
+use HitchMCP\Health\Checks;
 
 /**
- * @covers \CordWP\Health\Checks
+ * @covers \HitchMCP\Health\Checks
  */
 final class HealthChecksTest extends TestCase {
 
 	public function tear_down(): void {
 		remove_all_filters( 'pre_http_request' );
-		delete_transient( 'cordwp_health' );
+		delete_transient( 'hitchmcp_health' );
 		parent::tear_down();
 	}
 

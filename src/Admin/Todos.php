@@ -2,22 +2,22 @@
 /**
  * "Needs you" on Home: things a person should look at, newest first.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace HitchMCP\Admin;
 
-use CordWP\Gate;
-use CordWP\Settings;
+use HitchMCP\Gate;
+use HitchMCP\Settings;
 
 /**
  * Builds and dismisses the Home to-do list.
  */
 final class Todos {
 
-	public const META = 'cordwp_dismissed_todos';
+	public const META = 'hitchmcp_dismissed_todos';
 
 	/** @return array<int, array<string, mixed>> */
 	public static function all(): array {
@@ -29,11 +29,11 @@ final class Todos {
 				'id'          => 'paused',
 				'tone'        => 'amber',
 				'icon'        => 'pause',
-				'title'       => __( 'AI access is paused', 'cordwp' ),
-				'body'        => __( 'AI apps can’t do anything on your site until you turn access back on. Connections stay saved.', 'cordwp' ),
+				'title'       => __( 'AI access is paused', 'hitchmcp' ),
+				'body'        => __( 'AI apps can’t do anything on your site until you turn access back on. Connections stay saved.', 'hitchmcp' ),
 				'action'      => array(
 					'type'  => 'resume',
-					'label' => __( 'Turn back on', 'cordwp' ),
+					'label' => __( 'Turn back on', 'hitchmcp' ),
 				),
 				'dismissible' => false,
 			);
@@ -44,7 +44,7 @@ final class Todos {
 			$title = trim(
 				sprintf(
 					/* translators: 1: app name, 2: what it tried, e.g. "update post", 3: quoted title (may be empty). */
-					__( '%1$s couldn’t %2$s %3$s', 'cordwp' ),
+					__( '%1$s couldn’t %2$s %3$s', 'hitchmcp' ),
 					$fail['app']['name'],
 					$fail['action'],
 					$fail['target']
@@ -52,7 +52,7 @@ final class Todos {
 			);
 			if ( $group['count'] > 1 ) {
 				/* translators: 1: sentence like "Claude couldn’t read a post", 2: number of times. */
-				$title = sprintf( __( '%1$s (%2$s times)', 'cordwp' ), $title, number_format_i18n( $group['count'] ) );
+				$title = sprintf( __( '%1$s (%2$s times)', 'hitchmcp' ), $title, number_format_i18n( $group['count'] ) );
 			}
 			$todos[] = array(
 				'id'          => $group['id'],
@@ -62,7 +62,7 @@ final class Todos {
 				'body'        => $fail['detail'],
 				'action'      => array(
 					'type'  => 'link',
-					'label' => __( 'See details', 'cordwp' ),
+					'label' => __( 'See details', 'hitchmcp' ),
 					'to'    => '/activity/' . $fail['id'],
 				),
 				'dismissible' => true,
@@ -90,7 +90,7 @@ final class Todos {
 					'body'        => $check['detail'],
 					'action'      => array(
 						'type'  => 'fix',
-						'label' => __( 'Fix it for me', 'cordwp' ),
+						'label' => __( 'Fix it for me', 'hitchmcp' ),
 						'id'    => (string) $check['fix'],
 					),
 					'dismissible' => true,
@@ -103,13 +103,13 @@ final class Todos {
 					'icon'        => 'setting',
 					'title'       => 1 === count( $other ) ? $other[0]['title'] : sprintf(
 						/* translators: %d: number of problems. */
-						_n( 'The health check found %d problem', 'The health check found %d problems', count( $other ), 'cordwp' ),
+						_n( 'The health check found %d problem', 'The health check found %d problems', count( $other ), 'hitchmcp' ),
 						count( $other )
 					),
 					'body'        => 1 === count( $other ) ? $other[0]['detail'] : implode( ' · ', array_column( $other, 'title' ) ),
 					'action'      => array(
 						'type'  => 'link',
-						'label' => __( 'See details', 'cordwp' ),
+						'label' => __( 'See details', 'hitchmcp' ),
 						'to'    => '/health',
 					),
 					'dismissible' => true,
@@ -132,7 +132,7 @@ final class Todos {
 			if ( ! $conflicts ) {
 				continue;
 			}
-			$by      = $conflicts[0]['by'] ? $conflicts[0]['by'] : __( 'Someone', 'cordwp' );
+			$by      = $conflicts[0]['by'] ? $conflicts[0]['by'] : __( 'Someone', 'hitchmcp' );
 			$title   = $item['object']['title'] ?? '';
 			$app     = $item['app']['name'];
 			$todos[] = array(
@@ -140,12 +140,12 @@ final class Todos {
 				'tone'        => 'blue',
 				'icon'        => 'edit',
 				/* translators: 1: person, 2: quoted page title, 3: app name. */
-				'title'       => sprintf( __( '%1$s edited %2$s after %3$s', 'cordwp' ), $by, Describe::quote( $title ), $app ),
+				'title'       => sprintf( __( '%1$s edited %2$s after %3$s', 'hitchmcp' ), $by, Describe::quote( $title ), $app ),
 				/* translators: 1: app name, 2: person. */
-				'body'        => sprintf( __( 'If you undo %1$s’s change now, %2$s’s edit goes too. Check the page before you undo.', 'cordwp' ), $app, $by ),
+				'body'        => sprintf( __( 'If you undo %1$s’s change now, %2$s’s edit goes too. Check the page before you undo.', 'hitchmcp' ), $app, $by ),
 				'action'      => array(
 					'type'  => 'link',
-					'label' => __( 'Review', 'cordwp' ),
+					'label' => __( 'Review', 'hitchmcp' ),
 					'to'    => '/activity/' . $item['id'],
 				),
 				'dismissible' => true,

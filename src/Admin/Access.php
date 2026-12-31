@@ -2,14 +2,14 @@
 /**
  * Who may see and do what in the admin screens.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Admin;
+namespace HitchMCP\Admin;
 
-use CordWP\Settings;
+use HitchMCP\Settings;
 
 /**
  * Capability checks for the admin screens.

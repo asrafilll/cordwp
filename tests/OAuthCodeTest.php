@@ -3,20 +3,20 @@
  * OAuth authorization codes: single use decided by the database, and a replay
  * revokes the tokens the code issued (RFC 6749 section 4.1.2).
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
-use CordWP\OAuth\Schema;
-use CordWP\OAuth\Tokens;
+use HitchMCP\OAuth\Schema;
+use HitchMCP\OAuth\Tokens;
 
 /**
- * @covers \CordWP\OAuth\Tokens
+ * @covers \HitchMCP\OAuth\Tokens
  */
 final class OAuthCodeTest extends TestCase {
 
-	private const CLIENT   = 'cordwp_testclient';
+	private const CLIENT   = 'hitchmcp_testclient';
 	private const REDIRECT = 'https://app.example/callback';
 
 	private int $user;
@@ -57,12 +57,12 @@ final class OAuthCodeTest extends TestCase {
 	public function test_code_is_stored_as_a_hash_in_its_table(): void {
 		global $wpdb;
 		list( $code ) = $this->code();
-		$this->assertStringStartsWith( 'cordwp_c_', $code );
+		$this->assertStringStartsWith( 'hitchmcp_c_', $code );
 		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE code_hash = %s', Schema::codes(), Tokens::hash( $code ) ), ARRAY_A );
 		$this->assertIsArray( $row );
 		$this->assertSame( Tokens::CODE_FRESH, (int) $row['used'] );
 		$this->assertStringNotContainsString( $code, (string) $row['data'] );
-		$this->assertFalse( get_transient( 'cordwp_oauth_code_' . substr( Tokens::hash( $code ), 0, 48 ) ), 'codes no longer live in transients' );
+		$this->assertFalse( get_transient( 'hitchmcp_oauth_code_' . substr( Tokens::hash( $code ), 0, 48 ) ), 'codes no longer live in transients' );
 	}
 
 	public function test_second_exchange_fails_and_revokes_the_first_tokens(): void {

@@ -2,19 +2,19 @@
 /**
  * Daily clean-up of old change history and activity rows.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP;
+namespace HitchMCP;
 
 /**
- * Deletes journal and audit rows older than cordwp_history_days.
+ * Deletes journal and audit rows older than hitchmcp_history_days.
  */
 final class Retention {
 
-	public const HOOK = 'cordwp_prune_history';
+	public const HOOK = 'hitchmcp_prune_history';
 
 	/** Rows deleted per query, so big tables do not lock for long. */
 	private const BATCH = 2000;

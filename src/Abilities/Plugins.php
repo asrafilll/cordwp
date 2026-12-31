@@ -2,17 +2,17 @@
 /**
  * Plugins: a read-only list with status and available updates.
  *
- * CordWP never installs, updates, deletes, activates or deactivates plugins:
+ * HitchMCP never installs, updates, deletes, activates or deactivates plugins:
  * that is remote administration, and it stays in wp-admin.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace HitchMCP\Abilities;
 
-use CordWP\CoreTypes;
+use HitchMCP\CoreTypes;
 
 /**
  * Plugin abilities (read only).
@@ -22,9 +22,9 @@ final class Plugins {
 	/** Registers the abilities. */
 	public static function register(): void {
 		Registry::add(
-			'cordwp/list-plugins',
-			__( 'List plugins', 'cordwp' ),
-			__( 'List installed plugins: name, version, whether each is on, and whether an update is available.', 'cordwp' ),
+			'hitchmcp/list-plugins',
+			__( 'List plugins', 'hitchmcp' ),
+			__( 'List installed plugins: name, version, whether each is on, and whether an update is available.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'status' => array(

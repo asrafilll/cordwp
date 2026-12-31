@@ -21,7 +21,7 @@ function Ring( { passed, total, color } ) {
 			aria-label={ sprintf(
 				/* translators: 1: passed, 2: total. */ __(
 					'%1$s of %2$s checks passed',
-					'cordwp'
+					'hitchmcp'
 				),
 				passed,
 				total
@@ -72,8 +72,8 @@ export default function Health() {
 				setData( next );
 				notify.success(
 					__(
-						'Removed the line CordWP added to .htaccess.',
-						'cordwp'
+						'Removed the line HitchMCP added to .htaccess.',
+						'hitchmcp'
 					)
 				);
 			} )
@@ -91,8 +91,8 @@ export default function Health() {
 				setData( next );
 				notify.success(
 					next.passed === next.total
-						? __( 'Checked again. Everything works.', 'cordwp' )
-						: __( 'Checked again.', 'cordwp' )
+						? __( 'Checked again. Everything works.', 'hitchmcp' )
+						: __( 'Checked again.', 'hitchmcp' )
 				);
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) )
@@ -106,7 +106,7 @@ export default function Health() {
 				setData( next );
 				notify.success(
 					/* translators: %s: problem title. */
-					sprintf( __( 'Fixed: %s', 'cordwp' ), check.title )
+					sprintf( __( 'Fixed: %s', 'hitchmcp' ), check.title )
 				);
 			} )
 			.catch( ( e ) => notify.error( errorMessage( e ) ) )
@@ -115,10 +115,10 @@ export default function Health() {
 
 	const head = (
 		<PageHead
-			title={ __( 'Health check', 'cordwp' ) }
+			title={ __( 'Health check', 'hitchmcp' ) }
 			subtitle={ __(
 				'Makes sure AI apps can reach your site and every change is saved.',
-				'cordwp'
+				'hitchmcp'
 			) }
 			actions={
 				<Button
@@ -127,7 +127,7 @@ export default function Health() {
 					onClick={ runAgain }
 					disabled={ ! data }
 				>
-					{ __( 'Run again', 'cordwp' ) }
+					{ __( 'Run again', 'hitchmcp' ) }
 				</Button>
 			}
 		/>
@@ -178,27 +178,27 @@ export default function Health() {
 										'%s thing needs a look',
 										'%s things need a look',
 										issues.length,
-										'cordwp'
+										'hitchmcp'
 									),
 									num( issues.length )
 							  )
-							: __( 'Everything works', 'cordwp' ) }
+							: __( 'Everything works', 'hitchmcp' ) }
 					</h2>
 					<p className="text-14 leading-[1.5] text-ink2">
 						{ issues.length
 							? __(
 									'Some AI apps may not connect until these are fixed.',
-									'cordwp'
+									'hitchmcp'
 							  )
 							: __(
 									'AI apps can reach your site and every change is saved.',
-									'cordwp'
+									'hitchmcp'
 							  ) }
 					</p>
 					<p className="text-12 text-ink3">
 						{
 							/* translators: %s: when, e.g. "today at 14:45". */ sprintf(
-								__( 'Checked %s', 'cordwp' ),
+								__( 'Checked %s', 'hitchmcp' ),
 								data.checked_at.charAt( 0 ).toLowerCase() +
 									data.checked_at.slice( 1 )
 							)
@@ -254,7 +254,7 @@ export default function Health() {
 										loading={ fixing === c.id }
 										onClick={ () => fix( c ) }
 									>
-										{ __( 'Fix it for me', 'cordwp' ) }
+										{ __( 'Fix it for me', 'hitchmcp' ) }
 									</Button>
 								</div>
 							) }
@@ -283,7 +283,7 @@ export default function Health() {
 									className="rounded text-13 font-medium text-ink3 hover:text-ink"
 									onClick={ () => setUnfix( c ) }
 								>
-									{ __( 'Remove the fix', 'cordwp' ) }
+									{ __( 'Remove the fix', 'hitchmcp' ) }
 								</button>
 							) }
 						</li>
@@ -293,14 +293,14 @@ export default function Health() {
 			<ConfirmDialog
 				open={ !! unfix }
 				onOpenChange={ ( v ) => ! v && setUnfix( null ) }
-				title={ __( 'Remove the fix?', 'cordwp' ) }
-				confirmLabel={ __( 'Remove the fix', 'cordwp' ) }
+				title={ __( 'Remove the fix?', 'hitchmcp' ) }
+				confirmLabel={ __( 'Remove the fix', 'hitchmcp' ) }
 				busy={ unfixing }
 				onConfirm={ removeFix }
 			>
 				{ __(
-					'CordWP takes its line out of .htaccess again. Apps that use a key may stop signing in on this host.',
-					'cordwp'
+					'HitchMCP takes its line out of .htaccess again. Apps that use a key may stop signing in on this host.',
+					'hitchmcp'
 				) }
 			</ConfirmDialog>
 		</Page>

@@ -2,18 +2,18 @@
 /**
  * Pack framework: loader, third-party packs, statuses, off switch.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
-namespace CordWP\Tests;
+namespace HitchMCP\Tests;
 
-use CordWP\Packs\Pack;
-use CordWP\Packs\Packs;
+use HitchMCP\Packs\Pack;
+use HitchMCP\Packs\Packs;
 
 /**
  * @group packs
- * @covers \CordWP\Packs\Packs
- * @covers \CordWP\Packs\BasePack
+ * @covers \HitchMCP\Packs\Packs
+ * @covers \HitchMCP\Packs\BasePack
  */
 final class PacksTest extends PackTestCase {
 
@@ -31,11 +31,11 @@ final class PacksTest extends PackTestCase {
 	}
 
 	public function tear_down(): void {
-		if ( wp_has_ability( 'cordwp/fake-get-thing' ) ) {
-			wp_unregister_ability( 'cordwp/fake-get-thing' );
+		if ( wp_has_ability( 'hitchmcp/fake-get-thing' ) ) {
+			wp_unregister_ability( 'hitchmcp/fake-get-thing' );
 		}
-		remove_all_filters( 'cordwp_packs' );
-		update_option( 'cordwp_packs_disabled', array() );
+		remove_all_filters( 'hitchmcp_packs' );
+		update_option( 'hitchmcp_packs_disabled', array() );
 		Packs::reset();
 		parent::tear_down();
 	}
@@ -43,7 +43,7 @@ final class PacksTest extends PackTestCase {
 	private function add_fake(): void {
 		$fake = $this->fake;
 		add_filter(
-			'cordwp_packs',
+			'hitchmcp_packs',
 			static function ( array $packs ) use ( $fake ): array {
 				$packs['fake'] = $fake;
 				return $packs;
@@ -71,7 +71,7 @@ final class PacksTest extends PackTestCase {
 		foreach ( array( 'yoast', 'rankmath', 'slimseo', 'polylang', 'woocommerce', 'acf', 'kadence' ) as $id ) {
 			$this->assertArrayHasKey( $id, $all );
 			$this->assertContains( $all[ $id ]['status'], array( Packs::STATUS_ACTIVE, Packs::STATUS_NOT_INSTALLED, Packs::STATUS_OFF ) );
-			$this->assertSame( 'cordwp-pack-' . $id, $all[ $id ]['category'] );
+			$this->assertSame( 'hitchmcp-pack-' . $id, $all[ $id ]['category'] );
 			$this->assertNotSame( '', $all[ $id ]['label'] );
 			$this->assertTrue( $all[ $id ]['enabled'] );
 		}
@@ -80,38 +80,38 @@ final class PacksTest extends PackTestCase {
 	public function test_third_party_pack_registers_through_filter(): void {
 		$this->add_fake();
 		$this->assertSame( Packs::STATUS_ACTIVE, Packs::all()['fake']['status'] );
-		$this->assertSame( array( 'cordwp/fake-get-thing' ), Packs::all()['fake']['abilities'] );
+		$this->assertSame( array( 'hitchmcp/fake-get-thing' ), Packs::all()['fake']['abilities'] );
 
 		$this->reload_pack_abilities();
-		$ability = wp_get_ability( 'cordwp/fake-get-thing' );
+		$ability = wp_get_ability( 'hitchmcp/fake-get-thing' );
 		$this->assertNotNull( $ability );
-		$this->assertSame( 'cordwp-pack-fake', $ability->get_category() );
+		$this->assertSame( 'hitchmcp-pack-fake', $ability->get_category() );
 		$this->assertTrue( $ability->get_meta()['mcp']['public'] );
-		$this->assertSame( array( 'thing' => 42 ), $this->run_ability( 'cordwp/fake-get-thing' ) );
+		$this->assertSame( array( 'thing' => 42 ), $this->run_ability( 'hitchmcp/fake-get-thing' ) );
 	}
 
 	public function test_turned_off_pack_is_not_registered(): void {
 		$this->add_fake();
-		update_option( 'cordwp_packs_disabled', array( 'fake' ) );
+		update_option( 'hitchmcp_packs_disabled', array( 'fake' ) );
 		$this->assertSame( Packs::STATUS_OFF, Packs::all()['fake']['status'] );
 		$this->assertFalse( Packs::all()['fake']['enabled'] );
 		$this->reload_pack_abilities();
-		$this->assertFalse( wp_has_ability( 'cordwp/fake-get-thing' ) );
+		$this->assertFalse( wp_has_ability( 'hitchmcp/fake-get-thing' ) );
 
-		update_option( 'cordwp_packs_disabled', array() );
+		update_option( 'hitchmcp_packs_disabled', array() );
 		$this->reload_pack_abilities();
-		$this->assertTrue( wp_has_ability( 'cordwp/fake-get-thing' ) );
+		$this->assertTrue( wp_has_ability( 'hitchmcp/fake-get-thing' ) );
 	}
 
 	public function test_turned_off_builtin_pack_drops_its_abilities(): void {
 		$this->need_plugin();
-		update_option( 'cordwp_packs_disabled', array( 'kadence' ) );
+		update_option( 'hitchmcp_packs_disabled', array( 'kadence' ) );
 		$this->reload_pack_abilities();
-		$this->assertFalse( wp_has_ability( 'cordwp/kadence-list-blocks' ) );
-		$this->assertTrue( wp_has_ability( 'cordwp/yoast-get-seo' ) );
-		update_option( 'cordwp_packs_disabled', array() );
+		$this->assertFalse( wp_has_ability( 'hitchmcp/kadence-list-blocks' ) );
+		$this->assertTrue( wp_has_ability( 'hitchmcp/yoast-get-seo' ) );
+		update_option( 'hitchmcp_packs_disabled', array() );
 		$this->reload_pack_abilities();
-		$this->assertTrue( wp_has_ability( 'cordwp/kadence-list-blocks' ) );
+		$this->assertTrue( wp_has_ability( 'hitchmcp/kadence-list-blocks' ) );
 	}
 
 	public function test_missing_plugin_reports_not_installed(): void {
@@ -120,7 +120,7 @@ final class PacksTest extends PackTestCase {
 		$this->assertSame( Packs::STATUS_NOT_INSTALLED, Packs::all()['fake']['status'] );
 		$this->assertFalse( Packs::all()['fake']['detected'] );
 		$this->reload_pack_abilities();
-		$this->assertFalse( wp_has_ability( 'cordwp/fake-get-thing' ) );
+		$this->assertFalse( wp_has_ability( 'hitchmcp/fake-get-thing' ) );
 	}
 
 	public function test_broken_packs_are_skipped(): void {
@@ -134,7 +134,7 @@ final class PacksTest extends PackTestCase {
 		$bad_id->method( 'id' )->willReturn( 'Bad Id!' );
 
 		add_filter(
-			'cordwp_packs',
+			'hitchmcp_packs',
 			static function ( array $packs ) use ( $throwing, $bad_id ): array {
 				$packs['throws']  = $throwing;
 				$packs['bad']     = $bad_id;
@@ -158,9 +158,9 @@ final class PacksTest extends PackTestCase {
 	}
 
 	public function test_site_info_lists_active_packs(): void {
-		$info = $this->run_ability( 'cordwp/site-info' );
-		$ids  = array_column( $info['cordwp']['packs'], 'id' );
-		if ( CORDWP_TESTS_PACK_PLUGINS ) {
+		$info = $this->run_ability( 'hitchmcp/site-info' );
+		$ids  = array_column( $info['hitchmcp']['packs'], 'id' );
+		if ( HITCHMCP_TESTS_PACK_PLUGINS ) {
 			$this->assertEqualsCanonicalizing( array( 'yoast', 'rankmath', 'slimseo', 'polylang', 'woocommerce', 'acf', 'kadence' ), $ids );
 		} else {
 			$this->assertSame( array(), $ids );

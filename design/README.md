@@ -1,8 +1,8 @@
 # Design
 
-`tetherpress.lembar` holds every CordWP screen, drawn in Lembar before any code is written.
+`tetherpress.lembar` holds every HitchMCP screen, drawn in Lembar before any code is written.
 
-The plugin was called TetherPress until version 1.1.0 and was renamed to CordWP for the WordPress.org directory. The Lembar file, the PNG exports and the screenshots in this folder still show the old name and file name; they are design history and are not shipped in the plugin. New screens use the name CordWP.
+The plugin was called TetherPress until 1.0.1 and CordWP in 1.1.0, and is HitchMCP since 1.2.0 (WordPress.org naming review). The Lembar file, the PNG exports and the screenshots in this folder still show older names; they are design history and are not shipped in the plugin. New screens use the name HitchMCP.
 
 - One row per page, top to bottom. States (empty, error, confirm, mobile) sit to the right in the same row.
 - Each row ends with the newest version (`v2`, `v3`). Build from the newest one.

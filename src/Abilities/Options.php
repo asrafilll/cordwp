@@ -4,22 +4,22 @@
  *
  * Only content-presentation settings are on the allowlist: title, tagline,
  * dates, reading, homepage, permalinks, discussion, media sizes, site icon.
- * The allowlist is filterable (`cordwp_allowed_options`). The denylist of
+ * The allowlist is filterable (`hitchmcp_allowed_options`). The denylist of
  * security-sensitive options (site address and anything named like a URL,
  * path or email, admin email, registration, default role, search engine
  * visibility, roles, plugins, themes, updates, keys and salts, cron, anything
- * named like a key, secret or token, and CordWP's own settings) is enforced
+ * named like a key, secret or token, and HitchMCP's own settings) is enforced
  * after the filter, so no filter can open those up.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace HitchMCP\Abilities;
 
-use CordWP\ChangeSet;
-use CordWP\Journal;
+use HitchMCP\ChangeSet;
+use HitchMCP\Journal;
 use WP_Error;
 
 /**
@@ -27,7 +27,7 @@ use WP_Error;
  */
 final class Options {
 
-	/** Never readable or writable through CordWP, whatever the filter says. */
+	/** Never readable or writable through HitchMCP, whatever the filter says. */
 	private const DENIED = array(
 		'siteurl',
 		'home',
@@ -75,7 +75,7 @@ final class Options {
 		'/(^|_)(key|keys|secret|secrets|token|tokens|salt|salts|password|passwd|pass|nonce|credentials?)$/i',
 		'/^(auth|secure_auth|logged_in|nonce)_/i',
 		'/(api_?key|secret|password|private_key|access_token|refresh_token)/i',
-		'/^cordwp_/i',
+		'/^hitchmcp_/i',
 		'/^_(site_)?transient_/i',
 		'/user_roles$/i',
 		'/^auto_(core_)?update/i',
@@ -87,9 +87,9 @@ final class Options {
 		$can = static fn(): bool => current_user_can( 'manage_options' );
 
 		Registry::add(
-			'cordwp/get-options',
-			__( 'Get site settings', 'cordwp' ),
-			__( 'Read site settings such as title, tagline, time zone, date format, homepage and permalinks. Lists every setting cordwp/update-options can change.', 'cordwp' ),
+			'hitchmcp/get-options',
+			__( 'Get site settings', 'hitchmcp' ),
+			__( 'Read site settings such as title, tagline, time zone, date format, homepage and permalinks. Lists every setting hitchmcp/update-options can change.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'names' => array(
@@ -125,9 +125,9 @@ final class Options {
 		);
 
 		Registry::add(
-			'cordwp/update-options',
-			__( 'Update site settings', 'cordwp' ),
-			__( 'Change one or more site settings in one step, like {"blogname": "My shop", "posts_per_page": 12}. Only settings listed by cordwp/get-options. Returns a change_id for cordwp/undo.', 'cordwp' ),
+			'hitchmcp/update-options',
+			__( 'Update site settings', 'hitchmcp' ),
+			__( 'Change one or more site settings in one step, like {"blogname": "My shop", "posts_per_page": 12}. Only settings listed by hitchmcp/get-options. Returns a change_id for hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'options' => array(
@@ -353,7 +353,7 @@ final class Options {
 		 *
 		 * @param array<string|int, mixed> $options Allowed options.
 		 */
-		$filtered = (array) apply_filters( 'cordwp_allowed_options', self::defaults() );
+		$filtered = (array) apply_filters( 'hitchmcp_allowed_options', self::defaults() );
 		$out      = array();
 		foreach ( $filtered as $name => $spec ) {
 			if ( is_int( $name ) ) {
@@ -462,7 +462,7 @@ final class Options {
 		}
 
 		return Journal::write(
-			'cordwp/update-options',
+			'hitchmcp/update-options',
 			static function ( ChangeSet $cs ) use ( $changed, $allowed ) {
 				global $wp_rewrite;
 				$flush = false;
@@ -525,12 +525,12 @@ final class Options {
 	 */
 	private static function validate( string $name, array $spec, $value, array $batch ) {
 		/* translators: 1: option name, 2: reason. */
-		$bad  = static fn( string $why ) => Shape::bad( 'cordwp_bad_option', sprintf( __( 'Setting %1$s: %2$s', 'cordwp' ), $name, $why ) );
+		$bad  = static fn( string $why ) => Shape::bad( 'hitchmcp_bad_option', sprintf( __( 'Setting %1$s: %2$s', 'hitchmcp' ), $name, $why ) );
 		$type = (string) $spec['type'];
 
 		if ( in_array( $type, array( 'int', 'page', 'category', 'image' ), true ) ) {
 			if ( ! is_int( $value ) && ! ( is_string( $value ) && preg_match( '/^\d+$/', $value ) ) ) {
-				return $bad( __( 'use a whole number.', 'cordwp' ) );
+				return $bad( __( 'use a whole number.', 'hitchmcp' ) );
 			}
 			$value = (int) $value;
 		}
@@ -542,19 +542,19 @@ final class Options {
 				} elseif ( in_array( (string) $value, array( '0', '1' ), true ) ) {
 					$value = (int) $value;
 				} else {
-					return $bad( __( 'use true or false.', 'cordwp' ) );
+					return $bad( __( 'use true or false.', 'hitchmcp' ) );
 				}
 				break;
 			case 'int':
 				if ( ( isset( $spec['min'] ) && $value < (int) $spec['min'] ) || ( isset( $spec['max'] ) && $value > (int) $spec['max'] ) ) {
 					/* translators: 1: minimum, 2: maximum. */
-					return $bad( sprintf( __( 'use a number from %1$d to %2$d.', 'cordwp' ), (int) ( $spec['min'] ?? 0 ), (int) ( $spec['max'] ?? PHP_INT_MAX ) ) );
+					return $bad( sprintf( __( 'use a number from %1$d to %2$d.', 'hitchmcp' ), (int) ( $spec['min'] ?? 0 ), (int) ( $spec['max'] ?? PHP_INT_MAX ) ) );
 				}
 				break;
 			case 'enum':
 				if ( ! in_array( (string) $value, array_map( 'strval', (array) ( $spec['enum'] ?? array() ) ), true ) ) {
 					/* translators: %s: allowed values. */
-					return $bad( sprintf( __( 'use one of: %s.', 'cordwp' ), implode( ', ', (array) $spec['enum'] ) ) );
+					return $bad( sprintf( __( 'use one of: %s.', 'hitchmcp' ), implode( ', ', (array) $spec['enum'] ) ) );
 				}
 				$value = (string) $value;
 				break;
@@ -562,43 +562,43 @@ final class Options {
 				if ( $value ) {
 					$page = get_post( $value );
 					if ( ! $page || 'page' !== $page->post_type || 'publish' !== $page->post_status ) {
-						return $bad( __( 'use the id of a published page.', 'cordwp' ) );
+						return $bad( __( 'use the id of a published page.', 'hitchmcp' ) );
 					}
 				}
 				break;
 			case 'category':
 				if ( ! term_exists( $value, 'category' ) ) {
-					return $bad( __( 'use the id of an existing category.', 'cordwp' ) );
+					return $bad( __( 'use the id of an existing category.', 'hitchmcp' ) );
 				}
 				break;
 			case 'image':
 				if ( $value && ! wp_attachment_is_image( $value ) ) {
-					return $bad( __( 'use the id of an image in the media library, or 0.', 'cordwp' ) );
+					return $bad( __( 'use the id of an image in the media library, or 0.', 'hitchmcp' ) );
 				}
 				break;
 			case 'timezone':
 				$value = (string) $value;
 				if ( 'UTC' !== $value && ! in_array( $value, timezone_identifiers_list(), true ) ) {
-					return $bad( __( 'use a time zone name like Europe/Amsterdam, America/New_York or UTC.', 'cordwp' ) );
+					return $bad( __( 'use a time zone name like Europe/Amsterdam, America/New_York or UTC.', 'hitchmcp' ) );
 				}
 				break;
 			case 'locale':
 				$value = (string) $value;
 				if ( '' !== $value && 'en_US' !== $value && ! in_array( $value, get_available_languages(), true ) ) {
 					/* translators: %s: installed locales. */
-					return $bad( sprintf( __( 'that language is not installed. Installed: %s.', 'cordwp' ), implode( ', ', array_merge( array( 'en_US' ), get_available_languages() ) ) ) );
+					return $bad( sprintf( __( 'that language is not installed. Installed: %s.', 'hitchmcp' ), implode( ', ', array_merge( array( 'en_US' ), get_available_languages() ) ) ) );
 				}
 				$value = 'en_US' === $value ? '' : $value;
 				break;
 			case 'permalink':
 				$value = (string) $value;
 				if ( 'permalink_structure' === $name && '' !== $value && ! preg_match( '/%[a-z_]+%/', $value ) ) {
-					return $bad( __( 'include at least one tag like %postname%, or pass an empty string for plain links.', 'cordwp' ) );
+					return $bad( __( 'include at least one tag like %postname%, or pass an empty string for plain links.', 'hitchmcp' ) );
 				}
 				break;
 			default:
 				if ( ! is_scalar( $value ) ) {
-					return $bad( __( 'use text.', 'cordwp' ) );
+					return $bad( __( 'use text.', 'hitchmcp' ) );
 				}
 				$value = (string) $value;
 		}//end switch
@@ -606,7 +606,7 @@ final class Options {
 		if ( 'show_on_front' === $name && 'page' === $value ) {
 			$front = (int) ( $batch['page_on_front'] ?? get_option( 'page_on_front' ) );
 			if ( ! $front ) {
-				return $bad( __( 'choose a homepage first: pass page_on_front with a published page id.', 'cordwp' ) );
+				return $bad( __( 'choose a homepage first: pass page_on_front with a published page id.', 'hitchmcp' ) );
 			}
 		}
 
@@ -654,9 +654,9 @@ final class Options {
 		$denied = array_filter( $names, array( self::class, 'is_denied' ) );
 		$msg    = $denied
 			/* translators: %s: option names. */
-			? sprintf( __( 'These settings are protected and cannot be read or changed by AI apps: %s.', 'cordwp' ), implode( ', ', $denied ) )
+			? sprintf( __( 'These settings are protected and cannot be read or changed by AI apps: %s.', 'hitchmcp' ), implode( ', ', $denied ) )
 			/* translators: %s: option names. */
-			: sprintf( __( 'Not an allowed setting: %s. cordwp/get-options lists the settings you can use.', 'cordwp' ), implode( ', ', $names ) );
-		return new WP_Error( 'cordwp_option_refused', $msg, array( 'status' => $denied ? 403 : 400 ) );
+			: sprintf( __( 'Not an allowed setting: %s. hitchmcp/get-options lists the settings you can use.', 'hitchmcp' ), implode( ', ', $names ) );
+		return new WP_Error( 'hitchmcp_option_refused', $msg, array( 'status' => $denied ? 403 : 400 ) );
 	}
 }

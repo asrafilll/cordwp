@@ -1,23 +1,23 @@
 <?php
 /**
- * cordwp/list-changes and cordwp/undo.
+ * hitchmcp/list-changes and hitchmcp/undo.
  *
- * @package CordWP
+ * @package HitchMCP
  */
 
 declare(strict_types=1);
 
-namespace CordWP\Abilities;
+namespace HitchMCP\Abilities;
 
-use CordWP\Journal;
+use HitchMCP\Journal;
 
 final class Changes {
 
 	public static function register(): void {
 		Registry::add(
-			'cordwp/list-changes',
-			__( 'List changes', 'cordwp' ),
-			__( 'Recent changes made through CordWP, newest first, each with a change_id you can pass to cordwp/undo.', 'cordwp' ),
+			'hitchmcp/list-changes',
+			__( 'List changes', 'hitchmcp' ),
+			__( 'Recent changes made through HitchMCP, newest first, each with a change_id you can pass to hitchmcp/undo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'limit' => array(
@@ -37,9 +37,9 @@ final class Changes {
 		);
 
 		Registry::add(
-			'cordwp/undo',
-			__( 'Undo change', 'cordwp' ),
-			__( 'Revert one change by change_id: restores earlier values and moves created posts to the trash. Refuses if things changed since (pass force or only). Returns redo_id; undo that to redo.', 'cordwp' ),
+			'hitchmcp/undo',
+			__( 'Undo change', 'hitchmcp' ),
+			__( 'Revert one change by change_id: restores earlier values and moves created posts to the trash. Refuses if things changed since (pass force or only). Returns redo_id; undo that to redo.', 'hitchmcp' ),
 			Registry::schema(
 				array(
 					'change_id' => array(
